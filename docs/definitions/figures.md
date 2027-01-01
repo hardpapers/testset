@@ -18,7 +18,7 @@ An item is one figure of the paper, as a reader would count it: a picture, diagr
 - It does **not** hold the caption.
 - **All panels on one page stand in one frame.** A panel is no item of its own.
 - A picture over two columns has one frame. A picture that goes on on the next page has one frame on each page.
-- Notes printed inside the picture stay in the frame.
+- Notes printed inside the picture stay in the frame. They are [notes](notes.md) with `where: figure`.
 - **No figures:** the logo of the journal or the licence, a photograph of an author, an ornament, a formula, a table printed as a picture (that is a [table](tables.md)).
 - A few points more or less do not matter.
 

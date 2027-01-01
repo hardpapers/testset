@@ -3,7 +3,7 @@ import html
 import random
 import re
 
-from . import RULES, VERSION, challenge
+from . import ai, RULES, VERSION, challenge
 from .files import only_group
 from .score import GROUPS, WAYS, stated as features_stated
 
@@ -151,9 +151,8 @@ def interval(pairs, seed):
     return [round(100 * rates[int(DRAWS * 0.025)], 1), round(100 * rates[int(DRAWS * 0.975) - 1], 1)]
 
 
-ABOUT = {"example": "Examples chosen by hand to show how the set works. Nothing counted on them is a result.",
-         "drawn": "Papers drawn by fixed rules, without looking at any program.",
-         "contributed": "Papers that people gave, because something in them is hard. They are not a sample of anything.",
+ABOUT = {"drawn": "Papers drawn by fixed rules, without looking at any program.",
+         "contributed": "Papers chosen or given because something in them is hard. They are not a sample of anything.",
          "development": "Development cases: papers on which {program} was built. They show whether what was solved stays solved, "
                         "not how any program does on new papers."}
 
@@ -168,28 +167,42 @@ def columns(answers):
     return dict(sorted(cols.items()))
 
 
+LANGUAGES = {"ar": "Arabic", "de": "German", "en": "English", "es": "Spanish", "fr": "French", "it": "Italian", "ja": "Japanese", "ko": "Korean", "pl": "Polish",
+             "pt": "Portuguese", "ru": "Russian", "tr": "Turkish", "uk": "Ukrainian", "zh": "Chinese"}
+
+
+def languages(answers):
+    """{language: its papers}, by name."""
+    found = {}
+    for pid, p in answers.papers.items():
+        code = p.info.get("language", "not said")
+        found.setdefault(LANGUAGES.get(code.split("-")[0], code), []).append(pid)
+    return dict(sorted(found.items()))
+
+
 def _group(group, answers, results, features, given, accept):
     """The table of one group. Groups are never added up."""
     items = [x for p in answers.papers.values() for t in p.items.values() for x in t]
     out = {**group, "about": ABOUT[group["kind"]].format(**group),
            "validated": {"items": sum(x["status"] == "validated" for x in items), "of": len(items)}}
-    if not any(pid in given for pid in answers.papers):
+    if not group.get("shared") and not any(pid in given for pid in answers.papers):  # a group for every tool is never left out: its papers count as missed
         out["state"] = "not run"
         return out
     cols = columns(answers)
+    spoken = languages(answers)
     table, ready = [], {f for f in {_kind(r[2], r[3]) for r in rows()} if _has_items(answers, f, accept)}
     for name, runs, feature, top, bottom in rows():
         runs = ("A", "B") if runs == "AB" else (runs,)
-        row = {"row": name, "cells": {}}
-        for col, pids in cols.items():
+        row = {"row": name, "cells": {}, **({"languages": {}} if len(spoken) > 1 else {})}
+        for col, pids, cells in [(c, p, row["cells"]) for c, p in cols.items()] + [(x, p, row["languages"]) for x, p in spoken.items() if len(spoken) > 1]:
             if features.get(feature) != "run":
-                row["cells"][col] = {"state": features.get(feature, "not stated")}
+                cells[col] = {"state": features.get(feature, "not stated")}
                 continue
             if _kind(feature, top) not in ready:
-                row["cells"][col] = {"state": "no validated items yet"}
+                cells[col] = {"state": "no validated items yet"}
                 continue
             if any(r not in results for r in runs):
-                row["cells"][col] = {"state": "run " + " and ".join(r for r in runs if r not in results) + " not given"}
+                cells[col] = {"state": "run " + " and ".join(r for r in runs if r not in results) + " not given"}
                 continue
             pairs = []
             for pid in pids:
@@ -199,12 +212,14 @@ def _group(group, answers, results, features, given, accept):
             cell = {"n": a, "of": b, "papers": sum(1 for p in pairs if p[1])}
             if b:
                 cell["percent"] = round(100 * a / b, 1)
-            if group["kind"] == "drawn" and col in ("Level 1", "Level 2"):  # the other papers are no sample
+            if cells is row["cells"] and group["kind"] == "drawn" and col in ("Level 1", "Level 2"):  # the other papers are no sample
                 between = interval(pairs, f"{group['id']}|{name}|{col}")
                 if between:
                     cell["interval"] = between
-            row["cells"][col] = cell
+            cells[col] = cell
         table.append(row)
+    if len(spoken) > 1:
+        out["languages"] = {x: len(p) for x, p in spoken.items()}
     out.update(papers={c: len(p) for c, p in cols.items()},
                failed_papers={r: x.total(answers.papers)["papers.failed"] for r, x in sorted(results.items())}, rows=table)
     if "A" in results and "B" in results and features["matching"] == "run":
@@ -218,14 +233,15 @@ def _group(group, answers, results, features, given, accept):
     return out
 
 
-def make(answers, results, outputs, stated, prints, accept):
+def make(answers, results, outputs, stated, prints, accept, makers=()):
     """results: {run: Result}; outputs: {run: Output}; prints: fingerprints of the files."""
     first = outputs[sorted(outputs)[0]].header
     given = {pid for o in outputs.values() for pid in o.papers}
-    given_cases = challenge.make(answers, results, first, accept)
+    given_cases = challenge.make(answers, results, first, accept, makers)
     return {"card": "testset-card/1", "scorer": VERSION, "rules": RULES, "edition": answers.header["edition"], "self_reported": True,
             "partial": sorted({"A", "B", "C1", "C2"} - set(results)), "statuses_counted": list(accept),
             "program": first["program"], "version": first["version"], "mode": first["mode"],
+            **({"ai": stated["ai"]} if "ai" in stated else {}),
             "stated": {k: stated.get(k, "not stated") for k, _ in STATED},
             "groups": [_group(g, only_group(answers, g["id"]), results, features_stated(first["features"]), given, accept) for g in answers.header["groups"]],
             **({"challenge": given_cases} if given_cases else {}), "fingerprints": prints}
@@ -251,6 +267,8 @@ def markdown(card):
         out += [f"**DRAFT ANSWERS: items with status {', '.join(card['statuses_counted'])} were counted. Not a result.**", ""]
     out += [f"Data {card['edition']}, rules {card.get('rules', 'not stated')}, scorer {card['scorer']}, {card['mode']}.{'' if card['statuses_counted'] != ['validated'] else ' Only validated answers count.'} Date of the run: {card['stated']['run_date']}.", "",
             "| Stated by the author | |", "|---|---|"]
+    uses, rest = ai.words(card.get("ai"))
+    out.append(f"| Uses AI to read the paper | {(uses + ': ' + rest if rest else uses).replace('|', '/')} |")
     names = dict(STATED)
     out += [f"| {names[k]} | {str(x).replace('|', '/')} |" for k, x in card["stated"].items()]
     for g in card["groups"]:
@@ -263,6 +281,11 @@ def markdown(card):
         cols = list(g["papers"])
         out += ["| | " + " | ".join(f"{c} (papers: {g['papers'][c]})" for c in cols) + " |", "|---|" + "---|" * len(cols)]
         out += [f"| {r['row']} | " + " | ".join(_cell(r["cells"][c]) for c in cols) + " |" for r in g["rows"]]
+        if "languages" in g:
+            said = list(g["languages"])
+            out += ["", "### The same figures by language", "", "To see where to improve. The result is the table above, over all languages.", "",
+                    "| | " + " | ".join(f"{x} (papers: {g['languages'][x]})" for x in said) + " |", "|---|" + "---|" * len(said)]
+            out += [f"| {r['row']} | " + " | ".join(_cell(r["languages"][x]) for x in said) + " |" for r in g["rows"] if any(r["languages"][x].get("of") for x in said)]
         if "lookalikes_right_in_both" in g:
             x = g["lookalikes_right_in_both"]
             out += ["", f"Look-alike works right in both libraries: exact work {x['exact']['right']} of {x['exact']['of']}; "

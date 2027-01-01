@@ -222,10 +222,11 @@ class Taking:
         odd = [l for l in lines if l.get("about") not in (None, "place") or l.get("about") and (l.get("of") or self.items[l["item"]]["type"]) != "table"]
         if odd:
             raise Refused(f"`about` is only for the place of a table: {odd[0].get('item') or odd[0]['paper']}")
-        earlier = {(v["item"], v.get("about")) for v in self.votes if v["who"] == reader["who"]}
-        again = [l["item"] for l in votes if (l["item"], l.get("about")) in earlier]
-        if again:
-            raise Refused(f"{reader['who']} has voted on {again[0]} already: was this file taken in before?")
+        earlier = {(v["item"], v.get("about")): (v["rev"], v["vote"]) for v in self.votes if v["who"] == reader["who"]}
+        known = [l for l in votes if l["rev"] <= earlier.get((l["item"], l.get("about")), (0,))[0]]  # a newer revision is a new question
+        if known and (len(known) == len(votes) or any((l["rev"], l["vote"]) != earlier[l["item"], l.get("about")] for l in known)):
+            raise Refused(f"{reader['who']} has voted on {known[0]['item']} already: was this file taken in before?")
+        votes = [l for l in votes if l not in known]
         for l in lines:
             if l.get("remark"):
                 self.remarks.append({"who": reader["who"], "about": l.get("item") or f"{l['paper']} {l['of']} {l.get('n', '')}".strip(), "remark": l["remark"]})
@@ -234,6 +235,9 @@ class Taking:
         fixes = {(l["item"], l.get("about")): l for l in lines if l["type"] == "correction"}
         # what is pointed to comes before what points to it
         own = {}
+        for l in [l for l in lines if l["type"] == "answer" and l.get("again")]:  # sent before; only its number is meant, for a new link that leads to it
+            own.setdefault(l["paper"], {})[f"own:{l['of']}{' place' if l.get('about') else ''}:{l['n']}"] = self._sent_before(l)
+        lines = [l for l in lines if not (l["type"] == "answer" and l.get("again"))]
         order = ["ref", "note", "caption", "heading", "equation", "figure", "table place", "table", "affiliation", "author", "citation", "link", "pagelabel", "metadata", "fields"]
         for kind in order:
             kind, about = ("table", "place") if kind == "table place" else (kind, None)
@@ -250,6 +254,15 @@ class Taking:
                     self._new(paper, kind, l, reader, before[-1] if before else None, about=about)
                 if whole:
                     self._whole(paper, kind, whole, news + len(added), reader)
+
+    def _sent_before(self, l):
+        if l.get("item") in self.items:
+            return l["item"]
+        s, key = to_item(l["of"], l["content"], None, l.get("about")), MAIN.get(l["of"], "label")
+        found = [i["id"] for i in self.of(l["paper"], l["of"]) if i.get("page") == s.get("page") and clean.letters(i.get(key, "")) == clean.letters(s.get(key, ""))]
+        if len(found) != 1:
+            raise Refused(f"{l['paper']}, {l['of']} {l['n']}: sent before, but {'not' if not found else 'more than once'} on file; take the earlier file in first")
+        return found[0]
 
     def _targets(self, content):
         content = {**content, "caption": self.own.get(content["caption"], content["caption"])} if "caption" in content else content

@@ -67,6 +67,7 @@ class _Paper(MoreKinds):
         self.bad_ref = {}       # id of a shown entry that was not read well -> "wrong", "invented" or "aside"
         self.true_caption = {}
         self.bad_caption = set()
+        self.quiet = False
         self.seen = set()       # (entry, part or None) that the program read
 
     # helpers
@@ -80,6 +81,8 @@ class _Paper(MoreKinds):
         return any(x["of"] == kind and self.wanted(x) for x in self.items["complete"])
 
     def fault(self, row, kind, item="", shown=""):
+        if self.quiet:  # other parts need this one; the program itself says that it does not do it
+            return
         self.result.faults.append((self.info["id"], row, kind, item, clean.EMAIL.sub("[e-mail]", " ".join(str(shown).split()))[:200]))
         self.result.texts.append(clean.letters(str(shown)))
 
@@ -92,11 +95,15 @@ class _Paper(MoreKinds):
         self.tick("paper", self.info["id"], not self.failed)
         if self.failed:
             self.c["papers.failed"] = 1
+        self.quiet = "references" not in self.features
         self.references()
+        self.quiet = False
         if "matching" in self.features and self.run in ("A", "B"):
             self.matching()
         if self.info["structure"]:
+            self.quiet = "captions" not in self.features
             self.captions()
+            self.quiet = False
             if "outline" in self.features:
                 self.outline()
             if "citations" in self.features:
@@ -581,7 +588,7 @@ class _Paper(MoreKinds):
         read = {t["id"] for t, _ in self.true_ref.values()} | {t["id"] for t in self.true_caption.values()} | named
         truth = {}  # (page, words) -> [items, their targets that can be right]
         unread = set()  # places with a target that was not read
-        for t in self.items[kind]:
+        for t in _either(self.items[kind], shown):
             if t["verdict"] == "none":  # it looks like a citation and is none: a link there is wrong
                 t = dict(t, verdict="required", to=[], to_optional=[])
             to = [x for x in t["to"] if any(e in x for e in ends)]
@@ -595,7 +602,7 @@ class _Paper(MoreKinds):
                 if len(seen) < len(to) or any(x not in read and any(e in x for e in ends) for x in t.get("to_optional", [])):
                     unread.add((t["page"], clean.letters(t["text"])))
                 for x in to:
-                    self.tick(f"{kind} to {x}", t["id"], False if x in seen else None)
+                    self.tick(f"{kind} to {_printed(t, x)}", t["id"], False if x in seen else None)
             items, targets = truth.setdefault((t["page"], clean.letters(t["text"])), ([], []))
             items.append(t)
             targets += [(x, t) for x in seen] + [(x, dict(t, verdict="optional")) for x in t.get("to_optional", []) if any(e in x for e in ends)]
@@ -661,8 +668,9 @@ class _Paper(MoreKinds):
             self.c[row + ".aside"] += 1
         elif t is not None:
             self.c[row + ".right"] += 1
-            self.tick(f"{t['type']} to {x}", t["id"], True)
-            self.result.by_link[self.info["id"], f"{t['type']} to {x}", t["id"]] = (s["page"], clean.letters(s["text"]), x), exact
+            name = f"{t['type']} to {_printed(t, x)}"
+            self.tick(name, t["id"], True)
+            self.result.by_link[self.info["id"], name, t["id"]] = (s["page"], clean.letters(s["text"]), x), exact
         else:
             self.c[row + ".wrong"] += 1
             self.fault(row, "wrong target", "", f"page {s['page']}: {s['text']}")
@@ -785,6 +793,31 @@ def _overlap(page, box, regions):
 
 def _same_label(a, b):
     return a["kind"] == b["kind"] and bool(a.get("label")) and clean.number(a["label"]) == clean.number(b.get("label") or "")
+
+
+def _either(items, shown):
+    """Where the page contradicts itself, a target has others that may stand `instead` of it: the one that the program gives is taken."""
+    exact, left = {s[:3] for s in shown}, Counter((s[0], s[2]) for s in shown)
+    left.subtract((t["page"], x) for t in items if not t.get("instead") for x in t["to"])
+    out = []
+    for t in items:
+        if t.get("instead"):
+            others, to, free, name = {d["of"]: d["to"] for d in t["instead"]}, [], set(t.get("to_optional", [])), {}
+            for x in t["to"]:
+                may = [y for y in [x, *others.get(x, [])] if y not in to]
+                y = next((y for y in may if (t["page"], clean.letters(t["text"]), y) in exact), None) or next((y for y in may if left[t["page"], y] > 0), x)
+                left[t["page"], y] -= 1
+                to.append(y)
+                free.update(may)
+                name[y] = x
+            t = dict(t, to=to, to_optional=sorted(free - set(to)), printed=name)
+        out.append(t)
+    return out
+
+
+def _printed(t, x):
+    """The printed target that x stands for: one answer keeps one name, whichever of its targets is given."""
+    return t.get("printed", {}).get(x, x)
 
 
 def _caption_forms(texts, label):

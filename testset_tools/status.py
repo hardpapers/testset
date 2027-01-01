@@ -1,6 +1,9 @@
 """The status of an item, worked out from its votes. Rules: docs/definitions/00-common.md."""
 
 
+THE_TEST_SET = "this test set"  # the giver of what the makers of this set prepared, and of everybody who works on a tool with `test_set` in the list of tools
+
+
 def program(x):
     """The listed tool this person works on, in small letters; None if nothing is known: then they are like anybody."""
     name = " ".join(x.get("program", "none").lower().split())

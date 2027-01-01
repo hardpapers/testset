@@ -18,7 +18,13 @@
         "edition": {"type": "string", "minLength": 1, "maxLength": 20, "description": "edition of this test set"},
         "date": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "description": "day of the results, or of the request"},
         "card": {"$ref": "#/$defs/address", "description": "the card.json of these results, so that they can be read by a program later; nothing reads it today"},
+        "any_language": {"const": true, "description": "its author says that it is meant for papers in any language; left out: listed before this was asked"},
+        "ai": {"type": "object", "additionalProperties": false, "required": ["uses", "pdf_leaves"], "description": "does it use AI to read the paper, by its author's word; left out: not stated yet",
+          "properties": {"uses": {"enum": ["no", "trained", "generative"], "description": "fixed rules only; a trained model that gives the same answer each time; generative AI, whose answer can change"},
+            "model": {"type": "string", "minLength": 1, "maxLength": 120, "description": "name and version of the model; needed for trained and generative"},
+            "pdf_leaves": {"enum": ["yes", "no", "choice"], "description": "does the PDF leave the user's computer; choice: the user chooses"}}},
         "people": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^[A-Za-z0-9-]{1,39}$"}, "description": "GitHub accounts of people who work on it: the one who asked, and others who said so. Their answers and those of this tool count as one"},
+        "test_set": {"const": true, "description": "somebody who works on it also works on this test set: then the two are one side, in confirming and in the figure given by others"},
         "note": {"type": "string", "minLength": 1, "maxLength": 120, "description": "a remark of ours that readers should know, for example that its author also works on this test set; never about how it does"},
         "asked": {"$ref": "#/$defs/address", "description": "where its author asked to be listed"}
       }

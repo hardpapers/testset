@@ -45,8 +45,8 @@
       "description": "Each group of papers has its own results; there is never a common total.",
       "properties": {
         "id": {"type": "string", "pattern": "^[a-z][a-z0-9-]{0,30}$"},
-        "kind": {"enum": ["drawn", "contributed", "development", "example"],
-          "description": "drawn: chosen without looking at any program; contributed: proposed by people; development: papers a named program was built on; example: chosen by hand to show how the set works, never in a published score"},
+        "kind": {"enum": ["drawn", "contributed", "development"],
+          "description": "drawn: chosen without looking at any program; contributed: proposed by people; development: papers a named program was built on"},
         "program": {"type": "string", "minLength": 1, "description": "development only: the program built on these papers"},
         "shared": {"type": "boolean", "description": "false if the PDFs may not be passed on; such a group stays outside the public files"},
         "note": {"type": "string"}
@@ -64,6 +64,7 @@
         "doi": {"type": "string"}, "url": {"type": "string"},
         "language": {"type": "string"},
         "level": {"enum": [1, 2, 3], "description": "always given for drawn papers"},
+        "prepared_by": {"const": "this test set", "description": "who chose the paper and prepared its answers, if it was not given by somebody: then whoever works on this test set is its giver"},
         "group": {"type": "string", "description": "id of a group in the header"},
         "core": {"type": "boolean", "description": "true if the paper stays in every edition"},
         "structure": {"type": "boolean", "description": "true if citations, outline, captions, links and page labels are scored for this paper; the other kinds are scored wherever they are validated"},
@@ -219,6 +220,9 @@
         "source": {"$ref": "#/$defs/source"}, "note": {"type": "string"},
         "page": {"$ref": "#/$defs/page"}, "regions": {"$ref": "#/$defs/regions"}, "text": {"$ref": "#/$defs/text"},
         "to": {"type": "array", "items": {"$ref": "#/$defs/itemid"}},
+        "instead": {"type": "array", "minItems": 1, "description": "the page contradicts itself: for the target `of`, one of `to` is right too", "items": {
+          "type": "object", "additionalProperties": false, "required": ["of", "to"],
+          "properties": {"of": {"$ref": "#/$defs/itemid"}, "to": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/itemid"}}}}},
         "to_optional": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/itemid"}, "description": "targets the page does not settle; giving them or not costs nothing"}
       }
     },
@@ -287,7 +291,7 @@
         "rev": {"$ref": "#/$defs/rev"}, "verdict": {"$ref": "#/$defs/verdict"}, "status": {"$ref": "#/$defs/status"},
         "source": {"$ref": "#/$defs/source"}, "note": {"type": "string"},
         "page": {"$ref": "#/$defs/page"}, "regions": {"$ref": "#/$defs/regions"},
-        "mark": {"type": "string"}, "called": {"$ref": "#/$defs/page", "description": "the page where the mark stands in the text"}, "where": {"enum": ["foot", "end", "table", "author"]},
+        "mark": {"type": "string"}, "called": {"$ref": "#/$defs/page", "description": "the page where the mark stands in the text"}, "where": {"enum": ["foot", "end", "table", "figure", "author"]},
         "says": {"enum": ["corresponding", "contact", "present-address", "deceased", "equal-contribution", "other"], "description": "only with where: author"},
         "authors": {"type": "array", "items": {"$ref": "#/$defs/itemid"}, "description": "the authors meant; only with where: author"}, "text": {"$ref": "#/$defs/text"}
       }

@@ -39,7 +39,7 @@ def compare(old, new, part_of=None):
         rev = [_revision(y), _revision(x)]
         if rev[1] < rev[0]:
             wrong.append(f"{i}: revision {rev[1]} after {rev[0]}")
-        if fields and rev[1] <= rev[0]:
+        if fields and rev[1] <= rev[0] and not (x["type"] == "case" and set(fields) == {"program"}):  # who gave a case is no answer; it still needs a reason
             wrong.append(f"{i}: {', '.join(fields)} changed, but the revision is still {x.get('rev')}")
         if fields:
             out.append({**line, "what": "corrected", "rev": [y.get("rev", 1), x.get("rev", 1)], "fields": fields})

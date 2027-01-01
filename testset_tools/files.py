@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 
-from . import clean, more, schema, score, status
+from . import ai, clean, more, schema, score, status
 from .pairing import NO_PAGE
 
 SCHEMAS = Path(__file__).resolve().parent.parent / "schema"
@@ -108,6 +108,7 @@ def check_tools(path):
     if not found:
         names = [clean.letters(x["name"]) if hasattr(clean, "letters") else x["name"].casefold() for x in value["tools"]]
         found = [f"{x['name']}: at least one part is needed" for x in value["tools"] if not x["parts"]]
+        found += [f"{x['name']}: ai: {p}" for x in value["tools"] if "ai" in x for p in ai.problems(x["ai"])]
         found += [f"{x['name']}: listed twice" for i, x in enumerate(value["tools"]) if names[i] in names[:i]]
     return found, 0 if found else len(value["tools"])
 
@@ -250,8 +251,8 @@ def problems_in_answers(lines, votes=None, libraries=None):
             continue
         if not name.startswith(c["paper"] + "-cas-"):
             found.append(f"{name}: the identifier does not fit the paper")
-        if groups.get(paper["group"], {}).get("kind") not in ("contributed", "example"):
-            found.append(f"{name}: cases are only for papers of a contributed group, or for examples")
+        if groups.get(paper["group"], {}).get("kind") not in ("contributed",):
+            found.append(f"{name}: cases are only for papers of a contributed group")
         for i in c["items"]:
             x = items.get(i)
             if x is None:
@@ -327,8 +328,11 @@ def problems_in_answers(lines, votes=None, libraries=None):
                 found.append(f"{name}: a second 'complete' for {x['of']}")
             declared.add((x["paper"], x["of"]))
         if x["type"] == "citation":
-            for t in x["to"] + x.get("to_optional", []):
+            others = [y for d in x.get("instead", []) for y in d["to"]]
+            for t in x["to"] + x.get("to_optional", []) + others:
                 target(name, t, ("ref",))
+            if any(d["of"] not in x["to"] or d["of"] in d["to"] for d in x.get("instead", [])) or set(others) & set(x.get("to_optional", [])):
+                found.append(f"{name}: `instead` names another entry for one of its targets")
         if x["type"] == "link":
             for t in x["to"] + x.get("to_optional", []):
                 target(name, t, ("caption", "heading", "equation", "note"))

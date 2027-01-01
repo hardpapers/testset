@@ -19,8 +19,6 @@ def wrong(out):
         if name == "community/page/reader.html":  # the empty form of the correction pages
             continue
         shown = set(re.findall(r'<span class="numbers"><a [^>]*>Site ([^<]*)</a> · <a [^>]*>Data ([^<]*)</a></span>', p.read_text(encoding="utf-8")))
-        if not shown and name.startswith("correct/") and last["release"] == "0.1.5":  # 0.1.5 keeps the correction pages of 0.1.4, so that answers kept in a browser stay visible
-            continue
         if shown != {(last["release"], last["data"])}:
             found.append(f"{name} shows {sorted(shown) or 'no numbers'}")
     return found

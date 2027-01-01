@@ -18,6 +18,10 @@ A **citation** is a place in the text, a caption, a table or a note that sends t
 | a note mark, if the note holds a full reference | the reference in that note |
 | a note mark, if the note holds only a remark or a short form | nothing here: it is a [link](links.md) to a note |
 | `(Vale 1999)` where the list has only 1998 | optional: a misprint on the page |
+| `Vale and Orlo [14]` where entry 14 is by others and Vale and Orlo are entry 13 | entry 14 **or** entry 13: the page contradicts itself, and both can be defended from it. One of them is asked for; giving both costs nothing. A note says so (`instead` in the file) |
+| `see also ref. [3a]` inside an entry of the list or inside a note | entry 3, required like any other |
+| `ref. [7]` printed inside a drawing | entry 7, optional: many programs do not read the words of a picture |
+| the number of a data set (`Invented Data Centre 1234567`) inside a drawing, where the list has an entry for it | that entry, optional |
 
 ## Where a citation starts and ends
 

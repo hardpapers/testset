@@ -17,7 +17,7 @@ With a run missing, the card says PARTIAL. Each [group of papers](format.md#grou
 
 1. **Score**: run the command above. In `info.json` at least `{"run_date": "2027-01-31", "link": "https://..."}`: the day, and where your version can be had.
 2. **Put `card.html` on your own website or repository**, and `card.json` beside it.
-3. **Tell us the address** of that page, with the form on the page [Tools](../tools.html#add-tool). We list a tool only if the person who asks works on it.
+3. **Tell us the address** of that page, with the form [Add your tool](../add-tool.html). We list a tool only if the person who asks works on it.
 
 We link to your page. We do not copy its figures, check them or order the tools by them. As long as the answers are drafts, every card says "DRAFT ANSWERS ... Not a result".
 
@@ -95,16 +95,18 @@ Matching adds runs A and B. "Exact work" and "any version, or the book" are alwa
 
 **Level 1 and level 2** have one column each, with a 95 % interval from 10 papers up: papers are drawn again 2,000 times with a fixed seed. **Level 3** has one column for each main kind (the first kind in the paper's list), only counts and shares, no interval.
 
+**All languages.** A tool listed here is meant for papers in every language. It is scored on all papers, and no language can be left out. A paper that the tool cannot read because of its language, or that its output leaves out, counts as missed, also if a whole group is left out. "No such feature" is for kinds of things, such as tables or equations, never for a language. The card shows the figures over all languages first, and below them the same figures by language, so that its author sees where to improve.
+
 A crash is not a right silence: in a failed paper, present works count as missed, and absent works are left out of the false-mark rows. So are absent works whose entry the program did not read. The number of failed papers is on the card.
 
 ## Challenge: cases that people gave
 
 People give [cases](format.md#answers) that are hard, often because their own program reads them well. The card has one figure for them, apart from all tables:
 
-1. **Only confirmed cases count**, and none from a group of examples: two people who do not work on the giver's program have confirmed the answer. The giver's own cases count for the giver too, once confirmed.
+1. **Only confirmed cases count**: two people who do not work on the giver's program have confirmed the answer. The giver's own cases count for the giver too, once confirmed.
 2. **A case is solved** if everything that is judged on its answers is right: for a reference its text, its printed DOI and its address; for a heading also page, level and parent. A case "this is no reference" is solved if the program does not give it, whole or in pieces. In a failed paper nothing is solved.
 3. **Every giver weighs the same**, however many cases they gave: first the share of solved cases for each giver, then the mean of these shares. Ten more cases of one giver do not give that giver more weight. People who work on one program are one giver.
-4. **Two figures, always together**: "all confirmed cases" and "only cases given by others", without those of the program that is scored.
+4. **Two figures, always together**: "all confirmed cases" and "only cases given by others", without those of the program that is scored. What this test set prepared itself is a giver of its own; for a tool whose people also work on this test set (`test_set` in the list of tools) these cases are its own, never "given by others".
 5. Left out, and their number printed: cases that wait or are disputed, and cases about something the program does not do ("no such feature"). "Exists, not run" is not left out: it is not solved.
 
 Example: Alder gave 2 cases and solves both, Birch gave 2 and Alder solves 1 of them. All cases: (100 % + 50 %) / 2 = 75 %. Given by others: 50 %.
@@ -162,6 +164,8 @@ A useful program finds nearly as many works as the last with nearly as few false
 
 What the author states; anything left out is printed as "not stated":
 `link`, `released`, `run_date`, `host`, `settings`, `services`, `tuned`, `full_runs`, `draft_model`, `raw_output`, `route`, `limits`.
+
+`ai` says whether the program uses AI to read the paper: `{"uses": "no", "pdf_leaves": "no"}`. `uses` is `no` (fixed rules only), `trained` (a trained model that gives the same answer each time) or `generative` (a language or vision model, whose answer can change); for the last two, `model` gives its name and version. `pdf_leaves` says whether the PDF leaves the user's computer: `yes`, `no` or `choice`. It stands on the card as a fact; no figure depends on it.
 
 ## Known limits of the scorer
 

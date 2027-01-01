@@ -4,7 +4,7 @@ A case is solved if everything that is judged on its answers is right. Each give
 they gave; people who work on one program are one giver."""
 from . import clean
 from .score import stated
-from .status import program as status_program
+from .status import THE_TEST_SET, program as status_program
 
 NEEDS = {"ref": ("references",), "match": ("matching",), "citation": ("citations",), "heading": ("outline",), "caption": ("captions",),
          "pagelabel": ("page_labels",), "equation": ("equations",), "note": ("notes",), "metadata": ("metadata",), "author": ("metadata",),
@@ -76,18 +76,18 @@ def _figure(judged):
             "solved": sum(g for _, g in judged), "of": len(judged)}
 
 
-def make(answers, results, header, accept):
-    """None if nobody has given a case."""
+def make(answers, results, header, accept, makers=()):
+    """None if nobody has given a case. makers: the tools whose people also work on this test set; its cases are theirs."""
     cases, items = [], {}
-    examples = {g["id"] for g in answers.header["groups"] if g["kind"] == "example"}  # a case there only shows what a case is
     for p in answers.papers.values():
-        if p.info["group"] in examples:
-            continue
         cases += p.cases
         items.update({x["id"]: x for t in p.items.values() for x in t})
     if not cases:
         return None
-    own, rows, judged = ("program", " ".join(header["program"].lower().split())), [], []
+    name = " ".join(header["program"].lower().split())
+    own, rows, judged = {("program", name)}, [], []
+    if name in {" ".join(m.lower().split()) for m in makers}:
+        own.add(("program", THE_TEST_SET))
     for c in cases:
         state = status(c, items)
         if all(items[i]["status"] in accept for i in c["items"]):
@@ -96,12 +96,12 @@ def make(answers, results, header, accept):
                 judged.append((giver(c), what == "solved"))
         else:
             what = state if state == "disputed" else "waiting for confirmation"
-        rows.append({"case": c["id"], "given_by_this_program": giver(c) == own, "status": state, "outcome": what})
+        rows.append({"case": c["id"], "given_by_this_program": giver(c) in own, "status": state, "outcome": what})
     left = {}
     for r in rows:
         if r["outcome"] not in ("solved", "not solved"):
             left[r["outcome"]] = left.get(r["outcome"], 0) + 1
-    return {"all": _figure(judged), "given_by_others": _figure([j for j in judged if j[0] != own]), "left_out": dict(sorted(left.items())), "cases": rows}
+    return {"all": _figure(judged), "given_by_others": _figure([j for j in judged if j[0] not in own]), "left_out": dict(sorted(left.items())), "cases": rows}
 
 
 def markdown(x):

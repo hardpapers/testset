@@ -23,6 +23,7 @@ A **caption** is the text printed with a figure or table that names it.
 - **"Figure 3 (continued)":** optional.
 - **Caption in two languages:** one item; either language or both is accepted.
 - **Notes under a table** ("* p < 0.05") are not part of the caption. The title of a table is its caption wherever it stands, above or below; so is a sentence that follows the title directly.
+- **A raised note mark** in a caption is kept in its text, as printed and not raised: "Table 1 Reaction optimization" with a raised a is written `Table 1 Reaction optimizationa`. A program that leaves it out loses nothing: one letter does not bring the likeness under 0.80.
 - **Text inside the figure** is not part of the caption.
 - **Several figures with one common caption** ("Figs. 3 and 4"): one item for each number, each with the whole text.
 - **Graphical abstract without a caption:** no item.

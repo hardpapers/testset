@@ -15,6 +15,7 @@ A **reference** is one entry that describes a cited work so that a reader can lo
 | A full description of a work inside a footnote or endnote | required; one item for each note, with *parts* if it holds several works |
 | A full description of a work inside the running text, not in a note | optional |
 | A web page, software, data set, law, court case, report, archival document ("Invented National Archives, box 12"), personal communication **in the list or in a note** | required |
+| An entry that only says where the data of the paper are ("Invented Data Centre 1234567 contains the crystal data for this paper.") | required: it is a data set in the list |
 | A comment inside the list without a work ("[9] Values at 20 °C.") | optional |
 | "Ibid.", "op. cit.", "Smith, cited above, note 4" | optional (a short form, see below) |
 | "(Smith, 2004)" in the running text | not a reference: a [citation](citations.md) |
@@ -52,6 +53,18 @@ In a note,
 - **the place cited** ("12", "at 45", "§ 3") is part of it;
 - **a remark around the works** belongs to the note, not to a work. If the note holds more than its works, the text without the other words is written as a second accepted text;
 - **parallel reports of one court case** ("[1911] 2 Inv LR 55, 17 Inv Cas 3") are one work.
+
+## One work printed in two languages
+
+> `[5] VALE M. Slow drops on warm glass[J]. Invented Fluids, 2009, 3(1): 5-9 (瓦莱. 暖玻璃上的慢液滴[J]. 虚构流体, 2009, 3(1): 5-9)`
+
+One number, one work, described twice: **one item**. Its text is the whole entry; each language alone is written as a further accepted text. This holds for any two languages.
+
+| The program gives | |
+|---|---|
+| the whole entry | right |
+| one of the two languages alone | right |
+| both, as two references | one right, the other wrong ("given twice"), like any entry given twice |
 
 ## Repeated authors
 

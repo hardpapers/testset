@@ -21,7 +21,7 @@ Read what it changes before it goes anywhere. `new/reasons.json` holds a line fo
 ## Taking in one case
 
 1. **Paper.** Open the DOI. Look for it in `data/` and in the issues: is the same place there already?
-2. **Licence.** Read it in the PDF itself. CC BY, CC0 or public domain: the PDF may be included, with the line that says so. Anything else: the DOI and the one answer only, never the PDF.
+2. **Licence.** Read it in the PDF itself. CC BY, CC0 or public domain: the PDF may be included, with the line that says so. Anything else: only the DOI and the answers, never the PDF.
 3. **Check** a file of cases: `python3 testset.py check --cases cases.jsonl`. Correct nothing in silence: ask.
 4. **Draft.** Write the answer into `data/answers.jsonl` with the status `draft`. `source` says who gave it and, if one was used, which AI.
 5. **Confirm.** Two people who do not work on the contributor's program answer on the page, without seeing each other's answer. Until then the case is shown as "waiting for confirmation".
@@ -31,4 +31,4 @@ A PDF that somebody attaches is not used: take the paper from its publisher or a
 
 ## A tool that wants to be listed
 
-Only if the person who asks works on it: the issue says so, and the account or the page fits. Their account goes into `people`. Write it into `data/tools.json` with the address of the issue in `asked`, run `python3 testset.py check --tools data/tools.json`, and open both links once. No figure, no remark about the results, no order but the alphabet. If the author of a tool also works on this test set, `note` says so. Who asks to be taken out is taken out.
+Only if the person who asks works on it: the issue says so, and the account or the page fits. Their account goes into `people`. Write it into `data/tools.json` with the address of the issue in `asked`, run `python3 testset.py check --tools data/tools.json`, and open both links once. No figure, no remark about the results, no order but the alphabet. If the author of a tool also works on this test set, `test_set` and `note` say so: then their answers and those of this test set are one side. Every listed tool is meant for papers in every language (`any_language`); a tool made for one language only is not listed. The answer about AI (`ai`) comes from the author; where it is missing, the page says "not stated yet", and nobody fills it in for them. Who asks to be taken out is taken out.

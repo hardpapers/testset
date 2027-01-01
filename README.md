@@ -2,7 +2,7 @@
 
 **A shared test set for programs that read scientific PDFs.** Website: <https://hardpapers.github.io/testset/>
 
-> **Version 0.1.5, first preview. Nothing here is validated yet**: 5 papers, 427 draft answers, 0 checked by people. A card made now says "draft answers, not a result".
+> **Version 0.1.6, first preview. Nothing here is validated yet**: 6 papers, 547 draft answers, 0 checked by people. A card made now says "draft answers, not a result".
 
 For any program that reads scientific PDFs: reference managers and their plugins, reference and metadata extractors, PDF converters, AI models and assistants, tools of publishers and libraries, accessibility tools. The same hard papers, checked answers and one scorer for all.
 
@@ -27,7 +27,7 @@ python3 testset.py score --answers data/answers.jsonl --count-drafts --to card/ 
 
 `--count-drafts` is for trying it out: the answers are drafts, and the card says so.
 
-**Publish your results** in three steps: score with `--info info.json` (the date, and the link to your version); put `card.html` on your own website; give us the link with the form on the page [Tools](https://hardpapers.github.io/testset/tools.html#add-tool). The card is one page that needs nothing else.
+**Publish your results** in three steps: score with `--info info.json` (the date, and the link to your version); put `card.html` on your own website; give us the link with the form [Add your tool](https://hardpapers.github.io/testset/add-tool.html). The card is one page that needs nothing else.
 
 **We publish no ranking. We test a tool only when its author asks.** You can also publish the card yourself; then we link to your page.
 

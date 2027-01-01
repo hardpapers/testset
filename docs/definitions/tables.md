@@ -8,7 +8,7 @@ An item is one printed table, joined to its caption. It has a **place** on the p
 
 | Part of a cell | Rule |
 |---|---|
-| text | as printed; an empty cell is an empty text, not a missing cell |
+| text | as printed, a raised note mark included ("9" with a raised c is `9c`); an empty cell is an empty text, not a missing cell |
 | header | `true` for a cell that names a row or column |
 | colspan, rowspan | how many columns or rows it covers; 1 if not said |
 

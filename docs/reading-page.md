@@ -5,7 +5,7 @@ One HTML file for each reader. It holds the pictures of the pages, the questions
 ## For the reader
 
 1. Open the practice page first (a file of its own, three invented papers). It is not counted and saves no file. Then open your reading page in a browser.
-2. The page of the paper is on the left; on the right the list of what was taken from it, one line each. Every line has its colour on the page. **What has no colour was not taken.**
+2. At the top, one tab for each group of parts, with how much of it is done. At the left every page small: a click goes there. In the middle the page of the paper, on the right the list of what was taken from it, one line each. Every line has its colour on the page: **yellow is still to look at, green is done; what has no colour was not taken.**
 3. **All right?** One button (or the key A) for the lines of one page, never for a whole paper. One line alone: click it, then “It is right”.
 4. **Something wrong?** Click the line, or its colour on the page. Then click the first and the last word it should have; what is taken changes as you click. A piece that stands elsewhere, as on the next page, is added when you mark it. Or: split in two, join with the next, not a reference at all, edit the text, I cannot tell.
 5. **Something missing?** Click its first and its last word on the page. Start at the number if it has one: it goes into its own box.
@@ -48,6 +48,9 @@ The **plan** names the reader's number, the papers, and for each paper the kinds
 | `practice` | the answers are left out of everything |
 | `planted` | so many lines of this paper are made wrong on purpose (needs `--key`) |
 | `back` | for the whole page: `{"href": "../index.html", "text": "All papers"}`, a link back to another page |
+| `look` | for the whole page: `"../papers/exa001.html"`, the page that shows the same paper without questions. The two stand as a switch "Look / Check" beside the title; then `back` is not needed |
+| `work` | for the whole page: `"../mywork.html"`, the page that lists one's own answers for all papers |
+| `changes` | for a paper: `[{"answer": "exa004-ref-0002", "version": "0.1.5", "rev": [1, 2]}]`, what changed in the answers of this paper, by release. Needed to know which revision an answer kept before 0.1.5 speaks of |
 | `public` | for the whole page: `{"issue": "https://github.com/.../issues/new?title=..."}`. Anybody may correct: the page opens on the answers and asks nothing. `program` is missing in the saved file unless a tool was named in the thanks line: who works on which tool is then known only from the GitHub account of the issue and the list of tools, and whoever takes the answers in has to look there. At the end one button copies the answers and opens that address. The person pastes and sends them; the page sends nothing. A saved file is called `answers-<paper>.txt`, because GitHub takes no `.jsonl` in an issue |
 | `only_given` | for the whole page, `true`: the paper holds only the cases that were given. The page says so, and nothing can be added |
 
@@ -86,6 +89,10 @@ and prints minutes for each kind, with and without a proposal.
 **The clock** runs from the moment a page's list is shown to the click; the time of lines confirmed together is shared among them, and each vote says how many they were (`together`). It stands still after 5 minutes without a movement. Changing an answer adds its time.
 
 **Not made yet:** the page for the third reader, who sees both answers. It can only be tried when there are differences.
+
+## Where the work is kept on the public pages
+
+In the browser only, under `hardpapers-work/1/<paper>`: one record for each paper, whatever the version of the site. Every answer knows the revision it speaks of, and whether it was sent. When a new version has changed an answer, it is asked again with the words "changed since you answered: look again", and what was said before is kept. Records of the releases up to 0.1.4, which were kept apart for each version, are taken over at the first visit. Only what was not sent yet goes into the next issue. An answer line with `"again": true` was sent before and is repeated only because something new points to it. The code is in `community/page/work.js`, used by the correction page and by "My work".
 
 ## The saved file (`testset-reading/1`)
 

@@ -32,6 +32,7 @@
    "people": [
     "mjthoraval"
    ],
+   "test_set": true,
    "note": "Its author also started this test set.",
    "asked": "https://github.com/hardpapers/testset/issues/1"
   }

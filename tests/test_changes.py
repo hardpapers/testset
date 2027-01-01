@@ -42,6 +42,15 @@ class Changes(unittest.TestCase):
             x["p001-tab-0001"]["place"]["rev"] = 2
         self.assertEqual([f["what"] for f in self.after(change)], ["corrected"])
 
+    def test_who_gave_a_case_is_no_answer_but_needs_a_reason(self):
+        case = {"type": "case", "id": "p001-cas-0001", "paper": "p001", "program": "none", "items": ["p001-ref-0001"]}
+        found = changes.compare([case], [{**case, "program": "this test set"}])
+        self.assertEqual([(x["what"], x["fields"]) for x in found], [("corrected", {"program": ["none", "this test set"]})])
+        with self.assertRaises(changes.Unmarked):
+            changes.with_reasons(found, {}, "2", "1", "2027-01-01")
+        with self.assertRaises(changes.Unmarked):
+            changes.compare([case], [{**case, "program": "this test set", "items": ["p001-ref-0002"]}])
+
     def test_a_correction_needs_a_reason(self):
         found = self.after(lambda l, x: x["p001-ref-0001"].update(text="Another", rev=2))
         with self.assertRaises(changes.Unmarked):

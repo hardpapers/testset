@@ -190,6 +190,28 @@ class Readings(unittest.TestCase):
         self.assertEqual(new["p001-fig-0003"]["caption"], "p001-cap-0004")
         self.assertEqual(files.problems_in_answers(t.lines, t.votes), [])
 
+    def test_a_newer_revision_is_a_new_question(self):
+        t, _ = take(fresh(), [head(), self.vote("p001-ref-0001"), self.vote("p001-ref-0002")])
+        lines = copy.deepcopy(t.lines)
+        x = next(x for x in lines if x.get("id") == "p001-ref-0001")
+        x["rev"], x["status"] = 2, "draft"
+        t2, new = take(lines, [head(), self.vote("p001-ref-0001", rev=2), self.vote("p001-ref-0002")], votes=t.votes)
+        self.assertEqual(new["p001-ref-0001"]["status"], "confirmed")
+        self.assertEqual(len(t2.votes), 3, "what was sent before is passed over")
+        with self.assertRaises(reading.Refused):
+            take(lines, [head(), self.vote("p001-ref-0001", rev=2), self.vote("p001-ref-0002", "wrong")], votes=t.votes)
+        with self.assertRaises(reading.Refused):
+            take(lines, [head(), self.vote("p001-ref-0002")], votes=t.votes)
+
+    def test_an_answer_sent_before_is_only_pointed_to(self):
+        cap = {"type": "answer", "paper": "p001", "of": "caption", "n": 1, "saw": "draft", "verdict": "required", "at": "2027-01-01", "content": {"kind": "figure", "label": "3", "text": "Fig. 3. More.", "page": 4}}
+        fig = {"type": "answer", "paper": "p001", "of": "figure", "n": 1, "saw": "draft", "verdict": "required", "at": "2027-01-01", "content": {"kind": "figure", "label": "3", "caption": "own:caption:1", "page": 4}, "regions": [[4, 80, 100, 520, 300]]}
+        t, _ = take(fresh(), [head(), cap])
+        t2, new = take(t.lines, [head(), {**cap, "again": True}, fig], votes=t.votes)
+        self.assertEqual((new["p001-fig-0003"]["caption"], "p001-cap-0005" in new, len(t2.votes)), ("p001-cap-0004", False, 2))
+        with self.assertRaises(reading.Refused):
+            take(fresh(), [head(), {**cap, "again": True}, fig])
+
     def test_about_is_for_tables_only(self):
         with self.assertRaises(reading.Refused):
             take(fresh(), [head(), self.vote("p001-fig-0001", about="place")])

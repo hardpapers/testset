@@ -2,6 +2,23 @@
 
 Which answers changed from one version of the data to the next: `data/changes.jsonl`, explained in [versions](docs/versions.md).
 
+## 0.1.6, 1 January 2027: data 0.3, rules 0.3, scorer 0.3
+
+- A new page for checking a paper: one tab for each part, the same top bar as every other page, and a switch between looking and checking.
+- Answers you gave on the pages of 0.1.3 or 0.1.4 are still there. Where one of ours changed since, yours is set aside and marked "Changed since you answered: look again".
+- A second look at all answers, by the same AI that drafted them, so it confirms nothing: 108 answers corrected, 98 of them only in a frame; the titles of the five papers added as headings that a program may give or not.
+- Every tool says whether it uses AI to read the paper, and whether the PDF leaves the user's computer: in the form, in the list, as a filter, and on the card (`ai` in `info.json`). It is a fact, no rank. A tool that was listed before says "not stated yet".
+- A sixth paper, in Chinese: 106 draft answers.
+- A page in Simplified Chinese says what the site is and how to take part.
+- A browser can keep a page for some minutes after a new release. The page now notices and shows "New version: reload". It asks only this website, and your answers stay.
+- The page Papers is redrawn; Tools is a list, and "Add a tool" has a page of its own; a movable line stands between a paper and its answers; icons say what they do when you point at them.
+- **One kind of paper.** An answer counts once two people have confirmed it, in every paper, also in those that 0.1.4 called examples: what makes an answer trustworthy is the two people, not the group of its paper. What we prepared ourselves is marked, and for a tool whose author also works on this test set it is never "given by others".
+- **All languages.** A tool listed here is meant for papers in every language, is scored on all papers, and can leave out none. The card shows the figures over all languages first, then by language. A group of papers that an output leaves out is no longer "not run" but missed.
+- The list of faults (`faults.tsv`) names no fault in a part that the program does not do.
+- Scorer 0.3: it accepts either entry where the number of a citation and the names before it lead to two different entries.
+- A work printed in two languages is one reference: the whole entry or either language alone is right.
+- Rules written down: a data set in the list is a reference; a citation inside an entry or a note must be given, one inside a drawing may; a star that nothing explains means "unknown".
+
 ## 0.1.5, 1 January 2027: the website only, data 0.2 as before
 
 - Three ways to take part, named by what they are for: add a hard paper, check answers, bring your tool. An AI is only a tool for the first.

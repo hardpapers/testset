@@ -27,10 +27,10 @@ One database can hold several **groups**. The header of `answers.jsonl` names th
 | `kind` | Papers | On the card |
 |---|---|---|
 | `drawn` | drawn by fixed rules, without looking at any program | levels, intervals |
-| `contributed` | given by people because something in them is hard, often because their own program reads it well | counts and shares, no interval, and the [Challenge figure](scoring.md#challenge-cases-that-people-gave) |
-| `example` | chosen by hand to show how the set works | never a result |
+| `contributed` | chosen by us or given by people because something in them is hard, often because their own program reads it well | counts and shares, no interval, and the [Challenge figure](scoring.md#challenge-cases-that-people-gave) |
 | `development` | the papers on which one named `program` was built | the same, with the program's name |
 
+- `prepared_by` in a paper says that this test set chose it and prepared its answers.
 - **Each group has its own table. There is never a common total**: a program does better on the papers it was built on, and proposed papers are no sample.
 - Anybody may add a `development` group for their own program.
 - **A group can live outside this repository**, in its own `answers.jsonl` in the same format with its own header, for papers that may not be shared. It has `"shared":false`; only there may a paper have the licence `not-shared`. All commands work on such a file.
@@ -154,7 +154,7 @@ One file for each run. First the header, then **one line for each paper**. A pap
 - Citations and links to figures share the list `links`; the target says which is which. A target named by kind and number may have a `page`, where it stands: needed if the same number or title occurs twice.
 - **Nine more features**, which may be left out of `features` (the card then says "not stated"): `part_links` (links to equations and sections), `equations`, `notes`, `metadata`, `affiliations`, `fields`, `figures`, `tables`, `table_cells` (as `tables` if left out: say `no such feature` if the program finds tables but does not read their cells).
 - Answers: an author or an affiliation may have `also`, the same thing in its other printed forms (a second language, a fuller address); see [affiliations](definitions/affiliations.md). A program gives the forms it reads as plain authors and affiliations. `link: "unknown"` and `corresponding: "unknown"` say that the page does not settle it, `to_optional` lists addresses an author may be joined to or not: none of these three is ever counted right or wrong.
-- An author's `affiliations` are ids of the output's own `affiliations`. One that is a present address says `"kind":"present address"`. `parts` are optional. Please leave e-mail addresses out.
+- An author's `affiliations` are ids of the output's own `affiliations`. One that is a present address says `"kind":"present address"`. `parts` are optional. Please leave e-mail addresses and telephone numbers out.
 - `fields` of an entry: the same names as in the answers. A person is a text ("Vale, M.") or `family` and `given`.
 - `box` of an equation, a figure or a table: x1, y1, x2, y2 in the PDF's own units, as `regions` (y grows upwards). A figure needs one; the others may leave it out.
 - A figure gives its number as `label`, or names one of the output's own captions in `caption`.

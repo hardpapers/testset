@@ -12,7 +12,7 @@ The outline is the list of the **printed headings that open a part of the docume
 | Heading in the margin | required |
 | Run-in heading: `Film drainage. The film becomes ...` | optional |
 | "Data availability", "Author contributions" and the like, when on their own line | required; when run in, optional |
-| Title of the paper | optional |
+| Title of the paper | optional; written down for every paper, so that a program which lists it is not called wrong |
 | "Theorem 2", "Proof", "Example 3", "Algorithm 1" | none, unless the document's own contents list has it |
 | Label above the title: "Research article", "Open access" | none |
 | Page header or footer, even if it repeats a heading | none |

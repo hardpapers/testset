@@ -13,6 +13,7 @@ A **link** is a place in the text that names a numbered part **of the same docum
 | `Fig. 3 of Vale (1998)`, `their Fig. 3` | **nothing**: a figure of another work |
 | `Fig. S2`, when the supplement is not in the file | nothing |
 | `the figure above` | optional |
+| `entry 4`, `entries 2–3`: a row of a table, named without the number of the table | that table, optional. `Table 1, entries 2–7` is a link to table 1 like any other |
 | `Eq. (4)`, `(4)` after "from" | equation 4 |
 | `Section 2.1`, `see Methods` | that heading; "see Methods" is optional |
 | a note mark | the note; if the note holds a full reference, it is a [citation](citations.md) instead |

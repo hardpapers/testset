@@ -24,7 +24,7 @@ def lines(*cases):
     return out
 
 
-def figure(all_lines, missed=(), program="Alder", change=None, accept=("validated",)):
+def figure(all_lines, missed=(), program="Alder", change=None, accept=("validated",), makers=()):
     answers = files.make_answers(all_lines)
     out = copy.deepcopy(baselines.perfect(answers, "A"))
     out.header["program"] = program
@@ -32,7 +32,7 @@ def figure(all_lines, missed=(), program="Alder", change=None, accept=("validate
     paper["refs"] = [r for r in paper["refs"] if int(r["id"][-4:]) not in missed]
     if change:
         change(out, paper)
-    return challenge.make(answers, {"A": score.score(answers, out, accept)}, out.header, accept)
+    return challenge.make(answers, {"A": score.score(answers, out, accept)}, out.header, accept, makers)
 
 
 OK = "validated"
@@ -52,11 +52,18 @@ class Figure(unittest.TestCase):
         x = figure(lines(("c0001", "none", OK), ("c0002", "none", OK)), missed=[1], program="none")
         self.assertEqual((x["all"]["percent"], x["all"]["givers"], x["given_by_others"]["givers"]), (50.0, 2, 2))
 
-    def test_cases_among_examples_never_count(self):
-        shown = lines(("c0001", "Alder", OK), ("c0002", "Birch", OK))
-        shown[0]["groups"][0].update(kind="example")
-        self.assertEqual(files.problems_in_answers(shown), [])
-        self.assertIsNone(figure(shown))
+    def test_what_the_test_set_prepared_is_never_given_by_others_for_its_makers(self):
+        shown = lines(("c0001", "this test set", OK), ("c0002", "Birch", OK))
+        x = figure(shown, program="Alder")
+        self.assertEqual((x["all"]["givers"], x["given_by_others"]["givers"]), (2, 2))
+        x = figure(shown, program="Alder", makers=["alder "])
+        self.assertEqual((x["all"]["givers"], x["given_by_others"]["givers"]), (2, 1))
+
+    def test_the_makers_do_not_confirm_what_they_prepared(self):
+        item, case = {"type": "ref", "rev": 1, "verdict": "required"}, {"by": "c0001", "program": "this test set"}
+        vote = lambda who, program: {"who": who, "program": program, "vote": "same", "rev": 1, "saw": "draft"}
+        self.assertEqual(status.derive(item, [vote("c0002", "this test set"), vote("c0003", "none")], case), "confirmed")
+        self.assertEqual(status.derive(item, [vote("c0002", "Birch"), vote("c0003", "none")], case), "validated")
 
     def test_what_is_not_confirmed_is_left_out(self):
         x = figure(lines(("c0001", "Alder", OK), ("c0002", "Birch", "confirmed"), ("c0002", "Birch", "disputed")), missed=[2, 3])

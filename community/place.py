@@ -3,6 +3,7 @@
 It looks only for words that are already known; it finds no references by itself."""
 import re
 import unicodedata
+from pathlib import Path
 
 import fitz
 
@@ -14,9 +15,23 @@ def letters(text):
     return "".join(c for c in unicodedata.normalize("NFKD", text).lower() if c.isalnum())
 
 
+# Places that our pictures and word lists do not show: paper, page, box of the picture (origin top left), words in its place.
+# The change is made in memory; the PDF that we pass on stays as published. The note of the paper says so.
+COVERED = [("exa005", 8, (304, 401, 546, 592), "Authors' biographies: see the PDF")]
+
+
+def cover(pdf, name):
+    for paper, n, box, words in COVERED:
+        if paper == name:
+            pdf[n - 1].add_redact_annot(fitz.Rect(box), fill=(.91, .91, .91))
+            pdf[n - 1].apply_redactions(images=fitz.PDF_REDACT_IMAGE_REMOVE)
+            pdf[n - 1].insert_textbox(fitz.Rect(box) + (0, (box[3] - box[1]) / 2 - 8, 0, 0), words, fontsize=10, align=fitz.TEXT_ALIGN_CENTER)
+
+
 class Pages:
     def __init__(self, path, pages=None):
         self.pdf = fitz.open(path)
+        cover(self.pdf, Path(path).stem)
         self.numbers = list(pages or range(1, len(self.pdf) + 1))
         self.words, self.text, self.owner, self.starts = {}, "", [], {}
         for n in self.numbers:

@@ -60,7 +60,7 @@ One item for each author, in the printed order.
 | to | the affiliations of this author, in the order of the marks; empty if the page shows none |
 | link | `unknown` if the page prints addresses but nothing says which is this author's; `to` is empty then, and what a program gives is neither right nor wrong |
 | to_optional | affiliations a program may join to this author or not: "on leave from", or the unsettled ones if others in `to` are sure |
-| corresponding | left out means no. `true` if the page says so, in either language: by words, an envelope, or a mark that is explained as such or leads to a contact line; `unknown` if a sign is there and nothing explains it, or if every author has an e-mail and no words say more: then neither right nor wrong |
+| corresponding | left out means no. `true` if the page says so, in either language: by words, an envelope, or a mark that is explained as such or leads to a contact line; `unknown` if a sign is there and nothing explains it, or if every author has an e-mail and no words say more: then neither right nor wrong. A `*` that nothing explains is `unknown`, also if exactly the authors who have it have an e-mail address: it is never guessed from an address. `unknown` also if the PDF names the person only in a place that our pictures cover: nobody can check it on our pages, and a program that gives the right name must not be counted wrong |
 | page | where the name stands in the byline |
 
 - The mark decides, not what is likely. A mark without an address, or an address no author has a mark for, stays unjoined.
@@ -78,7 +78,7 @@ One item for each author, in the printed order.
 
 **Marks that lead to no address** (`*` for the corresponding author, `†` for equal contribution, an envelope) stay in the author's `marks` as printed and never lead to an affiliation. If the text behind such a mark *is* an address and nothing more ("* Address: ..."), it is an affiliation. **ORCID** signs and numbers are not written down: they are no part of the name, the marks or the address.
 
-**No e-mail address is copied into the answers.** Where one is printed, the text has `[e-mail]`, and the item says that a contact line is there and where. The check refuses a file that holds one, and the list of faults hides those that a program gives.
+**E-mail addresses and telephone numbers are not copied into the answers.** Where one is printed, the text has `[e-mail]` or `[number]` (telephone and fax), and the item says that a contact line is there and where. The check refuses a file that holds an e-mail address, and the list of faults hides those that a program gives.
 
 ## What is right
 

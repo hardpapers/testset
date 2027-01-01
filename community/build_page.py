@@ -132,7 +132,7 @@ def build(plan, answers, pdfs, dpi=130, key=None):
             if "caption" not in asked:
                 targets = [{"id": i["id"], "type": "caption", "num": i.get("label", ""), "name": f"{i['kind']} {i.get('label', '')}"} for i in items if i["type"] == "caption"]
         out = {"id": pp["id"], "title": paper["title"], "pages": paper["pages"], "pictures": shown, "kinds": kinds, "targets": targets}
-        for k in ("place", "practice", "outside"):
+        for k in ("place", "practice", "outside", "changes"):
             if k in pp:
                 out[k] = pp[k]
         if pp.get("planted"):
@@ -140,9 +140,11 @@ def build(plan, answers, pdfs, dpi=130, key=None):
         if not shown:
             out["url"] = paper.get("url") or ("https://doi.org/" + paper["doi"] if paper.get("doi") else None)
         papers.append(out)
-    pack = {"format": "testset-pack/1", "id": plan["id"], "reader": plan["reader"], "title": plan.get("title"), "papers": papers, **{k: plan[k] for k in ("back", "public", "only_given") if k in plan}}
+    pack = {"format": "testset-pack/1", "id": plan["id"], "reader": plan["reader"], "title": plan.get("title"), "papers": papers, **{k: plan[k] for k in ("back", "look", "work", "public", "only_given") if k in plan}}
     text = json.dumps(pack, ensure_ascii=False).replace("<", "\\u003c")
     page = (HERE / "page" / "reader.html").read_text(encoding="utf-8")
+    for part in ("work", "divider"):
+        page = page.replace(f"/*{part.upper()}*/", (HERE / "page" / f"{part}.js").read_text(encoding="utf-8"), 1)
     page = page.replace("<title>Reading page</title>", f"<title>{html.escape(plan.get('title') or 'Reading page')}</title>", 1)
     return page.replace("<!--PACK-->", "\n".join(pictures) + f'\n<script type="application/json" id="pack">{text}</script>', 1)
 

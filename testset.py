@@ -21,7 +21,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from testset_tools import baselines, card, cases, challenge, changes, compare, convert, files, reading, score  # noqa: E402
+from testset_tools import ai, baselines, card, cases, challenge, changes, compare, convert, files, reading, score  # noqa: E402
+from testset_tools.status import THE_TEST_SET
 
 
 def stop(problems):
@@ -132,12 +133,16 @@ def make_score(args):
     for run, out in outputs.items():
         problems += [f"run {run}: {k} differs from the other outputs" for k in ("program", "version", "mode", "features") if out.header[k] != first[k]]
     stated = json.loads(Path(args.info).read_text(encoding="utf-8")) if args.info else {}
-    problems += [f"{args.info}: {k!r} is not known" for k in stated if k not in dict(card.STATED)]
+    problems += [f"{args.info}: {k!r} is not known" for k in stated if k not in (*dict(card.STATED), "ai")]
+    if "ai" in stated:
+        problems += [f"{args.info}: ai: {p}" for p in (ai.problems(stated["ai"]) if isinstance(stated["ai"], dict) else ["must be {\"uses\": ..., \"pdf_leaves\": ...}"])]
     if problems:
         stop(problems)
     accept = ("validated",) if not args.count_drafts else score.DRAFTS
     results = {run: score.score(answers, out, accept) for run, out in sorted(outputs.items())}
-    made = card.make(answers, results, outputs, stated, prints, accept)
+    tools = Path(args.answers).resolve().parent / "tools.json"  # which tools belong to the makers of this set
+    makers = [x["name"] for x in files.read_json(tools.read_text(encoding="utf-8")).get("tools", []) if x.get("test_set")] if tools.exists() else []
+    made = card.make(answers, results, outputs, stated, prints, accept, makers)
     faults = ["run\tpaper\trow\tfault\tanswer\tgiven", *("\t".join([run, *map(str, f)]) for run, x in results.items() for f in x.faults)]
     texts = {"card.json": json.dumps(made, ensure_ascii=False, indent=1) + "\n", "card.md": card.markdown(made), "card.html": card.web_page(made), "faults.tsv": "\n".join(faults) + "\n"}
     to = Path(args.to)
@@ -201,7 +206,7 @@ def take_in(args):
     program = None
     if args.account and args.tools:
         listed = files.read_json(Path(args.tools).read_text(encoding="utf-8"))["tools"]
-        program = next((x["name"] for x in listed if args.account.lower() in [a.lower() for a in x.get("people", [])]), None)
+        program = next((THE_TEST_SET if x.get("test_set") else x["name"] for x in listed if args.account.lower() in [a.lower() for a in x.get("people", [])]), None)
     for path in args.readings:
         try:
             reading_lines = files.read_lines(path)

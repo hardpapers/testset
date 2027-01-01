@@ -14,7 +14,8 @@
    "journal": "Mitochondrial DNA Part B",
    "language": {
     "code": "en",
-    "name": "English"
+    "name": "English",
+    "own": ""
    },
    "pages": 2,
    "doi": "10.1080/23802359.2019.1664951",
@@ -22,7 +23,7 @@
     "name": "CC BY 4.0",
     "url": "https://creativecommons.org/licenses/by/4.0/"
    },
-   "group": "examples",
+   "group": "papers",
    "difficulties": [
     {
      "id": "unnumbered-list",
@@ -34,6 +35,8 @@
     }
    ],
    "hardest": {
+    "item": "exa001-ref-0001",
+    "kind": "unnumbered-list",
     "page": 2,
     "picture": "papers/img/exa001-hard.jpg",
     "width": 721,
@@ -41,11 +44,11 @@
     "why": "The list has no numbers: where one reference ends must be read from the layout."
    },
    "answers": {
-    "total": 43,
+    "total": 44,
     "confirmed": 0,
     "by_kind": {
      "References": 10,
-     "Headings": 7,
+     "Headings": 8,
      "Captions": 1,
      "Citations": 10,
      "Links": 1,
@@ -63,7 +66,7 @@
     "pictures": 1,
     "figure_captions": 1,
     "figure_links": 1,
-    "outline": 7,
+    "outline": 8,
     "notes": 2,
     "page_labels": 2,
     "metadata": 1,
@@ -71,7 +74,7 @@
     "affiliations": 3,
     "group references": 20,
     "group figures": 3,
-    "group structure": 11,
+    "group structure": 12,
     "group paper": 9
    },
    "cases": 0,
@@ -95,7 +98,8 @@
    "journal": "SciPost Physics Proceedings",
    "language": {
     "code": "en",
-    "name": "English"
+    "name": "English",
+    "own": ""
    },
    "pages": 6,
    "doi": "10.21468/SciPostPhysProc.12.060",
@@ -103,7 +107,7 @@
     "name": "CC BY 4.0",
     "url": "https://creativecommons.org/licenses/by/4.0/"
    },
-   "group": "examples",
+   "group": "papers",
    "difficulties": [
     {
      "id": "numbered-equations",
@@ -119,6 +123,8 @@
     }
    ],
    "hardest": {
+    "item": "exa002-ref-0015",
+    "kind": "stop-inside-title",
     "page": 6,
     "picture": "papers/img/exa002-hard.jpg",
     "width": 721,
@@ -126,11 +132,11 @@
     "why": "The title itself holds a full stop: “… interactions. I. Analytical results”."
    },
    "answers": {
-    "total": 102,
+    "total": 103,
     "confirmed": 0,
     "by_kind": {
      "References": 17,
-     "Headings": 13,
+     "Headings": 14,
      "Captions": 2,
      "Citations": 21,
      "Links": 23,
@@ -151,7 +157,7 @@
     "figure_links": 3,
     "numbered_equations": 9,
     "equation_links": 19,
-    "outline": 13,
+    "outline": 14,
     "section_links": 1,
     "notes": 3,
     "page_labels": 6,
@@ -161,7 +167,7 @@
     "group references": 38,
     "group figures": 7,
     "group equations": 28,
-    "group structure": 23,
+    "group structure": 24,
     "group paper": 6
    },
    "cases": 0,
@@ -185,7 +191,8 @@
    "journal": "Arquivos Brasileiros de Cardiologia",
    "language": {
     "code": "pt",
-    "name": "Portuguese"
+    "name": "Portuguese",
+    "own": "português"
    },
    "pages": 2,
    "doi": "10.36660/abc.20200561",
@@ -193,7 +200,7 @@
     "name": "CC BY (no version printed)",
     "url": null
    },
-   "group": "examples",
+   "group": "papers",
    "difficulties": [
     {
      "id": "heading-not-english",
@@ -205,6 +212,8 @@
     }
    ],
    "hardest": {
+    "item": "exa003-hea-0002",
+    "kind": "heading-not-english",
     "page": 2,
     "picture": "papers/img/exa003-hard.jpg",
     "width": 721,
@@ -212,11 +221,11 @@
     "why": "The list begins under “Referências”: the heading is not in English."
    },
    "answers": {
-    "total": 44,
+    "total": 45,
     "confirmed": 0,
     "by_kind": {
      "References": 15,
-     "Headings": 2,
+     "Headings": 3,
      "Citations": 17,
      "Notes": 2,
      "Title and DOI": 1,
@@ -228,14 +237,14 @@
    "parts": {
     "reference_list": 15,
     "citations": 17,
-    "outline": 2,
+    "outline": 3,
     "notes": 2,
     "page_labels": 2,
     "metadata": 1,
     "authors": 3,
     "affiliations": 2,
     "group references": 32,
-    "group structure": 6,
+    "group structure": 7,
     "group paper": 6
    },
    "cases": 0,
@@ -263,7 +272,8 @@
    "journal": "Advanced Synthesis & Catalysis",
    "language": {
     "code": "en",
-    "name": "English"
+    "name": "English",
+    "own": ""
    },
    "pages": 7,
    "doi": "10.1002/adsc.201600101",
@@ -271,7 +281,7 @@
     "name": "CC BY (no version printed)",
     "url": null
    },
-   "group": "examples",
+   "group": "papers",
    "difficulties": [
     {
      "id": "several-works-in-one-entry",
@@ -291,6 +301,8 @@
     }
    ],
    "hardest": {
+    "item": "exa004-ref-0002",
+    "kind": "split-entry",
     "page": 6,
     "picture": "papers/img/exa004-hard.jpg",
     "width": 721,
@@ -298,14 +310,14 @@
     "why": "Seven works without titles under one number; the entry goes on in the next column."
    },
    "answers": {
-    "total": 139,
+    "total": 143,
     "confirmed": 0,
     "by_kind": {
      "References": 21,
-     "Headings": 8,
+     "Headings": 9,
      "Captions": 11,
      "Citations": 33,
-     "Links": 22,
+     "Links": 25,
      "Notes": 15,
      "Figures": 10,
      "Tables": 1,
@@ -323,9 +335,9 @@
     "figure_links": 19,
     "table_places": 1,
     "table_captions": 1,
-    "table_links": 3,
+    "table_links": 6,
     "table_cells": 1,
-    "outline": 8,
+    "outline": 9,
     "notes": 15,
     "page_labels": 7,
     "metadata": 1,
@@ -333,8 +345,8 @@
     "affiliations": 3,
     "group references": 54,
     "group figures": 39,
-    "group tables": 5,
-    "group structure": 30,
+    "group tables": 8,
+    "group structure": 31,
     "group paper": 11
    },
    "cases": 0,
@@ -345,6 +357,115 @@
    "pdf": "data/pdfs/exa004.pdf",
    "page": "papers/exa004.html",
    "correct": "correct/exa004.html"
+  },
+  {
+   "id": "exa005",
+   "title": "微重力条件下PCM液桥内固液相变过程及热毛细对流数值模拟",
+   "authors": [
+    "张永春",
+    "董文利",
+    "孙涛",
+    "高胤宇",
+    "李至柔",
+    "段文豪",
+    "周小明"
+   ],
+   "year": 2024,
+   "journal": "空间科学学报",
+   "language": {
+    "code": "zh-CN",
+    "name": "Chinese",
+    "own": "中文"
+   },
+   "pages": 8,
+   "doi": "10.11728/cjss2024.03.2023-0105",
+   "licence": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "group": "papers",
+   "difficulties": [
+    {
+     "id": "heading-not-english",
+     "name": "heading not in English"
+    },
+    {
+     "id": "script-chinese",
+     "name": "in Chinese"
+    },
+    {
+     "id": "two-scripts-in-entry",
+     "name": "two scripts in one reference"
+    },
+    {
+     "id": "split-entry",
+     "name": "split reference"
+    },
+    {
+     "id": "split-list",
+     "name": "list over several pages"
+    }
+   ],
+   "hardest": {
+    "item": "exa005-hea-0002",
+    "kind": "heading-not-english",
+    "page": 7,
+    "picture": "papers/img/exa005-hard.jpg",
+    "width": 721,
+    "height": 361,
+    "why": "The list begins under “参考文献”: the heading is in Chinese, most of the entries are in English, and three are printed in both."
+   },
+   "answers": {
+    "total": 106,
+    "confirmed": 0,
+    "by_kind": {
+     "References": 15,
+     "Headings": 20,
+     "Captions": 9,
+     "Citations": 11,
+     "Links": 13,
+     "Equations": 8,
+     "Notes": 3,
+     "Figures": 7,
+     "Tables": 2,
+     "Title and DOI": 1,
+     "Authors": 7,
+     "Affiliations": 2,
+     "Page numbers": 8
+    }
+   },
+   "parts": {
+    "reference_list": 15,
+    "citations": 11,
+    "pictures": 7,
+    "figure_captions": 7,
+    "figure_links": 11,
+    "table_places": 2,
+    "table_captions": 2,
+    "table_links": 2,
+    "table_cells": 2,
+    "numbered_equations": 8,
+    "outline": 20,
+    "notes": 3,
+    "page_labels": 8,
+    "metadata": 1,
+    "authors": 7,
+    "affiliations": 2,
+    "group references": 26,
+    "group figures": 25,
+    "group tables": 6,
+    "group equations": 8,
+    "group structure": 31,
+    "group paper": 10
+   },
+   "cases": 0,
+   "giver": null,
+   "giver_link": null,
+   "with_ai": false,
+   "state": "draft",
+   "pdf": "data/pdfs/exa005.pdf",
+   "page": "papers/exa005.html",
+   "correct": "correct/exa005.html"
   },
   {
    "id": "con001",
@@ -365,7 +486,8 @@
    "journal": "Chemical Science",
    "language": {
     "code": "en",
-    "name": "English"
+    "name": "English",
+    "own": ""
    },
    "pages": 6,
    "doi": "10.1039/d5sc08263c",
@@ -373,7 +495,7 @@
     "name": "CC BY 3.0",
     "url": "https://creativecommons.org/licenses/by/3.0/"
    },
-   "group": "examples",
+   "group": "papers",
    "difficulties": [
     {
      "id": "several-works-in-one-entry",
@@ -389,6 +511,8 @@
     }
    ],
    "hardest": {
+    "item": "con001-ref-0002",
+    "kind": "several-works-in-one-entry",
     "page": 6,
     "picture": "papers/img/con001-hard.jpg",
     "width": 721,
@@ -396,14 +520,14 @@
     "why": "Ten works under one number, with sentences between them; the entry goes on in the next column."
    },
    "answers": {
-    "total": 99,
+    "total": 106,
     "confirmed": 0,
     "by_kind": {
      "References": 13,
-     "Headings": 12,
+     "Headings": 13,
      "Captions": 6,
      "Citations": 14,
-     "Links": 20,
+     "Links": 26,
      "Notes": 8,
      "Figures": 5,
      "Tables": 1,
@@ -421,9 +545,9 @@
     "figure_links": 19,
     "table_places": 1,
     "table_captions": 1,
-    "table_links": 1,
+    "table_links": 7,
     "table_cells": 1,
-    "outline": 12,
+    "outline": 13,
     "notes": 8,
     "page_labels": 6,
     "metadata": 1,
@@ -431,8 +555,8 @@
     "affiliations": 3,
     "group references": 27,
     "group figures": 29,
-    "group tables": 3,
-    "group structure": 26,
+    "group tables": 9,
+    "group structure": 27,
     "group paper": 14
    },
    "cases": 5,
