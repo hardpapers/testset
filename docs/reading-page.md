@@ -32,7 +32,7 @@ The **plan** names the reader's number, the papers, and for each paper the kinds
 
 ```
 {"id":"trial-R1","reader":"c0001","title":"Reading page","papers":[
-  {"id":"tri001","pdf":"PMC1.pdf","place":"T1","kinds":[{"type":"ref","way":"draft"}]},
+  {"id":"vale01","pdf":"vale.pdf","place":"T1","kinds":[{"type":"ref","way":"draft"}]},
   {"id":"tri006","pdf":"PMC6.pdf","place":"T6","kinds":[{"type":"ref","way":"blind","blind_first":20}]}]}
 ```
 
@@ -47,7 +47,8 @@ The **plan** names the reader's number, the papers, and for each paper the kinds
 | `practice` | the answers are left out of everything |
 | `planted` | so many lines of this paper are made wrong on purpose (needs `--key`) |
 | `back` | for the whole page: `{"href": "../index.html", "text": "All papers"}`, a link back to another page |
-| `public` | for the whole page: `{"issue": "https://github.com/.../issues/new?title=..."}`. Anybody may correct: a short start, and at the end one button copies the answers and opens that address. The person pastes and sends them; the page sends nothing |
+| `public` | for the whole page: `{"issue": "https://github.com/.../issues/new?title=..."}`. Anybody may correct: a short start, and at the end one button copies the answers and opens that address. The person pastes and sends them; the page sends nothing. A saved file is called `answers-<paper>.txt`, because GitHub takes no `.jsonl` in an issue |
+| `only_given` | for the whole page, `true`: the paper holds only the cases that were given. The page says so, and nothing can be added |
 
 - **A proposal that the reader must not see first is not in the file at all**, so nobody can find it by looking at the source of the page. The builder stops if a visible proposal points to a hidden one.
 - **A paper whose licence stands only in a record** has no picture in the page, because its PDF is never passed on. The reader opens it at its own address.

@@ -1,5 +1,11 @@
 # Changes
 
+## 0.1.2, 1 January 2027
+
+- A new start page and a new look for all pages.
+- The page Papers: all papers with a picture of the hardest place, search and filters, and what is still missing.
+- Correcting a paper: a paper that came with a case says that only the given cases are shown; the saved file has a name that a GitHub issue accepts.
+
 ## 0.1.1, 1 January 2027
 
 - An example of a case on the start page.

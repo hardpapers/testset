@@ -131,7 +131,7 @@ def build(plan, answers, pdfs, dpi=130, key=None):
         if not shown:
             out["url"] = paper.get("url") or ("https://doi.org/" + paper["doi"] if paper.get("doi") else None)
         papers.append(out)
-    pack = {"format": "testset-pack/1", "id": plan["id"], "reader": plan["reader"], "title": plan.get("title"), "papers": papers, **{k: plan[k] for k in ("back", "public") if k in plan}}
+    pack = {"format": "testset-pack/1", "id": plan["id"], "reader": plan["reader"], "title": plan.get("title"), "papers": papers, **{k: plan[k] for k in ("back", "public", "only_given") if k in plan}}
     text = json.dumps(pack, ensure_ascii=False).replace("<", "\\u003c")
     page = (HERE / "page" / "reader.html").read_text(encoding="utf-8")
     page = page.replace("<title>Reading page</title>", f"<title>{html.escape(plan.get('title') or 'Reading page')}</title>", 1)

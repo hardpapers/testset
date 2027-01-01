@@ -391,7 +391,7 @@ function pointing(svg, pic) {
   const at = e => { const b = svg.getBoundingClientRect(); return [(e.clientX - b.left) / b.width * pic.w, (e.clientY - b.top) / b.height * pic.h]; };
   const row = to => rowsOf().filter(r => r.state !== "none" && r.marks.some(m => m[0] === pic.page && inside([to[0], to[1], to[0], to[1]], m))).sort((a, b) => a.marks.length - b.marks.length)[0];
   const nearest = to => { let best = -1, d = 14; pic.words.forEach((w, i) => { const dx = Math.max(w[0] - to[0], 0, to[0] - w[2]), dy = Math.max(w[1] - to[1], 0, to[1] - w[3]); if (dx + 2 * dy < d) { d = dx + 2 * dy; best = i; } }); return best; };
-  const marked = () => MARKED.includes(K.type), may = () => card ? marked() : marked() && (K.way !== "blind" || !!K.blind_first || groups[G].blind);
+  const marked = () => MARKED.includes(K.type), may = () => card ? marked() : marked() && !PACK.only_given && (K.way !== "blind" || !!K.blind_first || groups[G].blind);
   const boxed = (a, b) => [pic.page, Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[0], b[0]), Math.max(a[1], b[1])];
   const area = box => { if (!card) makeCard({ how: "new", i: own().length, content: {}, marks: [], state: "open" }); if (!card) return; const idx = []; pic.words.forEach((w, i) => { const x = (w[0] + w[2]) / 2, y = (w[1] + w[3]) / 2; if (x > box[1] && x < box[3] && y > box[2] && y < box[4]) idx.push(i); }); mark(pic.page, idx, box); };
   svg.addEventListener("pointerdown", e => { if (e.button) return; from = at(e); if (e.pointerType === "mouse") svg.setPointerCapture(e.pointerId); });
@@ -547,7 +547,7 @@ function blindNow(p = P, k = K) {
   const c = S.lists[listKey(p, k)];
   return !(c && c.early) && own(p, k).filter(a => !a.later).length < limitOf(k);
 }
-const listed = (p, k) => k.complete && !(k.way === "blind" && !k.blind_first) && eachCount(p, k) == null; // "is anything missing?" belongs to it
+const listed = (p, k) => k.complete && !PACK.only_given && !(k.way === "blind" && !k.blind_first) && eachCount(p, k) == null; // "is anything missing?" belongs to it
 function finished(p, k) {
   if (blindNow(p, k)) return false;
   if (k.way === "blind" && eachCount(p, k) == null && !k.blind_first) return true;
@@ -601,7 +601,7 @@ function draw(focus) {
   const about = blind ? (K.blind_first ? `Mark the first ${K.blind_first} yourself, from the start of the list. Then you are shown the rest.` : `Here you are shown nothing, on purpose: mark each ${kd.one} yourself.`) + (P.pictures.length ? (kd.frame ? " Draw a frame round it on the page." : " Click its first word on the page, then its last word.") : " Copy it from the paper.")
     : g.empty ? `On ${g.pages.length > 1 ? "pages" : "page"} ${spans(g.pages)} no ${kd.one} was taken. Look through ${g.pages.length > 1 ? "them" : "it"}: is that right?${P.pictures.length && !kd.frame ? " If one is missing, click its first and its last word." : ""}`
     : K.way === "blind" && eachCount(P, K) != null ? "Here you are shown nothing, on purpose: write what is printed."
-    : !open.length ? "" : `Compare with the page. Wrong: click it. ${MARKED.includes(K.type) && P.pictures.length ? "Missing (no colour on the page): " + (kd.frame ? "draw a frame round it." : "click its first and its last word.") : ""}${g.rows.some(r => r.state !== "none" && alsoIn(wordsIn(r.marks), keyOf(r)).length) ? " Striped: words taken by two lines." : ""}`;
+    : !open.length ? "" : `Compare with the page. Wrong: click it. ${PACK.only_given ? `Only the given cases are shown; the other ${kd.many} are not part of it.` : MARKED.includes(K.type) && P.pictures.length ? "Missing (no colour on the page): " + (kd.frame ? "draw a frame round it." : "click its first and its last word.") : ""}${g.rows.some(r => r.state !== "none" && alsoIn(wordsIn(r.marks), keyOf(r)).length) ? " Striped: words taken by two lines." : ""}`;
   const list = el("ol", { class: "lines", id: "lines" }, ...g.rows.map(r => line(r)));
   if (card && card.row.how === "new") list.append(el("li", { class: "on" }, card.node));
   const old = $("lines"), top = old ? old.scrollTop : 0;
@@ -625,7 +625,7 @@ function line(r) {
 }
 function foot(g, open) {
   const kd = KINDS[K.type], need = el("span", { class: "soft", id: "said", role: "status" }), last = groups.every((x, i) => i === G || groupDone(x));
-  const add = !card && (MARKED.includes(K.type) && (K.way === "draft" || K.blind_first || g.blind)) && !P.pictures.length ? el("button", { type: "button", class: "quiet", onclick: () => openCard(null) }, `Write a ${kd.one}`) : null;
+  const add = !card && !PACK.only_given && (MARKED.includes(K.type) && (K.way === "draft" || K.blind_first || g.blind)) && !P.pictures.length ? el("button", { type: "button", class: "quiet", onclick: () => openCard(null) }, `Write a ${kd.one}`) : null;
   let go = null;
   if (card) { /* one thing at a time: the open line first */ }
   else if (g.blind) { const n = g.rows.length, closed = S.lists[listKey()]; go = el("button", { type: "button", id: "all", onclick: closed ? onward : () => closeBlind(n) }, closed ? "Go on" : n ? `That is all: ${n}` : `There is none`); }
@@ -912,7 +912,7 @@ function welcome(box) {
   const again = S.sittings.length > 0;
   const how = el("ul", {}, el("li", {}, "You see a page of the paper and, beside it, the list of what a program took from it: each thing with its colour on the page, each in one line."), el("li", {}, "All right? One button for the whole page. Something wrong? Click its line, or its colour, and put it right."), el("li", {}, "No colour on a reference means it was not taken: click its first and its last word to add it."));
   if (PRACTICE) return box.replaceChildren(el("h1", {}, again ? "Welcome back" : PACK.title || "Practice"), el("section", { class: "card" }, el("p", {}, `${PACK.papers.length} invented papers to try the page on. Some lines are wrong on purpose. Here, and only here, the page tells you at once which ones.`), how, el("p", {}, "Nothing is counted, sent or saved as a file.")), el("button", { type: "button", onclick: () => begin("none") }, again ? "Go on" : "Begin"));
-  const open = el("input", { type: "file", accept: ".jsonl", hidden: true }), note = el("p", { class: "warn", role: "status" });
+  const open = el("input", { type: "file", accept: ".jsonl,.txt", hidden: true }), note = el("p", { class: "warn", role: "status" });
   open.addEventListener("change", async () => { if (open.files[0]) { try { read(await open.files[0].text(), note); } catch (e) { note.textContent = "This file cannot be used: " + e.message; } } open.value = ""; });
   const works = v => el("label", { class: "choice" }, el("input", { type: "radio", name: "works", value: v, checked: S.program != null && (S.program === "none") === (v === "no") }), el("span", {}, v === "no" ? "No" : "Yes (you are welcome; two people of one program count as one)"));
   const which = el("input", { type: "text", value: S.program && S.program !== "none" ? S.program : "", "aria-label": "Which program" }), ask = el("p", {}, "Which one? ", which), go = el("button", { type: "submit" }, again ? "Go on" : "Begin");
@@ -948,7 +948,7 @@ function lines() {
 }
 function saveFile() {
   const text = lines().map(l => JSON.stringify(l)).join("\n") + "\n", url = URL.createObjectURL(new Blob([text], { type: "application/octet-stream" }));
-  const a = el("a", { href: url, download: `reading-${PACK.id}-${PACK.reader}-${clock().replace(/[ :]/g, "-")}.jsonl` });
+  const a = el("a", { href: url, download: PUBLIC ? `answers-${PACK.papers[0].id}.txt` : `reading-${PACK.id}-${PACK.reader}-${clock().replace(/[ :]/g, "-")}.jsonl` });
   document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000);
   S.savedAt = clock(); S.changed = 0; keep();
 }
