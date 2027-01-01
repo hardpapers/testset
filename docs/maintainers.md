@@ -23,7 +23,7 @@ Read what it changes before it goes anywhere. `new/reasons.json` holds a line fo
 1. **Paper.** Open the DOI. Look for it in `data/` and in the issues: is the same place there already?
 2. **Licence.** Read it in the PDF itself. CC BY, CC0 or public domain: the PDF may be included, with the line that says so. Anything else: only the DOI and the answers, never the PDF.
 3. **Check** a file of cases: `python3 testset.py check --cases cases.jsonl`. Correct nothing in silence: ask.
-4. **Draft.** Write the answer into `data/answers.jsonl` with the status `draft`. `source` says who gave it and, if one was used, which AI.
+4. **Draft.** Write the answer into `data/answers.jsonl` with the status `draft`. `source` says who gave it and, if one was used, which AI. What the giver wrote under "Why is it hard?" goes into `why` of the `case` line, word for word and in their language.
 5. **Confirm.** Two people who do not work on the contributor's program answer on the page, without seeing each other's answer. Until then the case is shown as "waiting for confirmation".
 6. **Thank.** The name or pseudonym goes into the list of contributors, if the person wants it.
 

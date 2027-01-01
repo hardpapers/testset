@@ -8,7 +8,7 @@ Three things have a number of their own. Every card names all three.
 | **Rules** | on this page; the texts in `docs/definitions` | something else counts as right |
 | **Scorer** | `testset.py` | the counting changes |
 
-The website and the files are published together as a **release** (this one: 0.1.9). A release that only changes the website leaves the other three alone.
+The website and the files are published together as a **release** (this one: 0.1.10). A release that only changes the website leaves the other three alone.
 
 ## Editions
 
@@ -48,6 +48,7 @@ python3 testset.py changes --before old/data/answers.jsonl --after data/answers.
 
 | Release | Data | Rules | Scorer | |
 |---|---|---|---|---|
+| 0.1.10 | 0.4 | 0.5 | 0.5 | website only: a new list of papers, ten examples, why a paper is hard, a menu of the pages |
 | 0.1.9 | 0.4 | 0.5 | 0.5 | website only: one colour for each kind, one number for a paper |
 | 0.1.8 | 0.4 | 0.5 | 0.5 | Title page field by field, keywords, mentions without a number |
 | 0.1.7 | 0.3 | 0.4 | 0.4 | Results of tools, provisional; the card begins with a few lines; a link may name a scheme; the printed number of a reference has a row of its own |

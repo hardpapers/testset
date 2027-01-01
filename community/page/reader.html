@@ -30,7 +30,7 @@ body:not(.sited) .head [data-tip]::after { left: auto; right: 0; } body:not(.sit
 .icon { width: 1.6rem; height: 1.6rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 #thumbs { overflow-y: auto; scrollbar-width: thin; padding: .5rem .5rem .5rem .7rem; border-right: 1px solid var(--line); min-height: 0; }
 #thumbs button { position: relative; display: block; width: 100%; padding: 0; margin: 0 0 .55rem; border: 1px solid var(--line); border-radius: 4px; background: #fff; overflow: hidden; } #thumbs button[aria-current] { outline: 3px solid var(--main); outline-offset: 0; } #thumbs button:focus-visible { outline: 3px dashed var(--main); }
-#thumbs img { display: block; width: 100%; height: 100%; opacity: .55; } #thumbs svg { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .8; } #thumbs rect { fill: var(--p); } #thumbs rect.done { opacity: .35; }
+#thumbs img { display: block; width: 100%; height: 100%; opacity: .55; } #thumbs svg { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .8; } #thumbs rect { fill: var(--p); fill-opacity: .42; } #thumbs rect.done { fill-opacity: .15; }
 #thumbs em { position: absolute; left: 3px; bottom: 3px; padding: 0 .25rem; border-radius: 3px; background: #fffd; color: #22252a; font: 600 .75rem/1.1rem system-ui, sans-serif; } #thumbs i { position: absolute; right: 3px; bottom: 3px; width: 1.15rem; height: 1.15rem; border-radius: 50%; background: #3b4048; color: #fff; font: 700 .75rem/1.15rem system-ui, sans-serif; text-align: center; }
 .soft { color: var(--soft); font-size: .92rem; }
 .warn { color: var(--warn); font-weight: 600; }
@@ -57,7 +57,7 @@ path.mk { stroke-width: 1.2; stroke-linejoin: round; vector-effect: non-scaling-
 /* one colour for each kind (colours.css), the same on the page and in the list; how far one is is never a colour: done is paler and has a tick, corrected a pencil */
 /*COLOURS.CSS*/
 .somechosen .mk[class*="k-"].done:not(.lit) { stroke-opacity: .2; } .mk[class*="k-"].area { fill-opacity: .03; } .mk[class*="k-"].area.lit { fill-opacity: .1; }
-.mk[class*="k-"].pick { stroke-width: 2.4; stroke-opacity: 1; stroke-dasharray: 6 4; fill-opacity: .14; } .mk[class*="k-"].pick.area { fill-opacity: .06; }
+:is(.somechosen, .sheet) .mk[class*="k-"].pick:not(.lit) { stroke-width: 2.6; stroke-opacity: 1; stroke-dasharray: 7 4; fill-opacity: .16; } :is(.somechosen, .sheet) .mk[class*="k-"].pick.area:not(.lit) { fill-opacity: .06; }
 .mk[class*="k-"].bad { stroke: #b0402c; stroke-width: 2.4; stroke-opacity: 1; }
 .seal { pointer-events: none; } .seal circle { fill: #3b4048; stroke: #fff; stroke-width: 1; } .seal path { fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 li[class*="k-"] { --c: var(--k); --t: color-mix(in srgb, var(--k) 7%, var(--card)); --h: color-mix(in srgb, var(--k) 24%, var(--card)); }
@@ -94,9 +94,9 @@ li.past > .pair > .line:not(.hot):not(:hover) { background: color-mix(in srgb, v
 li.none .line { text-decoration: line-through; color: var(--soft); }
 .foot { flex: none; padding-top: .1rem; }
 .foot .row { margin: .35rem 0; } .bare { margin: .3rem 0 0; font-size: .88rem; color: var(--soft); }
-.shut { float: right; border: 0; background: none; color: var(--soft); font-size: 1.3rem; line-height: 1; padding: 0 .3rem .2rem .5rem; }
+.formrow .last1 { margin-left: auto; }
 .card1 { padding: .45rem .6rem; background: var(--on); }
-.take { font-size: 1rem; line-height: 1.4; overflow-wrap: anywhere; padding: .2rem .5rem; background: var(--card); border-left: 4px solid #5b3a9e; margin: .2rem 0; }
+.take { font-size: 1rem; line-height: 1.4; overflow-wrap: anywhere; padding: .2rem .5rem; background: var(--card); margin: .2rem 0; }
 .advice { margin: .2rem 0; font-size: .82rem; }
 .card1 .row { margin: .35rem 0 0; gap: .35rem .5rem; }
 button.small { padding: .1rem .55rem; font-size: .84rem; font-weight: 500; }
@@ -167,9 +167,14 @@ table.cells td, table.cells th { border: 1px solid var(--line); padding: .1rem .
 @media (max-width: 600px) { body:not(.public) #bar strong, #kept:empty { display: none; } body:not(.public) #bar { flex-wrap: nowrap; } #bar button:not(.ic) { padding: .2rem .6rem; } }
 /*TABS.CSS*/
 /*CARDS.CSS*/
-.thing { overflow: clip; } .hintline { margin: .6rem 0 0; color: var(--soft); font-size: .84rem; } .desk .card1 .tools { position: sticky; bottom: 0; z-index: 1; padding: .25rem 0; background: var(--on); }
+/*PAGES.CSS*/
+@media (max-width: 820px) { .fbar .onpage, .pagepick .pageall { display: none; } }
+.thing { overflow: clip; } .hintline { margin: .6rem 0 0; color: var(--soft); font-size: .84rem; } .desk .high .formrow { position: sticky; bottom: 0; z-index: 1; } .desk .high :is(input, textarea, select) { scroll-margin-bottom: 4.5rem; } .desk .card1 .formrow { margin-top: .45rem; padding: .25rem 0; background: var(--card); }
+/* an opened answer is its card: one outline, the same ground, the words where they stood; only in a list of lines a thin rule above and below says what is open */
+.grid .f:has(#f-absent) { display: none; } .desk .card1 { padding: 0; background: none; } .desk .take { margin: 0; padding: 0 1.5rem 0 0; border: 0; background: none; font-size: .9rem; } .desk .opened { margin: 0; } .desk .take + .take { margin-top: .4rem; padding-top: .4rem; border-top: 1px solid var(--line); }
+.thing[class*="k-"]:has(.opened) { outline-color: var(--k); } .desk :is(.tree, .foldg, .about1, .ments) .opened { margin: .3rem 0; padding: .35rem .2rem; border-block: 1px solid var(--k); }
 .undo .toread { margin-left: auto; font-weight: 600; color: var(--main); }
-#right.desk { display: flex; flex-direction: column; padding: 0; } #thumbs .cnt { position: absolute; left: 50%; bottom: 3px; transform: translateX(-50%); padding: 0 .3rem; border-radius: .6rem; background: #fffd; color: #22252a; font: 600 .75rem/1.1rem system-ui, sans-serif; } #thumbs .fun { position: absolute; right: 2px; top: 2px; display: none; padding: 2px; border-radius: 4px; background: #fffe; color: #22252a; line-height: 0; } #thumbs button:hover .fun, #thumbs .fun.on { display: block; } #thumbs .fun.on { background: #0a6e4d; color: #fff; } #thumbs .ci { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linejoin: round; } .what1 { flex-wrap: wrap; margin-bottom: .35rem; }
+#right.desk { display: flex; flex-direction: column; padding: 0; } #thumbs .cnt { position: absolute; left: 50%; bottom: 3px; transform: translateX(-50%); padding: 0 .3rem; border-radius: .6rem; background: #fffd; color: #22252a; font: 600 .75rem/1.1rem system-ui, sans-serif; } .what1 { flex-wrap: wrap; margin-bottom: .35rem; }
 </style>
 </head>
 <body>
@@ -210,6 +215,7 @@ addEventListener("load", () => {
 <script>
 /*WORK.JS*/
 /*WAY.JS*/
+/*PAGES.JS*/
 /*DIVIDER.JS*/
 /*TABS.JS*/
 /*CARDS.JS*/
@@ -615,7 +621,7 @@ function makeForm(kind, content, changed) {
     const row = el("div", { class: "f" }, el("label", { for: id }, f.label, f.hint ? el("span", { class: "soft" }, ` (${f.hint})`) : null), input);
     if (f.t === "to") {
       const all = targets(P, f.of), chips = el("div", { class: "chips" }), note = el("p", { class: "warn", role: "status" });
-      const show = () => chips.replaceChildren(...(ids.length ? ids.map(i => { const t = all.find(x => x.id === i); return el("span", { class: "chip" }, el("span", {}, short(t ? t.name : i, 60)), el("button", { type: "button", "aria-label": "Take away " + (t ? t.name : i), onclick: () => { ids = ids.filter(x => x !== i); show(); changed(); } }, "×")); }) : [el("span", { class: "soft" }, "Nothing")]));
+      const show = () => chips.replaceChildren(...(ids.length ? ids.map(i => { const t = all.find(x => x.id === i); return el("span", { class: "chip" }, el("span", {}, short(t ? t.name : i, 60)), el("button", { type: "button", "aria-label": "Take away " + (t ? t.name : i), title: "Take this one away", onclick: () => { ids = ids.filter(x => x !== i); show(); changed(); } }, "×")); }) : [el("span", { class: "soft" }, "Nothing")]));
       const add = () => {
         const bad = [];
         const wanted = all.some(t => t.name === squeeze(input.value)) ? [input.value] : input.value.split(/[,;]/);
@@ -654,7 +660,7 @@ function makeForm(kind, content, changed) {
         if (f.t === "to" && input.value.trim()) out.push("Press Enter to add the target, or empty its field.");
         if (f.t === "int" && c[f.k] !== undefined && (!Number.isInteger(c[f.k]) || c[f.k] < 1 || (f.k !== "level" && c[f.k] > P.pages))) out.push(`${f.label}: a whole number${f.k === "level" ? "" : " up to " + P.pages}.`);
       }
-      if (fixed && c.printed !== false && (c.value === undefined || boxes.author && !c.author)) out.push(c.value === undefined ? c.field === "email" ? "Say whether one is printed." : "Write it as printed, or tick that it is not printed." : "Choose its author.");
+      if (fixed && c.printed !== false && (c.value === undefined || boxes.author && !c.author)) out.push(c.value === undefined ? c.field === "email" ? "Say whether one is printed." : "Write it as printed, or press “Not in the PDF”." : "Choose its author.");
       if (fixed && fixed.field === "year" && c.value !== undefined && !/^(1[5-9]|20)\d\d$/.test(c.value)) out.push("A year has four digits.");
       if (/[^\s@]+@[^\s@]+\.[a-z]{2,}/i.test(JSON.stringify(c))) out.push("Write [e-mail] in place of the e-mail address.");
       if (c.parts && c.parts.length === 1) out.push("One part is no part: leave the parts empty, or write the others too.");
@@ -739,7 +745,7 @@ const spanList = l => l.reduce((o, n) => { const a = o.at(-1); if (a && a[1] ===
 /* One thing in one line: number and text together. */
 function parts(kind, c) {
   const num = (k, types) => (c[k] || []).map(i => { const t = targets(P, types).find(x => x.id === i); return t ? t.num || short(t.name, 24) : i; }).join(", ") || "nothing";
-  if (kind === "metadata" && c.field) return [(PACK.fields || {})[c.field] || c.field, c.printed === false ? "Not printed" : c.field === "email" ? "Printed, not copied here" : c.value == null ? "Left open" : [].concat(c.value).join("; "), ""];
+  if (kind === "metadata" && c.field) return [(PACK.fields || {})[c.field] || c.field, c.printed === false ? "Not in the PDF" : c.field === "email" ? "Printed, not copied here" : c.value == null ? "Left open" : [].concat(c.value).join("; "), ""];
   if (kind === "ref") return [c.label ? /^\w+$/.test(c.label) ? `[${c.label}]` : c.label : "", c.text || "", c.parts ? `${c.parts.length} works` : ""];
   if (kind === "citation") return ["", c.text || "", "→ " + num("to", ["ref"])];
   if (kind === "link") return ["", c.text || "", "→ " + (c.to || []).map(i => (targets(P, ["caption", "equation", "heading", "note", "table"]).find(x => x.id === i) || { name: i }).name).map(t => short(t, 26)).join(", ") || "→ nothing"];
@@ -798,7 +804,7 @@ function thumbs() {
 }
 function toPage(page) {
   if (DESK) return toPageDesk(page);
-  if (card && card.changed()) return said("Keep or close the open line first.");
+  if (card && card.changed()) return said("Save or discard your change first.");
   const has = groups.map((g, i) => [g, i]).filter(([g]) => g.page === page || g.empty && g.pages.includes(page)), to = has.find(([g]) => !groupDone(g)) || has[0];
   if (to) { if (to[1] !== G) turn(to[1]); } goTo(to && to[0].rows[0] && to[0].rows[0].marks[0] && to[0].rows[0].marks[0][0] === page ? to[0].rows[0].marks : null, page);
 }
@@ -932,9 +938,20 @@ function readWords(kind, sel, old = {}) {
   return out;
 }
 const openCard = r => makeCard(r || { how: "new", i: own().length, content: {}, marks: [], state: "open" });
+/* A reference of several works: all its words once, each work on a line of its own. Null if a work does not stand in the words as it is listed. */
+function byWork(c) {
+  const t = c.text || "", at = []; if (!c.parts || c.parts.length < 2) return null; let from = 0;
+  for (const p of c.parts) { const i = t.indexOf(p.text, from); if (i < 0) return null; at.push(i - (/\(?[a-z]{1,2}[).]\s*$/.exec(t.slice(from, i)) || [""])[0].length); from = i + p.text.length; }
+  return [t.slice(0, at[0]).trim(), ...at.map((a, i) => t.slice(a, at[i + 1]).trim())].filter(Boolean).map(x => el("div", {}, x)).concat(...["dois", "urls"].map(k => (c[k] || []).map(v => el("span", { class: "tag" }, (k === "dois" ? "DOI " : "") + v))));
+}
+/* The opened answer comes whole into view, field and buttons; if it is higher than the list, its top, and only then the buttons stay at the lower edge. */
+function showOpened() {
+  const e = document.querySelector(".clist .opened"), l = e && e.closest(".clist"); if (!e) return; const box = l.getBoundingClientRect(), head = e.closest(".pg") && e.closest(".pg").querySelector(".pgh"), top = box.top + (head ? head.offsetHeight : 0) + 6, r = e.getBoundingClientRect(), high = r.height > box.bottom - top - 12;
+  e.classList.toggle("high", high); if (high ? Math.abs(r.top - top) > 2 && !e.contains(document.activeElement && document.activeElement.matches("input, textarea") ? document.activeElement : null) : r.top < top) l.scrollTop += r.top - top; else if (!high && r.bottom > box.bottom - 12) l.scrollTop += r.bottom - box.bottom + 12;
+}
 function makeCard(r, half, told) {
   if (!told) { const j = judge(r); if (j && j.good === false) told = j; }
-  if (card) { if (card.changed()) return said("Keep or close the open one first."); shut(); }
+  if (card) { if (card.changed()) return said("Save or discard your change first."); shut(); }
   const kind = K.type, kd = KINDS[kind], isNew = r.how !== "draft", blank = r.how === "new" || r.how === "own" && !r.a, old = r.item ? S.done[r.item.id] : r.a;
   const pictures = P.pictures.length > 0, marks = MARKED.includes(kind) && pictures, quick = QUICK.includes(kind) && marks, edit = { open: !quick };
   const form = makeForm(kind, half && half.content || r.content, () => c.refresh()), before = JSON.stringify(makeForm(kind, r.content, () => {}).read());
@@ -952,29 +969,32 @@ function makeCard(r, half, told) {
     const also = c.join || c.first ? [] : alsoIn(new Set(c.sel.map(w => w.join())), keyOf(r));
     take.hidden = BLOCK.includes(kind) || kind === "pagelabel";
     const other = r.item && now.label && r.item.content.label && now.label !== r.item.content.label && kind === "ref";
-    take.replaceChildren(...(c.first ? [el("b", {}, c.first.word[4]), el("span", { class: "soft" }, " … now click the last word")] : empty ? [el("span", { class: "soft" }, marks ? kd.frame ? "Draw a frame round it on the page." : "Click its first word on the page, then its last word. Start at the number if it has one." : "Write it here.")] : whole(kind, now)), other ? el("div", { class: "warn" }, `This is number ${now.label}; the line was number ${r.item.content.label}. Each number has its own line.`) : "", also.length ? el("div", { class: "warn" }, `Striped words: also in ${also.map(nameOf).join(", ")}.`) : "");
-    second.hidden = !c.second && !c.join;
+    take.replaceChildren(...(c.first ? [el("b", {}, c.first.word[4]), el("span", { class: "soft" }, " … now click the last word")] : empty ? [el("span", { class: "soft" }, marks ? kd.frame ? "Draw a frame round it on the page." : "Click its first word on the page, then its last word. Start at the number if it has one." : "Write it here.")] : DESK && kind === "ref" && now.label ? [el("b", { class: "num" }, whole(kind, now)[0].textContent.trim()), el("span", {}, ...(byWork(now) || whole(kind, now).slice(1).filter(x => x != null)))] : whole(kind, now)), other ? el("div", { class: "warn" }, `This is number ${now.label}; the line was number ${r.item.content.label}. Each number has its own line.`) : "", also.length ? el("div", { class: "warn" }, `Striped words: also in ${also.map(nameOf).join(", ")}.`) : "");
+    take.classList.toggle("refline", !!DESK && !c.first && !empty && kind === "ref" && !!now.label); second.hidden = !c.second && !c.join;
     frames.replaceChildren(...(kd.pages && c.boxes.length > 1 ? c.boxes.map(b => small(`Take away the frame on page ${b[0]}`, () => { c.boxes = c.boxes.filter(x => x !== b); c.touched = true; form.set("page", String(c.boxes[0][0])); c.refresh(); })) : []));
     if (c.second) second.replaceChildren(el("span", { class: "soft" }, c.second.known ? "The other one is in the list already: " : "A line of its own: "), ...whole(kind, c.second.content));
     if (c.join) second.replaceChildren(el("span", { class: "soft" }, "Joined with the next line, which then disappears: "), ...whole(kind, c.join.content).slice(0, 2));
-    go.textContent = r.item && !moved ? "It is right" : blank ? "Keep it" : "Keep the change";
-    if (told && !moved && !blank) go.textContent = "Keep the change";
+    go.textContent = r.item && !moved ? "Right" : blank ? "Keep it" : "Save my change"; { const begun = moved || !!c.first || c.splitting; drop.hidden = !begun; close.hidden = begun; } if (notIn) { const off = now.printed === false; notIn.hidden = off; farAs.hidden = !off; }
+    if (told && !moved && !blank) go.textContent = "Save my change";
     go.disabled = !(r.item && !moved) && faults.length > 0 || !!told && !moved; need.textContent = go.disabled && !empty && faults[0] || "";
     if (typed && moved) { S.open = { key, kind: listKey(), how: r.how, id: r.item ? r.item.id : r.i, content: now, marks: c.touched ? c.boxes : undefined, remark: squeeze(remark.value) }; clearTimeout(makeCard.t); makeCard.t = setTimeout(() => keep(), 400); }
-    paint();
+    paint(); if (DESK && typed) requestAnimationFrame(showOpened);
   };
   const small = (t, f, hide) => hide ? null : el("button", { type: "button", class: "quiet small", onclick: f }, t);
+  const ofField = kind === "metadata" && r.content.field, lower = n => /^.[A-Z]/.test(n) ? n : n[0].toLowerCase() + n.slice(1);
+  const farAs = ofField ? el("p", { class: "soft advice", hidden: true }, "Not in the PDF, as far as we see") : null, notIn = ofField ? small("Not in the PDF", () => { const a = fields.querySelector("#f-absent"); a.checked = true; a.dispatchEvent(new Event("input", { bubbles: true })); record(); }) : null; if (notIn) notIn.title = `The PDF does not give the ${lower((PACK.fields || {})[ofField] || ofField)}: a program should answer nothing here`;
   const editor = small("Edit the text", () => { edit.open = true; c.refresh(false); const i = fields.querySelector(`#f-${kd.main}`); if (i) i.focus(); });
   const place = marks && !["equation", "table", "citation", "link"].includes(kind) && !blank;
   const next = () => { const l = rowsOf(), i = l.findIndex(x => keyOf(x) === keyOf(r)); return l.slice(i + 1).find(x => x.state !== "none"); };
-  const tip = el("p", { class: "soft advice" }, kd.frame ? "Wrong frame? Pull its edges or corners." + (kd.pages ? " It goes on on another page? Draw a frame there too." : "") : "The dashed frame on the page: the words of this line. Click the first and the last word to take those instead; words outside the frame are added.");
+  const tip = el("p", { class: "soft advice" }, kd.frame ? "Wrong frame? Pull its edges or corners." + (kd.pages ? " It goes on on another page? Draw a frame there too." : "") : "Wrong words? Type them, or click the first and the last word on the page.");
   const more = el("div", { class: "row", hidden: !remark.value }, small("I cannot tell", () => record("unsure")), small("Remark", () => { note.hidden = !note.hidden; if (!note.hidden) remark.focus(); }), small("What counts?", () => { help.hidden = !help.hidden; }));
-  c.node = el("form", { class: "card1" }, el("button", { type: "button", class: "shut", title: "Close without a change (Esc)", "aria-label": "Close without a change", onclick: () => { shut(); draw(r.how === "new" ? "head" : keyOf(r)); } }, "×"), r.item && r.item.beside ? el("div", { class: "soft" }, r.item.beside) : kd.each === "ref" ? el("div", { class: "soft" }, targets(P, ["ref"])[r.i].name) : kd.each === "page" ? el("div", { class: "soft" }, `Page ${pageOf(r)} of the file`) : null, take, second, told && (told.should || told.none) ? el("div", { class: "verdict good" }, should(told, el("b", {}, "Practice: "))) : null,
-    marks && !blank ? tip : null, frames, fields,
-    el("div", { class: "row tools" }, go,
+  const leave = () => { shut(); draw(r.how === "new" ? "head" : keyOf(r)); }, drop = small("Discard my change", leave), close = small("Close", leave); drop.title = "What was there before comes back (Esc)"; close.title = "Nothing is changed (Esc)"; close.classList.add("last1");
+  c.node = el("form", { class: "card1" }, r.item && r.item.beside ? el("div", { class: "soft" }, r.item.beside) : kd.each === "ref" ? el("div", { class: "soft" }, targets(P, ["ref"])[r.i].name) : kd.each === "page" ? el("div", { class: "soft" }, `Page ${pageOf(r)} of the file`) : null, take, second, told && (told.should || told.none) ? el("div", { class: "verdict good" }, should(told, el("b", {}, "Practice: "))) : null,
+    marks && !blank ? tip : null, farAs, frames, fields,
+    el("div", { class: "row formrow" }, go, drop, notIn,
       small("Split in two", () => { c.splitting = true; c.first = null; tip.className = "advice"; tip.replaceChildren(el("b", {}, `Now click on the page the first word of the second ${kd.one}.`)); }, !place || !["ref", "heading", "caption", "note", "affiliation"].includes(kind)),
       small("Join with the next", () => { const n = next(); if (!n) return said("There is no next one."); c.join = n; c.second = null; c.touched = true; const was = [...c.sel, ...selOf(n.marks)]; if (was.length) { c.sel = sorted(was); c.boxes = selBoxes(c.sel); } form.set(kd.main, squeeze(form.get(kd.main) + " " + (n.content[kd.main] || ""))); c.refresh(); }, !place || !["ref", "heading", "caption", "note", "affiliation"].includes(kind)),
-      small(notOne(), () => record("none"), !r.item || kd.single || kd.each), small("Take it away", () => { const was = DESK && photo(); shut(); dropOwn(r.i); if (DESK) undo = { was, tab: TAB, text: "1 taken away." }; settle(); keep(true); draw(); }, r.how !== "own" || !r.a || !!kd.each || !!kd.single), editor, small("More", () => { more.hidden = !more.hidden; })), more, need, note, help);
+      small(notOne(), () => record("none"), !r.item || kd.single || kd.each), small("Take it away", () => { const was = DESK && photo(); shut(); dropOwn(r.i); if (DESK) undo = { was, tab: TAB, text: "1 taken away." }; settle(); keep(true); draw(); }, r.how !== "own" || !r.a || !!kd.each || !!kd.single), editor, small("More", () => { more.hidden = !more.hidden; }), close), more, need, note, help);
   const record = how => {
     if (DESK) before1 = photo();
     const note = squeeze(remark.value), base = { at: day(), seconds: lap() + (old ? old.seconds || 0 : 0), ...(note ? { remark: note } : {}) }, later = !blindNow() && !(K.way === "blind" && !K.blind_first);
@@ -999,6 +1019,7 @@ function makeCard(r, half, told) {
   c.node.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches("textarea.big") && !e.shiftKey) { e.preventDefault(); if (!go.disabled) record(); } });
   remark.addEventListener("input", () => c.refresh());
   c.refresh(false); draw(); if (c.boxes.length) seePlace(c.boxes); else if (kd.each === "page") goTo(null, r.i + 1);
+  if (DESK) { showOpened(); requestAnimationFrame(() => requestAnimationFrame(showOpened)); c.node.addEventListener("click", e => { if (e.target.closest("button")) requestAnimationFrame(() => requestAnimationFrame(showOpened)); }); }
   const field = c.node.querySelector(".grid input, .grid textarea"); if (!marks && blank && field) field.focus({ preventScroll: true }); else if (!go.disabled) go.focus({ preventScroll: true });
 }
 function shut() { if (!card) return; card = null; S.open = null; clearTimeout(makeCard.t); keep(); }
@@ -1276,7 +1297,7 @@ if (PACK.back && !PACK.look) { const a = $("back"), g = svgEl("svg", { class: "i
 let walked = false; for (const e of ["pointerdown", "keydown"]) addEventListener(e, () => { walked = true; }, { capture: true });
 function here() {
   if (!P || !K) return ""; if (card && card.row.item) return "#" + card.row.item.id;
-  if (DESK) { const n = topGroup(); return "#part=" + TAB + (n && TAB !== "paper" && TAB !== "structure" ? "&page=" + n.dataset.page : ""); }
+  if (DESK && sieve.page != null) return WAY.write({ part: TAB, only: sieve.page }); if (DESK) { const n = topGroup(); return "#part=" + TAB + (n && TAB !== "paper" && TAB !== "structure" ? "&page=" + n.dataset.page : ""); }
   const g = groups[G] || {}, page = g.page || (g.pages || [])[0] || (g.rows && g.rows[0] && pageOf(g.rows[0])); return "#part=" + groupsIn(P).find(x => x[1].includes(K))[2] + (page ? "&page=" + page : "");
 }
 function follow(hash = here()) { if (walked && PACK.papers.length === 1 && location.hash !== hash) try { history.replaceState(null, "", hash || location.pathname + location.search); } catch { /* the address stays as it is */ } }

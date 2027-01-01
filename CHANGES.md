@@ -2,6 +2,14 @@
 
 Which answers changed from one version of the data to the next: `data/changes.jsonl`, explained in [versions](docs/versions.md).
 
+## 0.1.10, 1 January 2027: the website only, data 0.4 as before
+
+- Papers: every paper in one row, with its hard place, its difficulties and their pages, and the number of answers in each part. Filters stand in the heads of the columns.
+- Ten examples instead of five, with the text that a tool should give under each picture.
+- "Add a hard paper" asks why it is hard, in your own words. They are kept word for word.
+- Look and Check: a menu shows the list of one page only, or of the page you are on.
+- Check: an opened answer is one piece and comes whole into view. Buttons say in words what they do, and none covers what you write. Several works under one number stand once, each on its line.
+
 ## 0.1.9, 1 January 2027: the website only, data 0.4 as before
 
 - Start page: it begins with the goal of the test set and how it is made together. The three ways to contribute come first. The five examples stand lower, as one block with tabs; each says why it is hard and which papers we look for, and shows under both pictures the text that one gets.

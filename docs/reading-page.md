@@ -6,7 +6,7 @@ One HTML file for each reader. It holds the pictures of the pages, the questions
 
 1. Open the practice page first (a file of its own, three invented papers). It is not counted and saves no file. Then open your reading page in a browser.
 2. At the top, one tab for each group of parts, with how much of it is done. At the left every page small: a click goes there. In the middle the page of the paper, on the right the list of what was taken from it, one line each. Every line has its frame on the page, in one colour for each kind of thing: references and citations blue, figures rose, tables green, equations violet, structure amber, what is about the paper grey. **A tick and a paler frame: done. A pencil: corrected. What has no frame was not taken.**
-3. **All right?** One button (or the key A) for the lines of one page, never for a whole paper. One line alone: click it, then “It is right”.
+3. **All right?** One button (or the key A) for the lines of one page, never for a whole paper. One line alone: click it, then “Right”. A line of the title page that the PDF does not give: “Not in the PDF”.
 4. **Something wrong?** Click the line, or its frame on the page. Then click the first and the last word it should have; what is taken changes as you click. A piece that stands elsewhere, as on the next page, is added when you mark it. Or: split in two, join with the next, not a reference at all, edit the text, I cannot tell.
 5. **Something missing?** Click its first and its last word on the page. Start at the number if it has one: it goes into its own box.
 6. Pages on which nothing was taken come last, in one step: is that right?

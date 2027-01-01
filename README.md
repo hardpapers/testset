@@ -2,13 +2,13 @@
 
 **A shared test set, so that tools read scientific papers better.** Difficult PDFs are collected with the right answer for each part of a paper, open to all, so that every tool can find its mistakes and improve. It is made together: everyone can add a paper, check an answer or test a tool. Website: <https://hardpapers.github.io/testset/>
 
-> **Version 0.1.9, first preview. Nothing here is validated yet**: 6 papers, 688 draft answers, 0 checked by people. A card made now says "Provisional".
+> **Version 0.1.10, first preview. Nothing here is validated yet**: 6 papers, 688 draft answers, 0 checked by people. A card made now says "Provisional".
 
 For any program that reads scientific PDFs: reference managers and their plugins, reference and metadata extractors, PDF converters, AI models and assistants, tools of publishers and libraries, accessibility tools. The same hard papers, checked answers and one scorer for all.
 
 ## Three ways to take part
 
-1. **Add a hard paper.** The set grows by the places that are hard to read. A DOI is enough: [the form](https://hardpapers.github.io/testset/contribute.html), or an [issue](https://github.com/hardpapers/testset/issues). If you can, add the right answers, by hand or with your AI ([instructions for it](AGENTS.md)); you read them before you send them. A paper is welcome *because* your program reads it well. A case counts once two people who do not work on your program have confirmed the answer on the page.
+1. **Add a hard paper.** The set grows by the places that are hard to read. A DOI and a few words on what is hard are enough: [the form](https://hardpapers.github.io/testset/contribute.html), or an [issue](https://github.com/hardpapers/testset/issues). If you can, add the right answers, by hand or with your AI ([instructions for it](AGENTS.md)); you read them before you send them. A paper is welcome *because* your program reads it well. A case counts once two people who do not work on your program have confirmed the answer on the page.
 2. **Check the answers.** Open a [paper](https://hardpapers.github.io/testset/papers.html) and compare. One line is already a help.
 3. **Test your tool.** See below.
 
