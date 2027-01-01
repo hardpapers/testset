@@ -1,0 +1,143 @@
+/* One list for the whole paper, one card for each thing: a figure with its picture, captions and mentions; a reference with its citations; the structure as a tree; the paper itself as one table.
+   Used by the page that shows a paper and by the page that checks it. Nothing here knows who looks or what was answered.
+   CARDS.things([{type, items: [{id, content, marks}]}])
+       no page needed. content: the fields of an answer, with "texts" for a caption printed in two languages; marks: its frames [[page, x0, y0, x1, y1], ...] in the picture's own units; names: of a mention, the kind of thing it names outside the paper; optional: right with or without it.
+       gives [{part, page, name, parts: [{id, role, item}], mentions: [{id, role, item, first}], ids}]. Each answer is in "ids" of exactly one thing.
+   CARDS.draw(box, things, {part, picture, open, go, state, more, foot, groupFoot, opened, unfold, roles, empty, fields})
+       picture(page): {w, h, src, words}; open(id): a piece was clicked; go(id): show its place; state(id): "", "ok", "fixed", "mine", "unsure", "none"
+       more(id): an element to put in place of that piece, or null; foot(thing), groupFoot(page, things, last): elements below, or null; opened: Set of things whose mentions are all shown; fields: {title: "Title", ...} the names of the fields of the title page, from testset_tools/about.py
+       back(id): what a click on the sign of a checked one does, or null
+   Each answer has exactly one element with data-id. */
+const CARDS = (() => {
+  const TABLE = /^(table|tab\.|表)/i, EQ = /^(eqs?\b|equations?|式|方程|公式|\(\d+\)$)/i, SHOWN = 3, FREE = many => `A tool may list ${many ? "these" : "this"} or not: neither counts as a fault.`;
+  const cap = t => t ? t[0].toUpperCase() + t.slice(1) : t, tight = t => String(t || "").replace(/\s+/g, "");
+  function things(kinds) {
+    const of = t => (kinds.find(k => k.type === t) || { items: [] }).items, out = [], at = new Map(), used = new Set();
+    const add = (part, page, name, parts, more = {}) => { const t = { part, page: page || 1, name, parts: parts.filter(p => p.item).map(p => ({ id: p.item.id, ...p })), mentions: [], ...more }; for (const p of t.parts) { used.add(p.id); at.set(p.id.replace("@place", ""), t); } out.push(t); return t; };
+    const caps = new Map(of("caption").map(c => [c.id, c])), cells = new Map(of("table").map(x => [x.id, x]));
+    const pageOf = i => i.content.page || (i.marks && i.marks[0] || [])[0], takeCap = i => { const c = caps.get(i.content.caption); return c && !used.has(c.id) ? c : null; };
+    const meta = of("metadata"), people = of("author"), places = of("affiliation");
+    if (meta.length + people.length + places.length) add("paper", 1, "About the paper", [...meta.map(item => ({ role: "metadata", item })), ...people.map(item => ({ role: "author", item })), ...places.map(item => ({ role: "affiliation", item }))]);
+    for (const f of of("figure")) { const c = caps.get(f.content.caption); add("figures", pageOf(f), `${cap(f.content.kind || "figure")} ${f.content.label || c && c.content.label || ""}`.trim(), [{ role: "picture", item: f }, { role: "caption", item: takeCap(f) }]); }
+    for (const f of of("table-place")) { const c = caps.get(f.content.caption); add("tables", pageOf(f), `Table ${c && c.content.label || ""}`.trim(), [{ role: "picture", item: f }, { role: "caption", item: takeCap(f) }, { role: "cells", item: cells.get(f.id.replace("@place", "")) }]); }
+    for (const x of cells.values()) if (!used.has(x.id)) { const c = caps.get(x.content.caption); add("tables", pageOf(x), `Table ${c && c.content.label || ""}`.trim(), [{ role: "caption", item: takeCap(x) }, { role: "cells", item: x }]); }
+    for (const c of caps.values()) if (!used.has(c.id)) add(c.content.kind === "table" ? "tables" : "figures", pageOf(c), `${cap(c.content.kind || "figure")} ${c.content.label || ""}`.trim(), [{ role: "caption", item: c }]);
+    for (const e of of("equation")) add("equations", pageOf(e), e.content.label ? `Equation (${e.content.label})` : "Equation without number", [{ role: "picture", item: e }]);
+    const first = meta.find(m => m.content.field === "title"), title = first ? first.content.value : (meta[0] || { content: {} }).content.title;
+    for (const h of of("heading")) add("structure", pageOf(h), h.content.title, [{ role: "heading", item: h }], { level: Number(h.content.level) || 1, label: h.content.label, title: !!title && tight(h.content.title) === tight(title) });
+    for (const n of of("note")) add("structure", pageOf(n), n.content.mark || "", [{ role: "note", item: n }], { group: "Notes" });
+    for (const n of of("pagelabel")) add("structure", pageOf(n), n.content.label || "No number", [{ role: "pagelabel", item: n }], { group: "Page numbers" });
+    for (const r of of("ref")) add("references", pageOf(r), r.content.label || "", [{ role: "text", item: r }]);
+    const join = (m, role, lost) => {
+      const to = [...new Set((m.content.to || []).map(i => at.get(i)).filter(Boolean))], one = (t, first) => t.mentions.push({ id: m.id, role, item: m, first });
+      if (to.length) return to.forEach((t, i) => one(t, !i));
+      const part = lost(m); let g = out.find(t => t.part === part && t.lost); if (!g) { g = { part, lost: true, page: 1e6, name: "", parts: [], mentions: [] }; out.push(g); } one(g, true);
+    };
+    for (const l of of("link")) join(l, "mention", m => m.names ? { table: "tables", equation: "equations", heading: "structure", section: "structure", note: "structure" }[m.names] || "figures" : TABLE.test(m.content.text) ? "tables" : EQ.test(m.content.text) ? "equations" : "figures");
+    for (const c of of("citation")) join(c, "citation", () => "references");
+    for (const t of out) t.ids = [...t.parts.map(p => p.id), ...t.mentions.filter(m => m.first).map(m => m.id)];
+    return out.map((t, i) => [t, i]).sort((a, b) => a[0].page - b[0].page || a[1] - b[1]).map(x => x[0]);
+  }
+  /* The mentions one sees: all, or the first ones until "more" is clicked. */
+  const seen = (t, opened) => t.lost || t.mentions.length <= SHOWN + 1 || opened && opened.has(key(t)) ? t.mentions : t.mentions.slice(0, SHOWN);
+  const key = t => t.lost ? "lost" : t.parts[0].id;
+
+  const html = (tag, props = {}, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(props)) if (k.startsWith("on")) e.addEventListener(k.slice(2), v); else if (v != null && v !== false) e.setAttribute(k, v === true ? "" : v); e.append(...kids.flat().filter(x => x != null && x !== false && x !== "")); return e; };
+  const svg = d => { const s = document.createElementNS("http://www.w3.org/2000/svg", "svg"), p = document.createElementNS("http://www.w3.org/2000/svg", "path"); s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("class", "ci"); s.setAttribute("aria-hidden", "true"); p.setAttribute("d", d); s.append(p); return s; };
+  const D = { tick: "M4.500 12.500l5 5L19.500 7", pen: "M4 20l1-4.500L16 4.500l3.500 3.500-11 11z", doubt: "M8.500 9a3.500 3.500 0 1 1 5 3.200c-1 .6-1.500 1.200-1.500 2.300M12 18.500v.2", cross: "M6 6l12 12M18 6L6 18", fun: "M4 5h16l-6.500 7.500V19l-3 1.500v-8z", find: "M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13M15.300 15.300L21 21" };
+  const SIGN = { ok: ["tick", "Right"], mine: ["tick", "Added by you"], fixed: ["pen", "Corrected"], unsure: ["doubt", "Cannot tell"], none: ["cross", "Taken away"] };
+  /* A piece of a page, cut out of its picture. */
+  function crop(o, marks, pad = 3) {
+    const m = marks && marks[0], p = m && o.picture(m[0]); if (!p || !p.src) return null; const g = marks.filter(b => b[0] === m[0]);
+    const x0 = Math.max(0, Math.min(...g.map(b => b[1])) - pad), y0 = Math.max(0, Math.min(...g.map(b => b[2])) - pad), x1 = Math.min(p.w, Math.max(...g.map(b => b[3])) + pad), y1 = Math.min(p.h, Math.max(...g.map(b => b[4])) + pad), w = x1 - x0, h = y1 - y0;
+    return html("span", { class: "crop", style: `aspect-ratio:${w.toFixed(1)}/${h.toFixed(1)};--r:${(w / h).toFixed(4)}` }, html("img", { src: p.src, alt: "", draggable: "false", decoding: "sync", style: `width:${100 * p.w / w}%;left:${-100 * x0 / w}%;top:${-100 * y0 / h}%` }));
+  }
+  /* The words of a mention in their line: a few before, a few after. A Chinese sign is as wide as two letters. */
+  const wide = c => /[\u2e80-\uffef]/.test(c) ? 2 : 1, close = (s, n, end) => { const l = [...(end ? [...s].reverse() : s)]; let w = 0, i = 0; while (i < l.length && (w += wide(l[i])) <= n) i++; const k = l.slice(0, i), sp = i < l.length ? k.lastIndexOf(" ") : -1, out = sp > i * .6 ? k.slice(0, sp) : k; return (end ? out.reverse() : out).join("").trim(); };
+  function context(o, m, n = 5) {
+    const b = m.item.marks && m.item.marks[0], p = b && o.picture(b[0]), t = m.item.content.text || ""; if (!p || !p.words) return ["", t, ""];
+    const inside = w => { const x = (w[0] + w[2]) / 2, y = (w[1] + w[3]) / 2; return m.item.marks.some(q => q[0] === b[0] && x > q[1] - 1 && x < q[3] + 1 && y > q[2] - 2 && y < q[4] + 2); };
+    let first = p.words.findIndex(inside), last = first; if (first < 0) { let best = 1e9; p.words.forEach((w, i) => { const d = Math.abs((w[1] + w[3] - b[2] - b[4]) / 2) * 3 + Math.max(0, w[0] - b[3], b[1] - w[2]); if (d < best) { best = d; first = last = i; } }); if (best > 40) return ["", t, ""]; } else while (last + 1 < p.words.length && inside(p.words[last + 1])) last++;
+    const some = (a, z) => p.words.slice(Math.max(0, a), z).map(w => w[4]).join(" "), here = some(first, last + 1), before = some(first - n, first), after = some(last + 1, last + 1 + n);
+    /* the same sign may stand twice in a word ("1902.1"): the one at the place of the frame */
+    const w0 = p.words[first], w1 = p.words[last], share = first === last ? (b[1] - w0[0]) / (w1[2] - w0[0] || 1) * here.length : 0, all = []; for (let i = here.indexOf(t); t && i >= 0; i = here.indexOf(t, i + 1)) all.push(i);
+    const at = all.length ? all.reduce((x, y) => Math.abs(y - share) < Math.abs(x - share) ? y : x) : -1, a = (before + " " + (at < 0 ? "" : here.slice(0, at))).trimStart(), z = ((at < 0 ? "" : here.slice(at + t.length)) + " " + after).trimEnd(), a1 = close(a, 20, true), z1 = close(z, 32);
+    return [a1 ? "… " + a1 + (/\s$/.test(a) ? " " : "") : "", at < 0 && here.length < 90 ? here : t, z1 ? (/^\s/.test(z) ? " " : "") + z1 + " …" : ""];
+  }
+  function draw(box, list, o) {
+    const mine = list.filter(t => t.part === o.part), st = id => o.state ? o.state(id) || "" : "", roles = o.roles || (() => true), drawn = new Set();
+    const mark = id => { const s = SIGN[st(id)], back = s && o.back && o.back(id); return back ? html("button", { type: "button", class: "sig " + st(id), title: `${s[1] === "Right" ? "Checked" : s[1]}. Click to take it back`, "aria-label": `${s[1] === "Right" ? "Checked" : s[1]}. Take it back`, onclick: e => { e.stopPropagation(); back(); } }, svg(D[s[0]])) : s ? html("span", { class: "sig " + st(id), role: "img", "aria-label": s[1], title: s[1] }, svg(D[s[0]])) : null; };
+    /* One piece that can be said right or wrong: a click opens it. */
+    const piece = (id, cls, ...kids) => {
+      drawn.add(id); const own = o.more && o.more(id); if (own) return html("div", { class: "opened", "data-id": id }, own);
+      const say = e => { if (e.target.closest("button, a, input, summary") && e.target !== e.currentTarget) return; e.preventDefault(); o.open(id); };
+      return html("div", { class: `piece ${cls} ${st(id) && "said " + st(id)}`.trim(), "data-id": id, tabindex: "0", role: "button", onclick: say, onkeydown: e => { if (e.key === "Enter" && e.target === e.currentTarget) { e.stopPropagation(); say(e); } }, onpointerenter: () => o.light && o.light(id), onfocus: e => o.light && o.light(id, e.currentTarget.matches(":focus-visible")) }, ...kids, mark(id));
+    };
+    const goTo = (id, text) => html("button", { type: "button", class: "go", title: "Show it on the page", onclick: () => o.go(id) }, text);
+    const where = m => m.item.content.page || (m.item.marks && m.item.marks[0] || [])[0] || "?";
+    const fresh = id => o.news && o.news(id) ? html("span", { class: "fresh" }, "Changed since you answered: look again") : null;
+    function mentions(t, what, none) {
+      if (!roles(t.parts.length && t.part === "references" ? "citation" : "mention")) return [];
+      if (!t.mentions.length) return [html("p", { class: "none" }, none)];
+      const show = seen(t, o.opened), rest = t.mentions.length - show.length;
+      return [html("div", { class: "ments", role: "group", "aria-label": what }, ...show.map(m => { const [a, b, c] = context(o, m), row = [goTo(m.id, what === "Cited" ? `Cited on page ${where(m)}` : `Page ${where(m)}`), html("span", { class: "ctx" }, a, html("b", {}, b), c), fresh(m.id)]; return m.first ? piece(m.id, "ment", ...row) : html("div", { class: "ment also", "data-also": m.id }, ...row); }),
+        rest ? html("button", { type: "button", class: "go unfold", onclick: () => o.unfold(key(t)) }, `${rest} more to see`) : null)];
+    }
+    function card(t, alone) {
+      const times = t.mentions.length, by = r => t.parts.find(p => p.role === r), p = roles("picture") && by("picture"), c = roles("caption") && by("caption"), x = by("text"), all = t.ids.every(id => st(id)), body = html("div", { class: "cbody" }), out = html("article", { class: "thing" + (all ? " past" : "") + (p ? " pict" : ""), "data-thing": key(t) });
+      if (t.lost) {
+        const name = { references: "a reference", equations: "an equation", tables: "a table" }[o.part] || "a figure";
+        body.append(html("h3", {}, `Not joined to ${name}`), ...t.mentions.map(m => { const n = (/\d+/.exec(m.item.content.text || "") || [""])[0], [a, b, c] = context(o, m); return piece(m.id, "ment", goTo(m.id, `Page ${where(m)}`), html("span", { class: "ctx" }, a, html("b", {}, b), c, html("span", { class: "why" }, m.item.names ? "It points outside this paper" : o.part === "references" && n ? `No reference ${n} is printed` : "What it points to is not known")), fresh(m.id)); }));
+        out.append(body); const f = o.foot && o.foot(t, alone); if (f) body.append(f); return out;
+      }
+      if (p) { const own = o.more && o.more(p.id), k = own ? null : crop(o, p.item.marks); if (own) body.append(piece(p.id, "")); else out.append(piece(p.id, "shot", k || html("span", { class: "none" }, "No picture"), fresh(p.id))); }
+      if (x) body.append(piece(x.id, "refline" + (t.name ? "" : " bare1"), html("b", { class: "num" }, t.name ? /^\w+$/.test(t.name) ? `[${t.name}]` : t.name : ""), html("span", {}, x.item.content.text || "", o.extra && o.extra(x.id), fresh(x.id)))); else body.append(html("h3", {}, t.name, times && roles("mention") ? html("span", { class: "soft" }, ` · mentioned ${["", "once", "twice"][times] || times + " times"}`) : null));
+      if (c) body.append(piece(c.id, "caps", ...[c.item.content.text, ...(c.item.content.texts || []).filter(v => !tight(c.item.content.text).includes(tight(v)) && !tight(v).includes(tight(c.item.content.text)))].map(v => html("div", {}, v)), fresh(c.id))); else if (!by("caption") && (o.part === "figures" || o.part === "tables")) body.append(html("p", { class: "none" }, "No caption"));
+      const cells = by("cells"); if (cells && roles("cells")) { const r = cells.item.content.rows || []; body.append(piece(cells.id, "cells", html("span", { class: "go" }, `Its cells: ${r.length} rows, ${Math.max(0, ...r.map(l => l.length))} columns`), fresh(cells.id))); }
+      const low = p && o.part !== "equations" ? html("div", { class: "low" }) : null, last = low || body; if (low) out.classList.add("tall");
+      const end = html("div", { class: "endline" }), said = mentions(t, x ? "Cited" : "Mentioned", x ? "Not cited in the text" : "Not mentioned in the text"), more = said[0] && said[0].querySelector(".unfold"); last.append(...said, end);
+      const f = o.foot && o.foot(t, alone); end.append(...[f, more].filter(Boolean)); out.append(body); if (low) out.append(low); return out;
+    }
+    const heading = t => piece(t.ids[0], `trow h${Math.min(4, t.level)}${t.parts[0].item.optional ? " faint" : ""}`, html("span", { class: "tt" }, t.label ? html("b", {}, t.label + "  ") : "", t.name, t.title && !t.parts[0].item.optional ? html("span", { class: "why" }, "The title of the paper") : null, fresh(t.ids[0])), goTo(t.ids[0], `Page ${t.page}`));
+    const sections = [];
+    if (o.part === "structure") {
+      const tree = mine.filter(t => !t.group && !t.lost), till = tree.findIndex(t => !t.parts[0].item.optional), front = tree.slice(0, till < 0 ? tree.length : till), line = t => { const h = heading(t); if (t.parts[0].item.optional) h.title = FREE(false); return [h, ...(t.mentions.length ? [html("div", { class: "under" }, ...mentions(t, "Mentioned", ""))] : [])]; }; if (tree.length) sections.push(html("section", { class: "pg tree", "data-page": tree[0].page }, ...(front.length ? [html("div", { class: "front", title: FREE(front.length > 1) }, html("span", { class: "soft" }, "Before the first section: a tool may list these or not"), ...front.flatMap(line))] : []), ...tree.slice(front.length).flatMap(line), o.groupFoot && o.groupFoot("headings", tree)));
+      for (const name of ["Notes", "Page numbers"]) {
+        const l = mine.filter(t => t.group === name); if (!l.length) continue; const done = l.reduce((n, t) => n + t.ids.filter(st).length, 0), sum = l.reduce((n, t) => n + t.ids.length, 0);
+        sections.push(html("details", { class: "foldg", open: o.opened && o.opened.has(name), ontoggle: e => o.fold && o.fold(name, e.currentTarget.open) }, html("summary", {}, name, html("span", { class: "soft" }, ` ${l.length}${o.state ? `, ${done} of ${sum} checked` : ""}`)),
+          ...l.flatMap(t => [piece(t.ids[0], "trow note", html("b", { class: "num" }, name === "Notes" ? t.name : ""), html("span", { class: "tt" }, name === "Notes" ? t.parts[0].item.content.text || "" : t.parts[0].item.content.label ? `“${t.parts[0].item.content.label}”` : "No number", fresh(t.ids[0])), goTo(t.ids[0], `Page ${t.page}`)), ...(t.mentions.length ? [html("div", { class: "under" }, ...mentions(t, "Mentioned", ""))] : [])]), o.groupFoot && o.groupFoot(name, l)));
+      }
+      const lost = mine.filter(t => t.lost); sections.push(...lost.map(t => card(t, true)));
+    } else if (o.part === "paper") {
+      for (const t of mine) {
+        const of = r => t.parts.filter(p => p.role === r), all = of("metadata"), m = all.find(x => !x.item.content.field), c = m ? m.item.content : {}, tr = (n, ...v) => html("tr", {}, html("th", { scope: "row" }, n), html("td", {}, ...v)), rows = [];
+        const shown = o.person || (v => v && (v.name || [v.given, v.family].filter(Boolean).join(" ")) || ""), places = of("affiliation");
+        if (m) { const open = o.more && o.more(m.id), line = [["Title", c.title], ["Subtitle", c.subtitle], ["Journal or book", [c.container, c.volume && "volume " + c.volume, c.issue && "issue " + c.issue, c.pages && "pages " + c.pages].filter(Boolean).join(", ")], ["Year", c.year], ["DOI", c.doi]].filter(x => x[1]);
+          rows.push(html("tr", {}, html("td", { colspan: "2", class: "metatd" }, piece(m.id, "meta", open ? "" : html("dl", {}, ...line.flatMap(([n, v]) => [html("dt", {}, n), html("dd", {}, v)])), fresh(m.id))))); }
+        const isOf = x => x.item.content, nameOf = x => (o.fields || {})[isOf(x).field] || isOf(x).field, small = s => /^[A-Z][a-z]/.test(s) ? s[0].toLowerCase() + s.slice(1) : s, told = x => isOf(x).value != null, text = v => Array.isArray(v) ? v.join("; ") : String(v ?? ""), ends = (v, a, z) => v.length > a + z + 40 ? [v.slice(0, a).replace(/\s+\S*$/, ""), html("span", { class: "soft" }, " […] "), v.slice(-z).replace(/^\S*\s+/, "")] : [v];
+        const one = (x, name = null) => piece(x.id, "field", name ? html("span", { class: "soft" }, name + " ") : null, html("span", {}, ...(told(x) ? isOf(x).field === "abstract" ? ends(text(isOf(x).value), 170, 90) : isOf(x).field === "licence" ? ends(text(isOf(x).value), 110, 60) : isOf(x).field === "open_access" ? [`“${text(isOf(x).value)}”`] : [text(isOf(x).value)] : [])), fresh(x.id));
+        const fields = all.filter(x => isOf(x).field), beside = x => ["orcid", "email", "corresponding"].includes(isOf(x).field) && isOf(x).author && people1.has(isOf(x).author), people1 = new Set(of("author").map(a => a.id)), plain = fields.filter(x => told(x) && !beside(x)), pick = (...k) => plain.filter(x => k.includes(isOf(x).field)), row = (name, l, named) => { if (l.length) rows.push(tr(name, named ? html("div", { class: "several" }, ...l.map(x => one(x, nameOf(x)))) : l.map(x => one(x)))); };
+        row("Title", pick("title", "title_other")); row("Journal", pick("journal", "journal_short")); row("Issue", pick("year", "volume", "issue", "pages"), true); row("DOI", pick("doi"));
+        const nextTo = a => fields.filter(x => beside(x) && isOf(x).author === a.id).map(x => piece(x.id, "field beside", html("span", { class: "soft" }, nameOf(x) + " "), isOf(x).field === "orcid" ? text(isOf(x).value) : isOf(x).field === "email" ? "printed, not copied here" : "named as such", fresh(x.id)));
+        if (of("author").length) rows.push(tr("Authors", ...of("author").flatMap(a => [piece(a.id, "auth", html("span", {}, html("b", {}, shown(a.item.content.name)), a.item.content.corresponding ? html("span", { class: "soft" }, a.item.content.corresponding === true ? " (contact)" : " (contact: not certain)") : ""), html("span", { class: "soft" }, (a.item.content.to || []).map(i => places.find(x => x.id === i)).filter(Boolean).map(x => `${x.item.content.mark || ""} ${(x.item.content.institutions || [x.item.content.text])[0] || ""}`.trim()).join("; ") || "No address"), fresh(a.id)), ...nextTo(a)])));
+        if (places.length) rows.push(tr("Addresses", ...places.map(a => piece(a.id, "addr", html("b", { class: "num" }, a.item.content.mark || ""), html("span", {}, a.item.content.text || ""), fresh(a.id)))));
+        row("Dates", pick("received", "revised", "accepted", "published"), true); row("Kind of article", pick("article_kind")); row("Publisher", pick("publisher")); row("Open access", pick("open_access")); row("Licence", pick("licence")); row("Keywords", pick("keywords")); row("Abstract", pick("abstract")); row("Beside an author", pick("orcid", "email", "corresponding"), true);
+        const none = fields.filter(x => isOf(x).printed === false), unsure = fields.filter(x => !told(x) && isOf(x).printed !== false), names = l => html("div", { class: "several names" }, ...l.map((x, i) => { const e = one(x), s = e.querySelector("span"); if (s && !e.matches(".opened")) s.textContent = small(nameOf(x)) + (i < l.length - 1 ? "," : ""); return e; }));
+        if (unsure.length) rows.push(tr("Left open", names(unsure))); if (none.length) rows.push(tr("Not printed", names(none)));
+        sections.push(html("section", { class: "pg", "data-page": 1 }, html("table", { class: "about1" }, html("tbody", {}, ...rows)), o.groupFoot && o.groupFoot("paper", [t])));
+      }
+    } else for (const page of [...new Set(mine.map(t => t.page))]) {
+      const l = mine.filter(t => t.page === page), alone = l.length === 1;
+      const end = o.groupFoot && o.groupFoot(page, l), own = l.map(t => card(t, alone)); if (alone && end) (own[0].querySelector(".endline") || own[0].querySelector(".cbody")).prepend(end);
+      sections.push(html("section", { class: "pg" + (alone && page < 1e5 ? " one" : ""), "data-page": page > 1e5 ? null : page }, page > 1e5 ? null : html("h2", { class: "pgh" }, `Page ${page}`, html("span", {}, ` · ${l.length}`)), html("div", { class: "cards " + o.part }, ...own), alone ? null : end));
+    }
+    /* Two pages with one card each stand side by side where there is room. */
+    for (let i = 0; i + 1 < sections.length; i++) if ([0, 1].every(n => sections[i + n] && sections[i + n].matches(".one"))) sections.splice(i, 2, html("div", { class: "duo" }, sections[i], sections[i + 1]));
+    box.replaceChildren(...sections.filter(Boolean)); if (!mine.length && o.empty) box.append(html("p", { class: "none" }, o.empty));
+    return drawn;
+  }
+  /* What one sees: one for each card, in the table of the paper one for each line; no mentions, and not the group of those that join nothing. */
+  const count = list => list.reduce((n, t) => n + (t.lost ? 0 : t.part === "paper" ? t.parts.length : 1), 0);
+  return { count, things, draw, seen, key, svg, icons: D, crop, context };
+})();
+if (typeof module !== "undefined") module.exports = CARDS;

@@ -14,13 +14,16 @@ import pathlib
 import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE))
+sys.path[:0] = [str(HERE), str(HERE.parent)]
+from testset_tools.about import labels  # noqa: E402
+
+FIELDS = labels()  # as named on the page
 
 CONTENT = {
     "ref": ["label", "text", "parts", "dois", "urls", "page"], "citation": ["text", "to", "page"],
     "heading": ["label", "title", "level", "page"], "caption": ["kind", "label", "text", "page"], "link": ["text", "to", "page"],
     "pagelabel": ["label", "labels", "page"], "equation": ["label", "page"], "note": ["mark", "text", "where", "page", "called"],
-    "metadata": ["title", "subtitle", "doi", "year", "container", "volume", "issue", "pages"],
+    "metadata": ["field", "value", "printed", "author", "language", "title", "subtitle", "doi", "year", "container", "volume", "issue", "pages"],
     "author": ["name", "marks", "to", "corresponding", "page"], "affiliation": ["mark", "text", "page"], "table": ["rows", "page"],
     "figure": ["kind", "label", "caption", "page"], "table-place": ["label", "caption", "page"],
     "fields": [],
@@ -75,6 +78,12 @@ def kind_of(plan, items, by_id, place, lessons):
             ref = by_id[i["ref"]]
             text = next((p["text"] for p in ref.get("parts", []) if p["part"] == i.get("part")), ref["text"])
             entry["beside"] = text
+        if i["type"] == "caption" and i.get("texts"):
+            entry["texts"] = i["texts"]  # a caption printed in two languages; beside the content, so that answers stay comparable
+        if i["verdict"] == "optional":
+            entry["optional"] = True  # right with or without it
+        if i["type"] == "link" and i.get("kind"):
+            entry["names"] = i["kind"]  # what it names outside the paper
         if i["id"] in lessons:
             entry["right"] = lessons[i["id"]]
         kind["items"].append(entry)
@@ -140,11 +149,11 @@ def build(plan, answers, pdfs, dpi=130, key=None):
         if not shown:
             out["url"] = paper.get("url") or ("https://doi.org/" + paper["doi"] if paper.get("doi") else None)
         papers.append(out)
-    pack = {"format": "testset-pack/1", "id": plan["id"], "reader": plan["reader"], "title": plan.get("title"), "papers": papers, **{k: plan[k] for k in ("back", "look", "work", "public", "only_given") if k in plan}}
+    pack = {"format": "testset-pack/1", "id": plan["id"], "reader": plan["reader"], "title": plan.get("title"), "papers": papers, "fields": FIELDS, **{k: plan[k] for k in ("back", "look", "work", "public", "only_given") if k in plan}}
     text = json.dumps(pack, ensure_ascii=False).replace("<", "\\u003c")
     page = (HERE / "page" / "reader.html").read_text(encoding="utf-8")
-    for part in ("work", "divider"):
-        page = page.replace(f"/*{part.upper()}*/", (HERE / "page" / f"{part}.js").read_text(encoding="utf-8"), 1)
+    for part in ("work.js", "divider.js", "tabs.js", "cards.js", "desk.js", "tabs.css", "cards.css"):
+        page = page.replace(f"/*{part.upper()}*/", (HERE / "page" / part).read_text(encoding="utf-8"), 1)
     page = page.replace("<title>Reading page</title>", f"<title>{html.escape(plan.get('title') or 'Reading page')}</title>", 1)
     return page.replace("<!--PACK-->", "\n".join(pictures) + f'\n<script type="application/json" id="pack">{text}</script>', 1)
 

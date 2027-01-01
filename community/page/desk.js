@@ -1,0 +1,176 @@
+/* ---------- the public page: one list of cards for each tab (cards.js); the answering is that of the page ---------- */
+/* A button confirms only what one has in view: no cells of a table, no mention that is still folded. */
+const DESK = !!PUBLIC && !PACK.only_given && PACK.papers.length === 1 && PACK.papers.every(p => !p.practice && p.kinds.every(k => k.way === "draft"));
+let TAB = "paper", things = [], fresh1 = null, lead = "list"; const openedAll = new Set(), sieve = { on: new Map(), find: "", page: null };
+const idOf = (r, k = K) => r.item ? r.item.id : `own:${k.type}:${r.i + 1}`, kindOf = type => P.kinds.find(k => k.type === type);
+const within = (k, f) => { const was = K; K = k; try { return f(); } finally { K = was; } };
+function gather() {
+  things = CARDS.things(P.kinds.map(k => ({ type: k.type, items: within(k, () => rowsOf(P, k).map(r => ({ id: idOf(r, k), content: k.type === "caption" && r.item && r.item.texts && r.state !== "fixed" ? { ...r.content, texts: r.item.texts } : r.content, marks: r.marks, names: r.item && r.item.names, optional: !!(r.item && r.item.optional), row: r, kind: k }))) })));
+  return things;
+}
+const rank = t => t.lost ? 3 : t.group === "Notes" ? 1 : t.group ? 2 : 0, inTab = (tab = TAB) => things.filter(t => t.part === tab).sort((a, b) => rank(a) - rank(b)), // as drawn
+  pieces = t => [...t.parts, ...t.mentions.filter(m => m.first)], find1 = id => { for (const t of things) for (const x of pieces(t)) if (x.id === id) return { t, x, r: x.item.row, k: x.item.kind }; return null; };
+const stateOf = id => { const f = find1(id); return f ? f.r.state === "open" ? "" : f.r.state : ""; }, isOpen = x => x.item.row.state === "open";
+const tally = tab => { const l = things.filter(t => t.part === tab).flatMap(pieces); return { done: l.filter(x => !isOpen(x)).length, all: l.length, again: l.filter(x => isOpen(x) && S.before[x.id]).length }; };
+/* "None missing" is asked once for a tab, when nothing is open in it any more. A kind that two tabs share (captions, mentions) is closed with the later one. */
+const typesIn = tab => new Set([...things.filter(t => t.part === tab).flatMap(pieces).map(x => x.item.kind.type), ...TABS.GROUPS.find(g => g.key === tab).types.filter(kindOf)]);
+const unclosed = (tab, sure = new Set()) => [...typesIn(tab)].map(kindOf).filter(k => listed(P, k) && !S.lists[listKey(P, k)] && things.flatMap(pieces).every(x => x.item.kind !== k || !isOpen(x) || sure.has(x.id)));
+const tabDone = tab => { const n = tally(tab); return n.done === n.all && !unclosed(tab).length; }, tabKeys = () => TABS.GROUPS.map(g => g.key), filled = tab => things.some(t => t.part === tab);
+const unseenPages = tab => [...new Set(things.filter(t => t.part === tab).flatMap(pieces).flatMap(x => (listed(P, x.item.kind) ? x.item.marks || [] : []).map(m => m[0]).filter(n => !(S.seen[listKey(P, x.item.kind)] || []).includes(n))))].sort((a, b) => a - b);
+const allOver = () => tabKeys().every(t => !filled(t) || tabDone(t)), firstOpen = () => tabKeys().find(t => filled(t) && !tabDone(t)) || tabKeys().find(filled) || "paper";
+
+/* ---------- filters ---------- */
+const WAYS = { todo: ["To check", x => isOpen(x)], done: ["Done", x => !isOpen(x)], fixed: ["Corrected", x => ["fixed", "none", "mine"].includes(x.item.row.state)] };
+const ROLES = { figures: [["caption", "Captions"], ["mention", "Mentions"]], tables: [["caption", "Captions"], ["mention", "Mentions"]], equations: [["mention", "Mentions"]], references: [["citation", "Citations"]] };
+const roleShown = r => { const l = [...sieve.on].filter(([k]) => k.startsWith("role:")); if (!l.length) return true; const plus = l.filter(x => x[1] === "on").map(x => x[0].slice(5)); return l.some(x => x[1] === "hid" && x[0] === "role:" + r) ? false : plus.length ? plus.includes(r) || r === "picture" && plus.includes("caption") : true; };
+const sifted = () => sieve.on.size > 0 || !!sieve.find || sieve.page != null;
+function passes(t) {
+  if (sieve.page != null && t.page !== sieve.page) return false;
+  const ways = [...sieve.on].filter(([k]) => WAYS[k]), on = ways.filter(x => x[1] === "on"), all = pieces(t);
+  if (on.length && !all.some(x => on.some(([k]) => WAYS[k][1](x)))) return false; if (ways.some(([k, v]) => v === "hid" && all.every(WAYS[k][1]))) return false;
+  if (sieve.find) { const q = letters(sieve.find), text = letters([t.name, t.label, ...all.map(x => JSON.stringify(x.item.content))].join(" ")); if (q && !text.includes(q)) return false; }
+  return true;
+}
+/* Click: only this. Ctrl: this as well. Alt: hide it. A second click takes it back. */
+function sift(key, e) { const was = sieve.on.get(key), to = e.altKey ? "hid" : "on", group = k => k.startsWith("role:"); if (!(e.ctrlKey || e.metaKey || e.altKey)) for (const k of [...sieve.on.keys()]) if (group(k) === group(key)) sieve.on.delete(k); if (was === to) sieve.on.delete(key); else sieve.on.set(key, to); drawDesk(); }
+function showAll() { sieve.on.clear(); sieve.find = ""; sieve.page = null; drawDesk(); }
+
+/* ---------- taking back: the work as it stood before the last step ---------- */
+let undo = null, step = -1e4, before1 = null;
+const photo = () => JSON.stringify({ done: S.done, own: S.own, lists: S.lists }), twice = () => { const now = performance.now(), soon = now - step < 450; step = now; return soon; }; // a double click is one click
+function undoLast() { if (!undo) return; const { was, tab } = undo; undo = null; if (card) shut(); Object.assign(S, JSON.parse(was)); keep(true); hot = null; if (TAB !== tab || $("work").hidden) openTab(tab); else drawDesk(); }
+function takeBack(id) { if (twice()) return; if (card) { if (card.changed()) return said("Finish the open one first."); shut(); } const was = photo(); delete S.done[id]; keep(true); undo = { was, tab: TAB, text: "1 taken back." }; hot = null; drawDesk(id); }
+const undoLine = () => undo && el("div", { class: "undo", role: "status" }, undo.text, el("button", { type: "button", class: "link", title: "Ctrl+Z", onclick: undoLast }, "Undo"));
+
+/* ---------- what a button confirms ---------- */
+const rowsShown = t => { const s = new Set(CARDS.seen(t, openedAll).map(m => m.id)); return [...t.parts.filter(p => p.role !== "cells" && roleShown(p.role)), ...t.mentions.filter(m => m.first && s.has(m.id) && roleShown(m.role))]; };
+const sureOf = list => list.flatMap(rowsShown).filter(x => isOpen(x) && x.item.row.item), restOf = list => list.flatMap(pieces).filter(isOpen).length - sureOf(list).length;
+function confirm1(list, close) {
+  if (card) { if (card.changed()) return said("Finish the open one first."); shut(); }
+  if (twice()) return; const was = photo(), tab = TAB, sure = sureOf(list), s = lap(), n = sure.length, next = nextAfter(list);
+  sure.forEach((x, i) => { S.done[x.id] = { vote: "same", at: day(), seconds: Math.floor(s / n) + (i < s % n ? 1 : 0), ...(n > 1 ? { together: n } : {}) }; });
+  for (const k of new Set(sure.map(x => x.item.kind))) within(k, settle);
+  gather(); if (close) closeTab(); keep(true); undo = { was, tab, text: !n ? "None missing." : `${n} marked right${close ? ", none missing" : ""}.` }; forward(next);
+}
+function closeTab() { for (const k of unclosed(TAB)) within(k, noneMissingLine); }
+/* The next group with something open, in the order of the list. */
+function nextAfter(list) { const l = inTab(), i = Math.max(...list.map(t => l.findIndex(x => CARDS.key(x) === CARDS.key(t)))), todo = t => pieces(t).some(isOpen) && !list.includes(t), t = l.slice(i + 1).find(todo) || l.find(todo); return t ? CARDS.key(t) : null; }
+function forward(next) {
+  hot = null; if (tabDone(TAB)) return onwardDesk(); drawDesk(); if (next) bring(next); else { const f = document.querySelector(".need1"); if (f) f.scrollIntoView({ block: "nearest" }); }
+}
+function recorded(r, how) { const d = r.item && S.done[r.item.id]; if (before1) undo = { was: before1, tab: TAB, text: how === "none" ? "1 taken away." : d && d.vote === "same" ? "1 marked right." : d && d.vote === "cannot tell" ? "1 kept as “I cannot tell”." : r.item ? "1 corrected." : "1 added." }; before1 = null; hot = null; gather(); if (tabDone(TAB)) return onwardDesk(); drawDesk(r.item && r.item.id); }
+function onwardDesk() { const l = tabKeys(), i = l.indexOf(TAB), to = [...l.slice(i + 1), ...l.slice(0, i)].find(t => filled(t) && !tabDone(t)); if (to) openTab(to); else home(P); }
+const lastOne = (list, tab = TAB) => { const sure = new Set(sureOf(list).map(x => x.id)); return inTab(tab).flatMap(pieces).every(x => !isOpen(x) || sure.has(x.id)) && unclosed(tab, sure).length > 0; };
+function footOf(t, alone) {
+  if (alone || fresh1) return null; const n = sureOf([t]).length, rest = restOf([t]); if (!n && !rest) return null;
+  return el("div", { class: "cfoot" }, n ? el("button", { type: "button", class: "allof", onclick: () => confirm1([t], false) }, CARDS.svg(CARDS.icons.tick), n > 1 ? `All ${n} right` : "Right") : null);
+}
+function groupFootOf(page, list) {
+  const n = sureOf(list).length, rest = restOf(list), of = page < 1e5 ? " on this page" : "", whole1 = n > 0 && lastOne(list) && !unseenPages(TAB).length; if (!n && !rest) return null;
+  const go = n ? el("button", { type: "button", class: "pgall", onclick: () => confirm1(list, whole1) }, CARDS.svg(CARDS.icons.tick), whole1 ? n > 1 ? `All ${n} right, none missing` : "Right, none missing" : n > 1 ? `All ${n} right${of}` : "Right") : null;
+  const foot1 = el("div", { class: "pgfoot" }, go, rest && list.length > 1 ? el("span", { class: "left" }, `${rest} more to see`) : null, whole1 && bareLine()); foot1.again = () => groupFootOf(page, list); return foot1;
+}
+/* Nothing is open in the tab any more: the last question is whether anything is missing. It is about the whole paper, so every page with something of the kind must have been in view. */
+function endFoot() {
+  if (card || inTab().flatMap(pieces).some(isOpen) || !unclosed(TAB).length) return null; const away = unseenPages(TAB);
+  return el("div", { class: "pgfoot need1" }, away.length ? el("span", { class: "left" }, "Is anything missing? Not looked at yet: ", ...away.flatMap((a, i) => [i ? ", " : "", el("button", { type: "button", class: "link", onclick: () => { lead = "page"; goTo(null, a); setTimeout(() => { lead = "list"; }, 400); } }, `page ${a}`)]), ".") : el("button", { type: "button", class: "pgall", onclick: () => confirm1([], true) }, CARDS.svg(CARDS.icons.tick), "None missing"), bareLine());
+}
+/* A page has just been in view: the buttons that wait for it may have changed. */
+function endAgain() { if (card) return; for (const old of document.querySelectorAll(".clist .pgfoot")) { const now = old.again ? old.again() : endFoot(); if (now && now.textContent !== old.textContent) old.replaceWith(now); } nameKey(); }
+/* A button or line in a folded group is not in sight: no key may reach it. */
+const inSight = e => !!e.offsetParent && !e.closest("details:not([open]) > :not(summary)");
+function nameKey() { const list = document.querySelector(".clist"), old = $("all"); if (old) old.removeAttribute("id"); const top = list.getBoundingClientRect().top, b = [...list.querySelectorAll(".pgall")].find(b => inSight(b) && b.getBoundingClientRect().bottom > top); if (b) { b.id = "all"; b.title = "Key A"; } }
+function bareLine() { const has = new Set(inTab().flatMap(pieces).flatMap(x => (x.item.marks || []).map(m => m[0]))), bare = P.pictures.map(x => x.page).filter(n => !has.has(n)), name = { figures: "figure", tables: "table", equations: "equation", references: "reference" }[TAB]; return name && bare.length && bare.length < 12 ? el("span", { class: "left" }, `No ${name} was found on page${bare.length > 1 ? "s" : ""} ${spans(bare)}.`) : null; }
+
+/* ---------- drawing ---------- */
+const asPicture = n => { const p = P.pictures.find(x => x.page === n), s = $("pic-" + P.id + "-" + n); return p ? { w: p.w, h: p.h, words: p.words, src: s ? (p.src ||= s.textContent.trim()) : "" } : null; };
+function drawDesk(focus) {
+  gather(); $("where").textContent = short(P.title, 200); tabs(); thumbsDesk(); helpLine();
+  const right = $("right"), old = right.querySelector(".clist"), top = old && old.dataset.tab === TAB ? old.scrollTop : 0, shown = sifted() ? things.filter(t => t.part !== TAB || passes(t)) : things, all = inTab().filter(t => !t.lost && !t.group), here1 = shown.filter(t => t.part === TAB && !t.lost && !t.group);
+  const chip = (key, name) => el("button", { type: "button", class: "fl" + (sieve.on.get(key) ? " " + sieve.on.get(key) : ""), "aria-pressed": sieve.on.get(key) === "on" ? "true" : "false", title: "Click: only these. Ctrl: these as well. Alt: hide them.", onclick: e => sift(key, e) }, name);
+  const word = { figures: all.every(t => /^Figure/.test(t.name)) ? "figures" : "figures and schemes", tables: "tables", equations: "equations", references: "references", structure: "headings" }[TAB], one = all.length === 1 ? { figures: "figure", tables: "table", equations: "equation", references: "reference", structure: "heading" }[TAB] : word;
+  const input = el("input", { type: "text", placeholder: "Find in this list", "aria-label": "Find in this list", value: sieve.find, oninput: e => { sieve.find = e.target.value; clearTimeout(sieve.t); sieve.t = setTimeout(() => { const at = e.target.selectionStart; drawDesk(); const i = right.querySelector(".find input"); i.focus(); i.setSelectionRange(at, at); }, 250); } });
+  const bar = TAB === "paper" ? null : el("div", { class: "fbar" }, el("span", { class: "fset" }, ...Object.entries(WAYS).map(([k, v]) => chip(k, v[0]))), ROLES[TAB] && inTab().some(t => t.mentions.length) ? el("span", { class: "fset" }, ...ROLES[TAB].map(([k, v]) => chip("role:" + k, v))) : null, el("label", { class: "find" }, CARDS.svg(CARDS.icons.find), input),
+    el("span", { class: "count", role: "status" }, sifted() ? `${here1.length} of ${all.length}` : `${all.length} ${one}`, sifted() ? el("button", { type: "button", class: "link", onclick: showAll }, "Show all") : null));
+  const list = el("div", { class: "clist", tabIndex: -1 }); list.dataset.tab = TAB;
+  const drawn = CARDS.draw(list, shown, { part: TAB, fields: PACK.fields, picture: asPicture, state: stateOf, person: shownPerson, opened: openedAll, roles: roleShown, back: id => { const d = S.done[id]; return d && !d.sent ? () => takeBack(id) : null; }, news: id => !!S.before[id] && !stateOf(id), open: openId, light: (id, key) => lightId(id, key ? "key" : null),
+    go: id => { const f = find1(id); if (f && f.r.marks.length) { lead = "page"; hot = f.r; hotId = id; goTo(f.r.marks); paint(); litList(); setTimeout(() => { lead = "list"; }, 400); } },
+    more: id => card && card.row.how !== "new" && idOf(card.row) === id ? card.node : null, foot: footOf, groupFoot: groupFootOf, unfold: key => { openedAll.add(key); drawDesk(); }, fold: (name, on) => { if (openedAll.has(name) === on) return; if (on) openedAll.add(name); else openedAll.delete(name); },
+    empty: sifted() ? "Nothing fits the filter." : `No ${({ figures: "figure", tables: "table", equations: "equation", references: "reference", structure: "heading" })[TAB] || "answer"} was found in this paper.` });
+  const own1 = card && (card.row.how === "new" || !drawn.has(idOf(card.row))) ? el("div", { class: "newone" }, kindSwitch(), card.node) : null;
+  right.className = "cardpane desk"; const end = endFoot(); if (end) list.append(end); right.replaceChildren(...[bar, own1, list, undoLine()].filter(Boolean)); list.scrollTop = top; list.addEventListener("scroll", followList, { passive: true });
+  nameKey(); follow();
+  const need = el("span", { class: "soft", id: "said", role: "status" }); if (!card) (bar || list).append(need);
+  paint(); litList(); if (card) card.node.scrollIntoView({ block: "nearest" }); else if (focus && focus !== "head") { const e = list.querySelector(`[data-id="${CSS.escape(focus)}"]`); if (e) e.focus({ preventScroll: true }); }
+}
+let hotId = null;
+function lightId(id, from) { if (card) return; const f = find1(id); if (!f || hotId === id && hot) return; hot = f.r; hotId = id; paint(); litList(); if (from === "key") seePlace(f.r.marks); if (from === "page") { const e = document.querySelector(`.clist [data-id="${CSS.escape(id)}"]`); if (e) e.scrollIntoView({ block: "nearest" }); } }
+const litList = () => { for (const e of document.querySelectorAll(".clist .piece")) e.classList.toggle("lit", !!hot && e.dataset.id === hotId); };
+function bring(key) { const e = document.querySelector(`.clist [data-thing="${CSS.escape(key)}"]`) || document.querySelector(`.clist [data-id="${CSS.escape(key)}"]`), g = e && (e.closest(".pg") || e), list = document.querySelector(".clist"); if (!g) return; const first = inTab()[0]; if (first && CARDS.key(first) === key) { list.scrollTop = 0; return showPage(first); } const d = e.closest("details"); if (d) { openedAll.add(d.querySelector("summary").firstChild.data); d.open = true; } list.scrollTop += (g.matches(".tree") ? e : g).getBoundingClientRect().top - list.getBoundingClientRect().top; showPage(things.find(t => CARDS.key(t) === key)); }
+function showPage(t) { const m = t && pieces(t).map(x => x.item.marks || []).find(m => m.length); if (m) goTo(m); else if (t && t.page < 1e5) goTo(null, t.page); }
+function openId(id) { const f = find1(id); if (!f || performance.now() - step < 450) return; if (card && card.changed()) return said("Keep or close the open one first."); K = f.k; hotId = id; openCard(f.r); }
+
+/* ---------- list and page go together: the one under the hand leads ---------- */
+for (const e of ["pointerenter", "wheel", "touchstart", "pointerdown"]) for (const [box, who] of [["left", "page"], ["right", "list"]]) $(box).addEventListener(e, () => { lead = who; }, { passive: true, capture: true });
+$("right").addEventListener("keydown", () => { lead = "list"; }, true);
+let waits = 0, seenAt = 0;
+function topGroup() { const l = document.querySelector(".clist"); if (!l) return null; const y = l.getBoundingClientRect().top + 60; return [...l.querySelectorAll("[data-page]")].find(g => g.getBoundingClientRect().bottom > y) || null; }
+function followList() { if (lead !== "list" || card || TAB === "structure" || TAB === "paper") return; cancelAnimationFrame(waits); waits = requestAnimationFrame(() => { const g = topGroup(), n = g && Number(g.dataset.page); if (!n || n === pageSeen()) return; const t = inTab().find(t => t.page === n); showPage(t); markThumb(); nameKey(); follow(); }); }
+const pageSeen = () => { const b = $("sheets").getBoundingClientRect(), y = b.top + b.height * .4, s = [...document.querySelectorAll(".sheet")].find(s => s.getBoundingClientRect().bottom > y); return s ? Number(s.dataset.page) : 0; };
+$("sheets").addEventListener("scroll", () => { if (!DESK || !P) return; cancelAnimationFrame(seenAt); seenAt = requestAnimationFrame(() => { markThumb(); if (lead !== "page" || card) return; const n = pageSeen(), g = document.querySelector(`.clist [data-page="${n}"]`), l = document.querySelector(".clist"); if (g && TAB !== "structure" && topGroup() !== g) l.scrollTop += g.getBoundingClientRect().top - l.getBoundingClientRect().top; }); }, { passive: true });
+const markThumb = () => { const n = pageSeen(), box = $("thumbs"); for (const b of box.children) { const on = Number(b.dataset.page) === n; if (on === b.hasAttribute("aria-current")) continue; if (on) { b.setAttribute("aria-current", "true"); const y = b.offsetTop - box.offsetTop; if (y < box.scrollTop || y + b.offsetHeight > box.scrollTop + box.clientHeight) box.scrollTop = y - 60; } else b.removeAttribute("aria-current"); } };
+function thumbsDesk() {
+  thumbs();
+  const list = inTab(), all = list.flatMap(pieces);
+  for (const b of $("thumbs").children) {
+    const n = Number(b.dataset.page), mine = all.flatMap(x => (x.item.marks || []).filter(m => m[0] === n).map(m => [m, isOpen(x)])), count = list.filter(t => t.page === n && !t.group).length, done = all.filter(x => (x.item.marks || []).some(m => m[0] === n)), over = done.length && !done.some(isOpen);
+    b.querySelector("svg").replaceChildren(...mine.map(([m, open]) => svgEl("rect", { class: open ? "todo" : "done", x: m[1], y: m[2], width: m[3] - m[1], height: m[4] - m[2] }))); b.querySelectorAll("i, .cnt, .fun").forEach(x => x.remove()); if (over) b.append(el("i", { "aria-hidden": "true" }, "✓"));
+    if (count) b.append(el("span", { class: "cnt", "aria-hidden": "true" }, String(count)), el("span", { class: "fun" + (sieve.page === n ? " on" : ""), role: "button", title: sieve.page === n ? "All pages again" : "Only this page in the list", onclick: e => { e.stopPropagation(); sieve.page = sieve.page === n ? null : n; drawDesk(); } }, CARDS.svg(CARDS.icons.fun)));
+    b.setAttribute("aria-label", `Page ${n}: ${count ? `${count} here${over ? ", all checked" : ""}` : "nothing of this part"}`);
+  }
+  markThumb();
+}
+function toPageDesk(n) { if (card && card.changed()) return said("Keep or close the open one first."); lead = "page"; const t = inTab().find(t => t.page === n); if (t && (TAB !== "structure" && TAB !== "paper")) { bring(CARDS.key(t)); } else goTo(null, n); setTimeout(markThumb, 60); }
+
+/* ---------- tabs and the way in ---------- */
+function tabsDesk() {
+  if (!P) P = PACK.papers[0]; gather(); const at = !$("work").hidden;
+  TABS.tabs($("tabs"), TABS.GROUPS.map(g => { const n = tally(g.key), some = filled(g.key); return { key: g.key, name: g.name, count: CARDS.count(things.filter(t => t.part === g.key)), faint: !some, can: TABS.GROUPS.find(x => x.key === g.key).types.some(kindOf), done: n.done, all: n.all, over: some && tabDone(g.key), note: !some ? "None listed" : n.again ? `${n.done} of ${n.all} · ${n.again} to look again` : `${n.done} of ${n.all} answers checked` }; }), { now: at ? TAB : null, open: openTab });
+  $("tabs").hidden = false; $("stop").replaceChildren("Send", el("b", {}, waiting() ? String(waiting()) : ""));
+}
+function openTab(tab, at = null) {
+  const sit = S.sittings.at(-1); if (!sit || sit.end || sit.live !== me) sitDown();
+  if (card) { if (card.changed() && !$("work").hidden) return said("Keep or close the open one first."); shut(); } const first = P !== PACK.papers[0] || !$("sheets").firstChild; P = PACK.papers[0]; gather(); if (!typesIn(tab).size) tab = firstOpen();
+  if (tab !== TAB) { sieve.on.clear(); sieve.find = ""; sieve.page = null; } TAB = tab; hot = null; hotId = null; lead = "list"; K = kindOf([...typesIn(tab)][0]) || P.kinds[0];
+  $("home").hidden = true; $("work").hidden = false; $("overview").hidden = true; $("stop").hidden = false; helpLine(); if (first) { zoom = innerWidth < 600 ? 1.9 : 1; drawSheets(); }
+  startTimer(); const old = document.querySelector(".clist"); if (old) old.dataset.tab = ""; drawDesk();
+  const half = S.open; if (half && half.kind && !at && !(FIELDWISE && /metadata$/.test(half.kind) && !(half.content || {}).field)) { const k = kindOf(half.kind.split("/")[1]), r = k && (half.how === "new" ? null : within(k, () => rowsOf(P, k)).find(x => half.how === "draft" ? x.item && x.item.id === half.id : x.how === "own" && x.i === half.id)), f = r && find1(idOf(r, k)); if (f && f.t.part === TAB) { K = k; return makeCard(r, half); } }
+  const t = at || inTab().find(t => pieces(t).some(isOpen)) || inTab()[0]; if (t) { bring(CARDS.key(t)); const x = pieces(t).find(x => isOpen(x) && x.item.marks.length); if (!at && x && TAB !== "paper" && TAB !== "structure") { hot = x.item.row; hotId = x.id; paint(); litList(); } }
+}
+function openOne(id) { P = PACK.papers[0]; gather(); const f = find1(id); if (!f) return openTab(firstOpen()); if (f.t.mentions.some(m => m.id === id)) openedAll.add(CARDS.key(f.t)); if (f.t.group) openedAll.add(f.t.group); openTab(f.t.part, f.t); const g = find1(id); hot = g.r; hotId = id; openId(id); }
+const resumeDesk = () => { P = PACK.papers[0]; gather(); openTab(firstOpen()); };
+
+/* ---------- something is missing: marked on the page, then said what it is ---------- */
+const CHOICE = { references: ["ref", "citation"], figures: ["caption", "link", "figure"], tables: ["caption", "link", "table-place"], equations: ["link", "equation"], structure: ["heading", "note"], paper: ["author", "affiliation"] }, CALLED = { ref: "A reference", citation: "A citation in the text", caption: "A caption", link: "A mention in the text", figure: "A figure", "table-place": "A table", equation: "An equation", heading: "A heading", note: "A note", author: "An author", affiliation: "An address" };
+const choices = () => CHOICE[TAB].filter(t => kindOf(t));
+function kindFor(frame) { const l = choices(); const t = frame ? l.find(t => KINDS[t].frame) : l.find(t => !KINDS[t].frame); return kindOf(t || l[0]); }
+function guessKind() { const t = textOf(card.sel.map(wordOf)), l = choices(), n = card.sel.length; const to = TAB === "references" ? n <= 4 && /^[\[(⁠\d]/.test(t) || n <= 6 && /\(?\d{4}[a-z]?\)?$/.test(t) ? "citation" : "ref" : TAB === "figures" || TAB === "tables" ? n > 4 ? "caption" : "link" : TAB === "equations" ? "link" : TAB === "structure" ? /^[*†‡§]|^\d{1,2} [A-Z]/.test(t) && n > 6 ? "note" : "heading" : K.type; return l.includes(to) ? to : K.type; }
+function becomes(type) {
+  const was = card, sel = was.sel, boxes = was.boxes, area = was.area, k = kindOf(type); if (!k || k === K) return; card = null; K = k; makeCard({ how: "new", i: own().length, content: {}, marks: [], state: "open" }); if (!card) return; card.chosen = true; card.area = area;
+  if (area) mark(...area); // drawn as a frame: the words in it, or the frame itself
+  else if (KINDS[type].frame) { const b = boxes.filter(x => x[0] === boxes[0][0]); mark(b[0][0], [], [b[0][0], Math.min(...b.map(x => x[1])), Math.min(...b.map(x => x[2])), Math.max(...b.map(x => x[3])), Math.max(...b.map(x => x[4]))]); }
+  else { card.sel = sel; card.boxes = selBoxes(sel); card.touched = true; put(readWords(type, sel, card.form.read())); card.refresh(); }
+  drawDesk();
+}
+const kindSwitch = () => card.row.how !== "new" || !(card.sel.length || card.boxes.length) ? null : el("div", { class: "fset what1" }, ...choices().map(t => el("button", { type: "button", class: "fl" + (t === K.type ? " on" : ""), onclick: () => becomes(t) }, CALLED[t])));
+function marked1() { if (!DESK || !card || card.row.how !== "new" || card.chosen || !card.boxes.length) return; const to = card.sel.length ? guessKind() : K.type; if (to !== K.type) becomes(to); else { card.chosen = true; drawDesk(); } }
+/* All frames of the tab: two colours by turns, one for each thing. */
+function paintDesk() {
+  for (const r of document.querySelectorAll("#sheets .mk")) r.remove();
+  const gone = card ? [idOf(card.row), card.join && idOf(card.join)] : [], rows = inTab().flatMap((t, n) => pieces(t).filter(x => x.item.row.state !== "none" && x.item.marks.length && !gone.includes(x.id) && x.role !== "cells").map(x => ({ x, n }))), all = [...rows.flatMap(({ x }) => x.item.marks), ...(card ? card.boxes : [])];
+  for (const { x, n } of rows) { const f = KINDS[x.item.kind.type], lit = !card && hot && hotId === x.id; shape(x.item.marks, `m${n % 2}${lit ? " hot" : isOpen(x) ? "" : " past"}${f.pages ? " area" : ""}`, f.pages ? [] : all); }
+  for (const { x } of rows) if (!isOpen(x)) seal(x.item.row);
+  if (card) { const k = KINDS[K.type]; shape(card.boxes, "pick" + (k.pages ? " area" : ""), all); if (k.frame) card.boxes.forEach(grips); if (card.second && !card.second.known) shape(card.second.marks, "m0 hot", all); if (card.first && card.first.word) shape([[card.first.page, ...card.first.word.slice(0, 4)]], "pick"); }
+}
+const size1 = m => m.reduce((a, b) => a + (b[3] - b[1]) * (b[4] - b[2]), 0);
+function hitDesk(page, [x, y]) { return inTab().flatMap(pieces).filter(p => p.role !== "cells" && p.item.row.state !== "none" && p.item.marks.some(m => m[0] === page && inside([x, y, x, y], m))).sort((a, b) => size1(a.item.marks) - size1(b.item.marks))[0] || null; }

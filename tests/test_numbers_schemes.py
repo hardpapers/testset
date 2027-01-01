@@ -71,7 +71,7 @@ class PrintedNumber(unittest.TestCase):
 
     def test_no_numbers_at_all(self):
         cell, made = cells(NUMBERED, labelled(None, None, None))
-        self.assertEqual(cell, {"state": "no such feature"})
+        self.assertEqual(cell, {"state": "nothing in the output"})
         result = score.score(NUMBERED, output(labelled(None, None, None), NUMBERED))
         self.assertEqual([f for f in result.faults if f[1] == "reference numbers"], [])
         self.assertEqual(cells(NUMBERED, labelled("1", None, None))[0]["of"], 3)

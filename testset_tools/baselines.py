@@ -1,5 +1,5 @@
 """Outputs made from the answers themselves: the ceiling and the two ends of the scale. They are no programs."""
-from . import clean
+from . import about, clean
 from .files import Output
 
 FEATURES = ("references", "matching", "citations", "outline", "captions", "links", "page_labels",
@@ -73,9 +73,18 @@ def _more(paper):
         label = labels.get(x.get("caption")) or x.get("label")
         out["tables"].append({"page": x["page"], **({"label": label} if label else {}), **_box(x), "rows": [[dict(c) for c in row] for row in x.get("rows", [])]})
     for x in _required(paper, "metadata"):
-        out["metadata"] = {k: x[k] for k in ("title", "doi") if k in x}
+        if "field" not in x:
+            out["metadata"].update({k: x[k] for k in ("title", "doi") if k in x})
+        elif "value" in x and x["field"] not in ("corresponding", *about.OF_AUTHOR):
+            several = x["field"] in ("title_other", "abstract", "keywords")
+            value = x["value"] if not several or isinstance(x["value"], list) else [x["value"]]
+            out["metadata"][x["field"]] = out["metadata"].get(x["field"], []) + value if several else value
     known = {x["id"] for x in _required(paper, "affiliation")}
-    people = [{**x["name"], "affiliations": [t for t in x["to"] if t in known], "corresponding": x.get("corresponding") is True} for x in _required(paper, "author")]
+    beside = {}
+    for x in _required(paper, "metadata"):
+        if x.get("field") in about.OF_AUTHOR and "value" in x:
+            beside.setdefault(x["author"], {})[x["field"]] = x["value"] if x["field"] == "orcid" else True
+    people = [{**x["name"], "affiliations": [t for t in x["to"] if t in known], "corresponding": x.get("corresponding") is True, **beside.get(x["id"], {})} for x in _required(paper, "author")]
     if people:
         out["metadata"]["authors"] = people
     for x in _required(paper, "affiliation"):

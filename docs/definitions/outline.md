@@ -8,7 +8,8 @@ The outline is the list of the **printed headings that open a part of the docume
 |---|---|
 | Numbered or unnumbered heading on its own line | required |
 | Abstract, Introduction, References, Appendix, Acknowledgements, if printed as headings | required |
-| Small headings inside a structured abstract ("Background", "Methods"); "Keywords", "Highlights" as headings | optional |
+| Small headings inside a structured abstract ("Background", "Methods"); "Highlights" as a heading | optional |
+| "Keywords", on a line of its own or in front of the words, with or without a colon, in any language | optional; the words themselves are no part of it |
 | Heading in the margin | required |
 | Run-in heading: `Film drainage. The film becomes ...` | optional |
 | "Data availability", "Author contributions" and the like, when on their own line | required; when run in, optional |
@@ -17,7 +18,7 @@ The outline is the list of the **printed headings that open a part of the docume
 | Label above the title: "Research article", "Open access" | none |
 | Page header or footer, even if it repeats a heading | none |
 | Title in a contents list | none (the heading itself is the item) |
-| Caption, table column title, a line that begins with "Keywords:" | none |
+| Caption, table column title | none |
 | Box or side note with its own title | optional |
 
 ## Title

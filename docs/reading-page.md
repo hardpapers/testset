@@ -20,6 +20,21 @@ After a paper the page may say that a few mistakes had been put into its lists o
 
 Keep the page in one window. A browser that forgets everything when it is closed (a private window) keeps no answers: the page says so, and the saved file is then the only copy.
 
+## The page "Check" of the site
+
+It asks the same and keeps the same answers, but shows each part of the paper as **one list for the whole paper, one card for each thing**:
+
+- A figure with its picture, its caption (in both languages, if two are printed) and every mention of it, in its own words; a table the same, with its cells; an equation; a reference with its citations. The structure is a tree, the title page one table, field by field.
+- A mention that points to nothing known stands last, under "Not joined to a figure". One that names a figure of another paper says so.
+- **A button confirms only what is in view.** It counts it: "All 3 right". Of many mentions the first three are shown; "4 more to see" shows the others, and only then they count. The cells of a table are opened and confirmed apart.
+- **"None missing"** is asked once for each tab, at its end, and only after every page with something of that kind has been on the screen.
+- List and page go together: the one under the hand leads. A small funnel on a page at the left keeps only the things of that page.
+- Filters: a click shows only these, with Ctrl these as well, with Alt it hides them. "Show all" takes everything back.
+- Something missing: mark it on the page (two words, or a frame), then say what it is.
+- What is checked stays in its place, paler. The number beside a tab counts cards, the line below it answers.
+
+Code: `community/page/cards.js` (the cards, used by the page "Look" as well), `desk.js` (the list on this page), `tabs.js`.
+
 ## For the maintainer
 
 Making a page (needs [PyMuPDF](https://pymupdf.readthedocs.io), tried with 1.27.1; the page itself does not):

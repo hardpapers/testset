@@ -96,4 +96,4 @@ If a program did not read reference 17, links to reference 17 are not counted as
 
 "Structure papers" are the 30 papers (10 of each level) for which the structure is checked. "Scored where validated" means: the rules and the scoring are ready, and the readers' time goes to references first. As long as no answer of a kind is validated in a group of papers, its rows on the card say **"no validated items yet"**. They are never left out and never a zero.
 
-What is written down but not scored: formulas themselves, unnumbered equations, notes of tables, notes about authors, other metadata, captions of schemes and boxes.
+What is written down but not scored: formulas themselves, unnumbered equations, notes of tables, notes about authors, funding, captions of schemes and boxes.

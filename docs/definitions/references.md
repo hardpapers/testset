@@ -98,7 +98,7 @@ The number or label in front of an entry ("17", "[Smi04]") is scored **apart**, 
 - A program gives it as `label`, or leaves it in front of the text.
 - An entry given in its parts: each part may have the number alone or with its letter ("4", "4b").
 - A list printed without numbers is not counted, whatever the program gives.
-- A program that gives no numbers at all has "no such feature" in this row. If it gives some, each one left out is missed.
+- A program that gives no numbers at all has "nothing in the output" in this row. If it gives some, each one left out is missed.
 
 ## Fields
 

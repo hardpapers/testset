@@ -7,6 +7,7 @@ import re
 from collections import Counter
 
 from . import clean
+from .about import FIELDS, OF_AUTHOR
 from .more import MoreKinds
 from .pairing import best_pairs, may_be, pages, real_first, split
 
@@ -28,6 +29,7 @@ class Result:
         self.texts = []    # for each fault the letters of the whole text, for compare
         self.things = []   # for each fault the thing in the program's output, if it is one
         self.numbered = set()  # papers in which the program gives a number with some entry
+        self.about = set()  # fields of the paper itself that the program reads
         self.links = {}    # paper -> how often it gives each link: Counter of (page, words, target)
         self.by_link = {}  # (paper, row, answer id) -> (that link, True if its words are those of the answer)
 
@@ -43,11 +45,22 @@ def stated(features):
     return {**({"table_cells": features["tables"]} if "tables" in features else {}), **features}
 
 
+def about_read(output):
+    """The fields of the paper itself that a program reads: those it names, and those it gives in any paper."""
+    found = set(output.header.get("metadata_fields", []))
+    for paper in output.papers.values():
+        given = paper.get("metadata") or {}
+        found |= {f for f in FIELDS if given.get(f)}
+        found |= {f for f in OF_AUTHOR for a in given.get("authors", []) if isinstance(a, dict) and a.get(f)}
+    return found
+
+
 def score(answers, output, accept=("validated",)):
     """Score one run. accept: the statuses that count; the public figure uses validated only."""
     result = Result()
     features = stated(output.header["features"])
     runs = {f for f, state in features.items() if state == "run"}
+    result.about = about_read(output) if "metadata" in runs else set()
     for pid, paper in answers.papers.items():
         if output.header["run"] == "C2" and paper.info.get("tagged") is False:
             result.papers[pid] = Counter()  # without tags C2 is the same file as C1: counted there only

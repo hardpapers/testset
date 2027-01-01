@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 
-from . import ai, clean, more, schema, score, status
+from . import about, ai, clean, more, schema, score, status
 from .pairing import NO_PAGE
 
 SCHEMAS = Path(__file__).resolve().parent.parent / "schema"
@@ -148,8 +148,8 @@ def check_lines(path, name):
     return found
 
 
-def problems_in_output(lines, answers=None):
-    """Problems of sense in a program's output. Its form is checked before."""
+def problems_in_output(lines, answers=None, edition=None):
+    """Problems of sense in a program's output. Its form is checked before. edition: the earlier edition that the output was made with, if that is said openly."""
     found, seen = [], set()
     if not lines or "format" not in lines[0]:
         return ["the first line must be the header"]
@@ -198,9 +198,19 @@ def problems_in_output(lines, answers=None):
     said = lines[0].get("features", {})
     if said.get("table_cells") == "run" and said.get("tables") != "run":
         found.append("`table_cells` can only be run together with `tables`")
-    if answers and lines[0].get("edition") != answers.header["edition"]:
-        found.append(f"the output is for edition {lines[0].get('edition')!r}, the answers are {answers.header['edition']!r}")
+    if answers and lines[0].get("edition") != (edition or answers.header["edition"]):
+        found.append(f"the output is for edition {lines[0].get('edition')!r}, " + (f"not {edition!r}" if edition else f"the answers are {answers.header['edition']!r}"))
     return found
+
+
+def other_papers(answers, edition, known):
+    """Why an output of an earlier edition cannot be scored with these answers: an output depends on the PDFs, so each must be the same file in both. known: data/editions.json."""
+    then = (known or {}).get("editions", {}).get(edition)
+    if then is None:
+        return [f"edition {edition!r} is not in editions.json beside the answers: whether its PDFs were the same is not known"]
+    now = {pid: p.info.get("sha256") for pid, p in answers.papers.items()}
+    return [f"{pid}: " + (f"this paper is not in edition {edition!r}" if pid not in then else "this paper is no longer there" if pid not in now else f"its PDF is another file than in edition {edition!r}") + "; run the program again"
+            for pid in sorted({*then, *now}) if then.get(pid) != now.get(pid) or now.get(pid) is None]
 
 
 def problems_in_answers(lines, votes=None, libraries=None):
@@ -334,6 +344,8 @@ def problems_in_answers(lines, votes=None, libraries=None):
             if any(d["of"] not in x["to"] or d["of"] in d["to"] for d in x.get("instead", [])) or set(others) & set(x.get("to_optional", [])):
                 found.append(f"{name}: `instead` names another entry for one of its targets")
         if x["type"] == "link":
+            if "kind" in x and x["to"]:
+                found.append(f"{name}: `kind` is for a mention without a target; else the target says it")
             for t in x["to"] + x.get("to_optional", []):
                 target(name, t, ("caption", "heading", "equation", "note"))
         if x["type"] in ("citation", "link") and set(x["to"]) & set(x.get("to_optional", [])):
@@ -384,10 +396,28 @@ def problems_in_answers(lines, votes=None, libraries=None):
                 if x.get("says") == "corresponding" and items.get(t, {}).get("corresponding") is not True:
                     found.append(f"{name}: {t} is not marked as corresponding")
         if x["type"] in ("metadata", "fields"):
-            thing = (x["type"], x.get("ref", x["paper"]), x.get("part"))
+            thing = (x["type"], x.get("ref", x["paper"]), x.get("part"), *((x.get(k) for k in ("field", "language", "author")) if "field" in x else ()))
+            if (x["type"], x["paper"], None if "field" in x else "fields") in single:
+                found.append(f"{name}: one paper has either one answer for each field, or title and DOI together")
             if thing in single:
                 found.append(f"{name}: a second {x['type']} for {thing[1]}")
-            single.add(thing)
+            single |= {thing, *({(x["type"], x["paper"], "fields")} if "field" in x else ())}
+        if x["type"] == "metadata" and "field" in x:
+            f = x["field"]
+            if ("value" in x) == ("printed" in x) and x["verdict"] == "required":
+                found.append(f"{name}: a field has a value, or is not printed")
+            if "value" in x and "page" not in x:
+                found.append(f"{name}: a printed field has a page")
+            if "value" in x and (f == "keywords") != isinstance(x["value"], list):
+                found.append(f"{name}: only keywords are a list")
+            if "value" in x and f in about.DATES and "date" not in x:
+                found.append(f"{name}: a printed date also needs `date`")
+            if f in about.OF_AUTHOR and "value" in x:
+                target(name, x.get("author", ""), ("author",))
+            if f == "email" and x.get("value", "printed") != "printed":
+                found.append(f"{name}: an e-mail address is not copied")
+            if f == "orcid" and "value" in x and not about.orcid(x["value"]):
+                found.append(f"{name}: an ORCID has 16 signs")
         if x["type"] == "fields":
             target(name, x["ref"], ("ref",))
             parts = {p["part"] for p in items.get(x["ref"], {}).get("parts", [])}

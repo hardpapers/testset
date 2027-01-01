@@ -44,7 +44,7 @@
     "why": "The list has no numbers: where one reference ends must be read from the layout."
    },
    "answers": {
-    "total": 44,
+    "total": 65,
     "confirmed": 0,
     "by_kind": {
      "References": 10,
@@ -54,14 +54,14 @@
      "Links": 1,
      "Notes": 2,
      "Figures": 1,
-     "Title and DOI": 1,
+     "Title page": 22,
      "Authors": 5,
      "Affiliations": 3,
      "Page numbers": 2
     }
    },
    "parts": {
-    "metadata": 1,
+    "metadata": 22,
     "authors": 5,
     "affiliations": 3,
     "outline": 8,
@@ -72,7 +72,7 @@
     "figure_links": 1,
     "reference_list": 10,
     "citations": 10,
-    "group paper": 9,
+    "group paper": 30,
     "group structure": 12,
     "group figures": 3,
     "group references": 20
@@ -132,41 +132,41 @@
     "why": "The title itself holds a full stop: “… interactions. I. Analytical results”."
    },
    "answers": {
-    "total": 103,
+    "total": 128,
     "confirmed": 0,
     "by_kind": {
      "References": 17,
      "Headings": 14,
      "Captions": 2,
      "Citations": 21,
-     "Links": 23,
+     "Links": 25,
      "Equations": 9,
      "Notes": 3,
      "Figures": 2,
-     "Title and DOI": 1,
+     "Title page": 24,
      "Authors": 3,
      "Affiliations": 2,
      "Page numbers": 6
     }
    },
    "parts": {
-    "metadata": 1,
+    "metadata": 24,
     "authors": 3,
     "affiliations": 2,
     "outline": 14,
-    "section_links": 1,
+    "section_links": 2,
     "notes": 3,
     "page_labels": 6,
     "pictures": 2,
     "figure_captions": 2,
-    "figure_links": 3,
+    "figure_links": 4,
     "numbered_equations": 9,
     "equation_links": 19,
     "reference_list": 17,
     "citations": 21,
-    "group paper": 6,
-    "group structure": 24,
-    "group figures": 7,
+    "group paper": 29,
+    "group structure": 25,
+    "group figures": 8,
     "group equations": 28,
     "group references": 38
    },
@@ -221,21 +221,21 @@
     "why": "The list begins under “Referências”: the heading is not in English."
    },
    "answers": {
-    "total": 45,
+    "total": 68,
     "confirmed": 0,
     "by_kind": {
      "References": 15,
      "Headings": 3,
      "Citations": 17,
      "Notes": 2,
-     "Title and DOI": 1,
+     "Title page": 24,
      "Authors": 3,
      "Affiliations": 2,
      "Page numbers": 2
     }
    },
    "parts": {
-    "metadata": 1,
+    "metadata": 24,
     "authors": 3,
     "affiliations": 2,
     "outline": 3,
@@ -243,7 +243,7 @@
     "page_labels": 2,
     "reference_list": 15,
     "citations": 17,
-    "group paper": 6,
+    "group paper": 29,
     "group structure": 7,
     "group references": 32
    },
@@ -310,42 +310,42 @@
     "why": "Seven works without titles under one number; the entry goes on in the next column."
    },
    "answers": {
-    "total": 143,
+    "total": 167,
     "confirmed": 0,
     "by_kind": {
      "References": 21,
-     "Headings": 9,
+     "Headings": 10,
      "Captions": 11,
      "Citations": 33,
-     "Links": 25,
+     "Links": 26,
      "Notes": 15,
      "Figures": 10,
      "Tables": 1,
-     "Title and DOI": 1,
+     "Title page": 23,
      "Authors": 7,
      "Affiliations": 3,
      "Page numbers": 7
     }
    },
    "parts": {
-    "metadata": 1,
+    "metadata": 23,
     "authors": 7,
     "affiliations": 3,
-    "outline": 9,
+    "outline": 10,
     "notes": 15,
     "page_labels": 7,
     "pictures": 10,
     "figure_captions": 10,
-    "figure_links": 19,
+    "figure_links": 20,
     "table_places": 1,
     "table_captions": 1,
     "table_links": 6,
     "table_cells": 1,
     "reference_list": 21,
     "citations": 33,
-    "group paper": 11,
-    "group structure": 31,
-    "group figures": 39,
+    "group paper": 33,
+    "group structure": 32,
+    "group figures": 40,
     "group tables": 8,
     "group references": 54
    },
@@ -416,26 +416,26 @@
     "why": "The list begins under “参考文献”: the heading is in Chinese, most of the entries are in English, and three are printed in both."
    },
    "answers": {
-    "total": 106,
+    "total": 130,
     "confirmed": 0,
     "by_kind": {
      "References": 15,
      "Headings": 20,
      "Captions": 9,
      "Citations": 11,
-     "Links": 13,
+     "Links": 14,
      "Equations": 8,
      "Notes": 3,
      "Figures": 7,
      "Tables": 2,
-     "Title and DOI": 1,
+     "Title page": 24,
      "Authors": 7,
      "Affiliations": 2,
      "Page numbers": 8
     }
    },
    "parts": {
-    "metadata": 1,
+    "metadata": 24,
     "authors": 7,
     "affiliations": 2,
     "outline": 20,
@@ -443,7 +443,7 @@
     "page_labels": 8,
     "pictures": 7,
     "figure_captions": 7,
-    "figure_links": 11,
+    "figure_links": 12,
     "table_places": 2,
     "table_captions": 2,
     "table_links": 2,
@@ -451,9 +451,9 @@
     "numbered_equations": 8,
     "reference_list": 15,
     "citations": 11,
-    "group paper": 10,
+    "group paper": 33,
     "group structure": 31,
-    "group figures": 25,
+    "group figures": 26,
     "group tables": 6,
     "group equations": 8,
     "group references": 26
@@ -520,7 +520,7 @@
     "why": "Ten works under one number, with sentences between them; the entry goes on in the next column."
    },
    "answers": {
-    "total": 106,
+    "total": 130,
     "confirmed": 0,
     "by_kind": {
      "References": 13,
@@ -531,14 +531,14 @@
      "Notes": 8,
      "Figures": 5,
      "Tables": 1,
-     "Title and DOI": 1,
+     "Title page": 25,
      "Authors": 10,
      "Affiliations": 3,
      "Page numbers": 6
     }
    },
    "parts": {
-    "metadata": 1,
+    "metadata": 25,
     "authors": 10,
     "affiliations": 3,
     "outline": 13,
@@ -553,7 +553,7 @@
     "table_cells": 1,
     "reference_list": 13,
     "citations": 14,
-    "group paper": 14,
+    "group paper": 38,
     "group structure": 27,
     "group figures": 29,
     "group tables": 9,

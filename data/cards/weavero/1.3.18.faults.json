@@ -2,11 +2,11 @@
  "format": "testset-faults/1",
  "program": "Weavero",
  "version": "1.3.18",
- "edition": "0.3",
- "rules": "0.4",
- "scorer": "0.4",
+ "edition": "0.4",
+ "rules": "0.5",
+ "scorer": "0.5",
  "fingerprints": {
-  "answers": "39c22fc3c0a74d2168172a9ca41ac1db5347075847c30ba76f18a78c1b2fd9f0",
+  "answers": "3800812985ce5e84fbf690c08d9963fdcfb67f224cc074b95e4d7a3441f58696",
   "output A": "a80c483dbb8dc78de01877e4d7d1a7e3869a0aa75c00ff33f547f7cee90132e8"
  },
  "parts": {

@@ -45,7 +45,7 @@ def save(path, text):
     Path(path).write_bytes(data)
 
 
-def read_all(answers_path, output_paths):
+def read_all(answers_path, output_paths, edition=None):
     """The answers and the outputs, once their form and sense are right; else say what is wrong and stop."""
     problems = well_formed(answers_path, "answers") + [x for p in output_paths for x in well_formed(p, "output")]
     if problems:
@@ -55,7 +55,7 @@ def read_all(answers_path, output_paths):
     if problems:
         stop(problems)
     answers = files.make_answers(lines)
-    problems = [f"{p}: {x}" for p in output_paths for x in files.problems_in_output(files.read_lines(p), answers)]
+    problems = [f"{p}: {x}" for p in output_paths for x in files.problems_in_output(files.read_lines(p), answers, edition)]
     if problems:
         stop(problems)
     return answers, [files.read_output(p) for p in output_paths]
@@ -121,8 +121,11 @@ def make_baseline(args):
 
 
 def make_score(args):
-    answers, read = read_all(args.answers, args.outputs)
+    answers, read = read_all(args.answers, args.outputs, edition=args.output_edition)
     problems, outputs, prints = [], {}, {"answers": fingerprint(args.answers)}
+    if args.output_edition not in (None, answers.header["edition"]):
+        known = Path(args.answers).resolve().parent / "editions.json"
+        problems += files.other_papers(answers, args.output_edition, files.read_json(known.read_text(encoding="utf-8")) if known.exists() else None)
     for path, out in zip(args.outputs, read):
         run = out.header["run"]
         if run in outputs:
@@ -287,6 +290,7 @@ def main():
     p.add_argument("--answers", required=True)
     p.add_argument("--info", help="what the author states, as JSON; see docs/scoring.md")
     p.add_argument("--count-drafts", action="store_true", help="count items that are not validated too; the card then says PROVISIONAL")
+    p.add_argument("--output-edition", metavar="EDITION", help="the output was made with this earlier edition, refused if the PDF of a paper is another file today; the card then says so")
     p.add_argument("--to", required=True)
     p.set_defaults(do=make_score)
     p = sub.add_parser("compare", help="name what one program had right before and has wrong now; exit code 1 if there is any")

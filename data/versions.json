@@ -1,6 +1,6 @@
 {
  "about": "The numbers of each release; see docs/versions.md. rules_sha256: fingerprint of docs/definitions, so that no rule changes unnoticed.",
- "rules_sha256": "a99b8d44e9bd3706ab76628ba8bf6cba408c1cd4dcaa4f6ccdd91e523465311c",
+ "rules_sha256": "805a7e3beb32391d5813c008c3fe56fa8fd891e810949b8c615fc6b0ddbe8772",
  "versions": [
   {"release": "0.1.0", "data": "0.1", "rules": "0.1", "scorer": "0.1", "date": "2027-01-01", "say": "first preview: references, headings, captions of four papers"},
   {"release": "0.1.1", "data": "0.1.1", "rules": "0.1", "scorer": "0.1", "date": "2027-01-01", "say": "first given cases"},
@@ -9,6 +9,7 @@
   {"release": "0.1.4", "data": "0.2", "rules": "0.2", "scorer": "0.2", "date": "2027-01-01", "say": "figures and the place of tables"},
   {"release": "0.1.5", "data": "0.2", "rules": "0.2", "scorer": "0.2", "date": "2027-01-01", "say": "website only: three ways to take part, one form, light and dark"},
   {"release": "0.1.6", "data": "0.3", "rules": "0.3", "scorer": "0.3", "date": "2027-01-01", "say": "a new checking page that keeps your answers; a paper in Chinese; one kind of paper; choices written into the rules; answers looked at a second time"},
-  {"release": "0.1.7", "data": "0.3", "rules": "0.4", "scorer": "0.4", "date": "2027-01-01", "say": "Results of tools, provisional; the card begins with a few lines; a link may name a scheme; the printed number of a reference has a row of its own"}
+  {"release": "0.1.7", "data": "0.3", "rules": "0.4", "scorer": "0.4", "date": "2027-01-01", "say": "Results of tools, provisional; the card begins with a few lines; a link may name a scheme; the printed number of a reference has a row of its own"},
+  {"release": "0.1.8", "data": "0.4", "rules": "0.5", "scorer": "0.5", "date": "2027-01-01", "say": "Title page field by field, keywords, mentions without a number"}
  ]
 }

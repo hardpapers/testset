@@ -1,8 +1,9 @@
 {
  "card": "testset-card/1",
- "scorer": "0.4",
- "rules": "0.4",
- "edition": "0.3",
+ "scorer": "0.5",
+ "rules": "0.5",
+ "edition": "0.4",
+ "output_edition": "0.3",
  "self_reported": true,
  "partial": [
   "B",
@@ -17,7 +18,7 @@
  ],
  "answers": {
   "confirmed": 0,
-  "of": 547
+  "of": 688
  },
  "program": "Weavero",
  "version": "1.3.18",
@@ -54,7 +55,7 @@
    "about": "Papers chosen or given because something in them is hard. They are not a sample of anything.",
    "validated": {
     "items": 0,
-    "of": 547
+    "of": 688
    },
    "languages": {
     "Chinese": 1,
@@ -198,6 +199,405 @@
       },
       "Portuguese": {
        "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Other metadata: fields right, of those that the program reads, as users see it",
+     "cells": {
+      "All": {
+       "state": "nothing in the output"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "nothing in the output"
+      },
+      "English": {
+       "state": "nothing in the output"
+      },
+      "Portuguese": {
+       "state": "nothing in the output"
+      }
+     }
+    },
+    {
+     "row": "... given but not the printed one",
+     "cells": {
+      "All": {
+       "state": "nothing in the output"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "nothing in the output"
+      },
+      "English": {
+       "state": "nothing in the output"
+      },
+      "Portuguese": {
+       "state": "nothing in the output"
+      }
+     }
+    },
+    {
+     "row": "... title in a second language right",
+     "cells": {
+      "All": {
+       "state": "nothing in the output"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "nothing in the output"
+      },
+      "English": {
+       "state": "nothing in the output"
+      },
+      "Portuguese": {
+       "state": "nothing in the output"
+      }
+     }
+    },
+    {
+     "row": "... journal right",
+     "cells": {
+      "All": {
+       "state": "nothing in the output"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "nothing in the output"
+      },
+      "English": {
+       "state": "nothing in the output"
+      },
+      "Portuguese": {
+       "state": "nothing in the output"
+      }
+     }
+    },
+    {
+     "row": "... short name of the journal right",
+     "cells": {
+      "All": {
+       "state": "nothing in the output"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "nothing in the output"
+      },
+      "English": {
+       "state": "nothing in the output"
+      },
+      "Portuguese": {
+       "state": "nothing in the output"
+      }
+     }
+    },
+    {
+     "row": "... year right",
+     "cells": {
+      "All": {
+       "state": "nothing in the output"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "nothing in the output"
+      },
+      "English": {
+       "state": "nothing in the output"
+      },
+      "Portuguese": {
+       "state": "nothing in the output"
+      }
+     }
+    },
+    {
+     "row": "... volume right",
+     "cells": {
+      "All": {
+       "state": "nothing in the output"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "nothing in the output"
+      },
+      "English": {
+       "state": "nothing in the output"
+      },
+      "Portuguese": {
+       "state": "nothing in the output"
+      }
+     }
+    },
+    {
+     "row": "... issue right",
+     "cells": {
+      "All": {
+       "state": "nothing in the output"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "nothing in the output"
+      },
+      "English": {
+       "state": "nothing in the output"
+      },
+      "Portuguese": {
+       "state": "nothing in the output"
+      }
+     }
+    },
+    {
+     "row": "... pages or article number right",
+     "cells": {
+      "All": {
+       "state": "nothing in the output"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "nothing in the output"
+      },
+      "English": {
+       "state": "nothing in the output"
+      },
+      "Portuguese": {
+       "state": "nothing in the output"
+      }
+     }
+    },
+    {
+     "row": "... kind of article right",
+     "cells": {
+      "All": {
+       "state": "nothing in the output"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "nothing in the output"
+      },
+      "English": {
+       "state": "nothing in the output"
+      },
+      "Portuguese": {
+       "state": "nothing in the output"
+      }
+     }
+    },
+    {
+     "row": "... publisher right",
+     "cells": {
+      "All": {
+       "state": "nothing in the output"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "nothing in the output"
+      },
+      "English": {
+       "state": "nothing in the output"
+      },
+      "Portuguese": {
+       "state": "nothing in the output"
+      }
+     }
+    },
+    {
+     "row": "... open access right",
+     "cells": {
+      "All": {
+       "state": "nothing in the output"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "nothing in the output"
+      },
+      "English": {
+       "state": "nothing in the output"
+      },
+      "Portuguese": {
+       "state": "nothing in the output"
+      }
+     }
+    },
+    {
+     "row": "... licence right",
+     "cells": {
+      "All": {
+       "state": "nothing in the output"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "nothing in the output"
+      },
+      "English": {
+       "state": "nothing in the output"
+      },
+      "Portuguese": {
+       "state": "nothing in the output"
+      }
+     }
+    },
+    {
+     "row": "... date received right",
+     "cells": {
+      "All": {
+       "state": "nothing in the output"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "nothing in the output"
+      },
+      "English": {
+       "state": "nothing in the output"
+      },
+      "Portuguese": {
+       "state": "nothing in the output"
+      }
+     }
+    },
+    {
+     "row": "... date revised right",
+     "cells": {
+      "All": {
+       "state": "nothing in the output"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "nothing in the output"
+      },
+      "English": {
+       "state": "nothing in the output"
+      },
+      "Portuguese": {
+       "state": "nothing in the output"
+      }
+     }
+    },
+    {
+     "row": "... date accepted right",
+     "cells": {
+      "All": {
+       "state": "nothing in the output"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "nothing in the output"
+      },
+      "English": {
+       "state": "nothing in the output"
+      },
+      "Portuguese": {
+       "state": "nothing in the output"
+      }
+     }
+    },
+    {
+     "row": "... date published right",
+     "cells": {
+      "All": {
+       "state": "nothing in the output"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "nothing in the output"
+      },
+      "English": {
+       "state": "nothing in the output"
+      },
+      "Portuguese": {
+       "state": "nothing in the output"
+      }
+     }
+    },
+    {
+     "row": "... keywords right",
+     "cells": {
+      "All": {
+       "state": "nothing in the output"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "nothing in the output"
+      },
+      "English": {
+       "state": "nothing in the output"
+      },
+      "Portuguese": {
+       "state": "nothing in the output"
+      }
+     }
+    },
+    {
+     "row": "... abstract right",
+     "cells": {
+      "All": {
+       "state": "nothing in the output"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "nothing in the output"
+      },
+      "English": {
+       "state": "nothing in the output"
+      },
+      "Portuguese": {
+       "state": "nothing in the output"
+      }
+     }
+    },
+    {
+     "row": "... ORCID of an author right",
+     "cells": {
+      "All": {
+       "state": "nothing in the output"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "nothing in the output"
+      },
+      "English": {
+       "state": "nothing in the output"
+      },
+      "Portuguese": {
+       "state": "nothing in the output"
+      }
+     }
+    },
+    {
+     "row": "... e-mail of an author right",
+     "cells": {
+      "All": {
+       "state": "nothing in the output"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "nothing in the output"
+      },
+      "English": {
+       "state": "nothing in the output"
+      },
+      "Portuguese": {
+       "state": "nothing in the output"
       }
      }
     },
@@ -1888,6 +2288,405 @@
      }
     },
     {
+     "row": "Other metadata: fields right, of those that the program reads, C1: without bookmarks, links and labels",
+     "cells": {
+      "All": {
+       "state": "nothing in the output"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "nothing in the output"
+      },
+      "English": {
+       "state": "nothing in the output"
+      },
+      "Portuguese": {
+       "state": "nothing in the output"
+      }
+     }
+    },
+    {
+     "row": "... given but not the printed one",
+     "cells": {
+      "All": {
+       "state": "nothing in the output"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "nothing in the output"
+      },
+      "English": {
+       "state": "nothing in the output"
+      },
+      "Portuguese": {
+       "state": "nothing in the output"
+      }
+     }
+    },
+    {
+     "row": "... title in a second language right",
+     "cells": {
+      "All": {
+       "state": "nothing in the output"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "nothing in the output"
+      },
+      "English": {
+       "state": "nothing in the output"
+      },
+      "Portuguese": {
+       "state": "nothing in the output"
+      }
+     }
+    },
+    {
+     "row": "... journal right",
+     "cells": {
+      "All": {
+       "state": "nothing in the output"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "nothing in the output"
+      },
+      "English": {
+       "state": "nothing in the output"
+      },
+      "Portuguese": {
+       "state": "nothing in the output"
+      }
+     }
+    },
+    {
+     "row": "... short name of the journal right",
+     "cells": {
+      "All": {
+       "state": "nothing in the output"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "nothing in the output"
+      },
+      "English": {
+       "state": "nothing in the output"
+      },
+      "Portuguese": {
+       "state": "nothing in the output"
+      }
+     }
+    },
+    {
+     "row": "... year right",
+     "cells": {
+      "All": {
+       "state": "nothing in the output"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "nothing in the output"
+      },
+      "English": {
+       "state": "nothing in the output"
+      },
+      "Portuguese": {
+       "state": "nothing in the output"
+      }
+     }
+    },
+    {
+     "row": "... volume right",
+     "cells": {
+      "All": {
+       "state": "nothing in the output"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "nothing in the output"
+      },
+      "English": {
+       "state": "nothing in the output"
+      },
+      "Portuguese": {
+       "state": "nothing in the output"
+      }
+     }
+    },
+    {
+     "row": "... issue right",
+     "cells": {
+      "All": {
+       "state": "nothing in the output"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "nothing in the output"
+      },
+      "English": {
+       "state": "nothing in the output"
+      },
+      "Portuguese": {
+       "state": "nothing in the output"
+      }
+     }
+    },
+    {
+     "row": "... pages or article number right",
+     "cells": {
+      "All": {
+       "state": "nothing in the output"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "nothing in the output"
+      },
+      "English": {
+       "state": "nothing in the output"
+      },
+      "Portuguese": {
+       "state": "nothing in the output"
+      }
+     }
+    },
+    {
+     "row": "... kind of article right",
+     "cells": {
+      "All": {
+       "state": "nothing in the output"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "nothing in the output"
+      },
+      "English": {
+       "state": "nothing in the output"
+      },
+      "Portuguese": {
+       "state": "nothing in the output"
+      }
+     }
+    },
+    {
+     "row": "... publisher right",
+     "cells": {
+      "All": {
+       "state": "nothing in the output"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "nothing in the output"
+      },
+      "English": {
+       "state": "nothing in the output"
+      },
+      "Portuguese": {
+       "state": "nothing in the output"
+      }
+     }
+    },
+    {
+     "row": "... open access right",
+     "cells": {
+      "All": {
+       "state": "nothing in the output"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "nothing in the output"
+      },
+      "English": {
+       "state": "nothing in the output"
+      },
+      "Portuguese": {
+       "state": "nothing in the output"
+      }
+     }
+    },
+    {
+     "row": "... licence right",
+     "cells": {
+      "All": {
+       "state": "nothing in the output"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "nothing in the output"
+      },
+      "English": {
+       "state": "nothing in the output"
+      },
+      "Portuguese": {
+       "state": "nothing in the output"
+      }
+     }
+    },
+    {
+     "row": "... date received right",
+     "cells": {
+      "All": {
+       "state": "nothing in the output"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "nothing in the output"
+      },
+      "English": {
+       "state": "nothing in the output"
+      },
+      "Portuguese": {
+       "state": "nothing in the output"
+      }
+     }
+    },
+    {
+     "row": "... date revised right",
+     "cells": {
+      "All": {
+       "state": "nothing in the output"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "nothing in the output"
+      },
+      "English": {
+       "state": "nothing in the output"
+      },
+      "Portuguese": {
+       "state": "nothing in the output"
+      }
+     }
+    },
+    {
+     "row": "... date accepted right",
+     "cells": {
+      "All": {
+       "state": "nothing in the output"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "nothing in the output"
+      },
+      "English": {
+       "state": "nothing in the output"
+      },
+      "Portuguese": {
+       "state": "nothing in the output"
+      }
+     }
+    },
+    {
+     "row": "... date published right",
+     "cells": {
+      "All": {
+       "state": "nothing in the output"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "nothing in the output"
+      },
+      "English": {
+       "state": "nothing in the output"
+      },
+      "Portuguese": {
+       "state": "nothing in the output"
+      }
+     }
+    },
+    {
+     "row": "... keywords right",
+     "cells": {
+      "All": {
+       "state": "nothing in the output"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "nothing in the output"
+      },
+      "English": {
+       "state": "nothing in the output"
+      },
+      "Portuguese": {
+       "state": "nothing in the output"
+      }
+     }
+    },
+    {
+     "row": "... abstract right",
+     "cells": {
+      "All": {
+       "state": "nothing in the output"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "nothing in the output"
+      },
+      "English": {
+       "state": "nothing in the output"
+      },
+      "Portuguese": {
+       "state": "nothing in the output"
+      }
+     }
+    },
+    {
+     "row": "... ORCID of an author right",
+     "cells": {
+      "All": {
+       "state": "nothing in the output"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "nothing in the output"
+      },
+      "English": {
+       "state": "nothing in the output"
+      },
+      "Portuguese": {
+       "state": "nothing in the output"
+      }
+     }
+    },
+    {
+     "row": "... e-mail of an author right",
+     "cells": {
+      "All": {
+       "state": "nothing in the output"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "nothing in the output"
+      },
+      "English": {
+       "state": "nothing in the output"
+      },
+      "Portuguese": {
+       "state": "nothing in the output"
+      }
+     }
+    },
+    {
      "row": "Affiliations found, C1: without bookmarks, links and labels",
      "cells": {
       "All": {
@@ -3309,6 +4108,405 @@
       },
       "Portuguese": {
        "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Other metadata: fields right, of those that the program reads, C2: also without tags",
+     "cells": {
+      "All": {
+       "state": "nothing in the output"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "nothing in the output"
+      },
+      "English": {
+       "state": "nothing in the output"
+      },
+      "Portuguese": {
+       "state": "nothing in the output"
+      }
+     }
+    },
+    {
+     "row": "... given but not the printed one",
+     "cells": {
+      "All": {
+       "state": "nothing in the output"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "nothing in the output"
+      },
+      "English": {
+       "state": "nothing in the output"
+      },
+      "Portuguese": {
+       "state": "nothing in the output"
+      }
+     }
+    },
+    {
+     "row": "... title in a second language right",
+     "cells": {
+      "All": {
+       "state": "nothing in the output"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "nothing in the output"
+      },
+      "English": {
+       "state": "nothing in the output"
+      },
+      "Portuguese": {
+       "state": "nothing in the output"
+      }
+     }
+    },
+    {
+     "row": "... journal right",
+     "cells": {
+      "All": {
+       "state": "nothing in the output"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "nothing in the output"
+      },
+      "English": {
+       "state": "nothing in the output"
+      },
+      "Portuguese": {
+       "state": "nothing in the output"
+      }
+     }
+    },
+    {
+     "row": "... short name of the journal right",
+     "cells": {
+      "All": {
+       "state": "nothing in the output"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "nothing in the output"
+      },
+      "English": {
+       "state": "nothing in the output"
+      },
+      "Portuguese": {
+       "state": "nothing in the output"
+      }
+     }
+    },
+    {
+     "row": "... year right",
+     "cells": {
+      "All": {
+       "state": "nothing in the output"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "nothing in the output"
+      },
+      "English": {
+       "state": "nothing in the output"
+      },
+      "Portuguese": {
+       "state": "nothing in the output"
+      }
+     }
+    },
+    {
+     "row": "... volume right",
+     "cells": {
+      "All": {
+       "state": "nothing in the output"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "nothing in the output"
+      },
+      "English": {
+       "state": "nothing in the output"
+      },
+      "Portuguese": {
+       "state": "nothing in the output"
+      }
+     }
+    },
+    {
+     "row": "... issue right",
+     "cells": {
+      "All": {
+       "state": "nothing in the output"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "nothing in the output"
+      },
+      "English": {
+       "state": "nothing in the output"
+      },
+      "Portuguese": {
+       "state": "nothing in the output"
+      }
+     }
+    },
+    {
+     "row": "... pages or article number right",
+     "cells": {
+      "All": {
+       "state": "nothing in the output"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "nothing in the output"
+      },
+      "English": {
+       "state": "nothing in the output"
+      },
+      "Portuguese": {
+       "state": "nothing in the output"
+      }
+     }
+    },
+    {
+     "row": "... kind of article right",
+     "cells": {
+      "All": {
+       "state": "nothing in the output"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "nothing in the output"
+      },
+      "English": {
+       "state": "nothing in the output"
+      },
+      "Portuguese": {
+       "state": "nothing in the output"
+      }
+     }
+    },
+    {
+     "row": "... publisher right",
+     "cells": {
+      "All": {
+       "state": "nothing in the output"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "nothing in the output"
+      },
+      "English": {
+       "state": "nothing in the output"
+      },
+      "Portuguese": {
+       "state": "nothing in the output"
+      }
+     }
+    },
+    {
+     "row": "... open access right",
+     "cells": {
+      "All": {
+       "state": "nothing in the output"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "nothing in the output"
+      },
+      "English": {
+       "state": "nothing in the output"
+      },
+      "Portuguese": {
+       "state": "nothing in the output"
+      }
+     }
+    },
+    {
+     "row": "... licence right",
+     "cells": {
+      "All": {
+       "state": "nothing in the output"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "nothing in the output"
+      },
+      "English": {
+       "state": "nothing in the output"
+      },
+      "Portuguese": {
+       "state": "nothing in the output"
+      }
+     }
+    },
+    {
+     "row": "... date received right",
+     "cells": {
+      "All": {
+       "state": "nothing in the output"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "nothing in the output"
+      },
+      "English": {
+       "state": "nothing in the output"
+      },
+      "Portuguese": {
+       "state": "nothing in the output"
+      }
+     }
+    },
+    {
+     "row": "... date revised right",
+     "cells": {
+      "All": {
+       "state": "nothing in the output"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "nothing in the output"
+      },
+      "English": {
+       "state": "nothing in the output"
+      },
+      "Portuguese": {
+       "state": "nothing in the output"
+      }
+     }
+    },
+    {
+     "row": "... date accepted right",
+     "cells": {
+      "All": {
+       "state": "nothing in the output"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "nothing in the output"
+      },
+      "English": {
+       "state": "nothing in the output"
+      },
+      "Portuguese": {
+       "state": "nothing in the output"
+      }
+     }
+    },
+    {
+     "row": "... date published right",
+     "cells": {
+      "All": {
+       "state": "nothing in the output"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "nothing in the output"
+      },
+      "English": {
+       "state": "nothing in the output"
+      },
+      "Portuguese": {
+       "state": "nothing in the output"
+      }
+     }
+    },
+    {
+     "row": "... keywords right",
+     "cells": {
+      "All": {
+       "state": "nothing in the output"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "nothing in the output"
+      },
+      "English": {
+       "state": "nothing in the output"
+      },
+      "Portuguese": {
+       "state": "nothing in the output"
+      }
+     }
+    },
+    {
+     "row": "... abstract right",
+     "cells": {
+      "All": {
+       "state": "nothing in the output"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "nothing in the output"
+      },
+      "English": {
+       "state": "nothing in the output"
+      },
+      "Portuguese": {
+       "state": "nothing in the output"
+      }
+     }
+    },
+    {
+     "row": "... ORCID of an author right",
+     "cells": {
+      "All": {
+       "state": "nothing in the output"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "nothing in the output"
+      },
+      "English": {
+       "state": "nothing in the output"
+      },
+      "Portuguese": {
+       "state": "nothing in the output"
+      }
+     }
+    },
+    {
+     "row": "... e-mail of an author right",
+     "cells": {
+      "All": {
+       "state": "nothing in the output"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "nothing in the output"
+      },
+      "English": {
+       "state": "nothing in the output"
+      },
+      "Portuguese": {
+       "state": "nothing in the output"
       }
      }
     },
@@ -5073,7 +6271,7 @@
   ]
  },
  "fingerprints": {
-  "answers": "39c22fc3c0a74d2168172a9ca41ac1db5347075847c30ba76f18a78c1b2fd9f0",
+  "answers": "3800812985ce5e84fbf690c08d9963fdcfb67f224cc074b95e4d7a3441f58696",
   "output A": "a80c483dbb8dc78de01877e4d7d1a7e3869a0aa75c00ff33f547f7cee90132e8"
  }
 }

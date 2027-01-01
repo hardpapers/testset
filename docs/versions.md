@@ -8,13 +8,15 @@ Three things have a number of their own. Every card names all three.
 | **Rules** | on this page; the texts in `docs/definitions` | something else counts as right |
 | **Scorer** | `testset.py` | the counting changes |
 
-The website and the files are published together as a **release** (this one: 0.1.7). A release that only changes the website leaves the other three alone.
+The website and the files are published together as a **release** (this one: 0.1.8). A release that only changes the website leaves the other three alone.
 
 ## Editions
 
 - **0.x are previews.** Answers come and change at any time.
 - Later a **frozen edition**, such as 2027.1: its answers never change again. Corrections go into the next one.
 - **Results are compared only within one edition of the data and the same rules.**
+- An output that a tool gave with an earlier edition can be scored with newer answers: `score --output-edition 0.3`. An output depends on the PDFs, not on our answers, so this is allowed only if the PDF of every paper is the same file in both editions (`data/editions.json` holds the checksums); otherwise the scorer refuses and names the paper. The card says so. It is the same for every tool. The outputs on the page Tools are scored again in this way with every new edition.
+- When a paper is added or its PDF changes, an earlier output cannot be scored with the new edition: the tool has to run again. Until then its published card stays as it is, with the number of its data and of its papers. It is never computed again without the new paper, and the page Tools says "older data" beside it, so that nobody compares it with a newer one.
 
 ## One answer
 
@@ -46,6 +48,7 @@ python3 testset.py changes --before old/data/answers.jsonl --after data/answers.
 
 | Release | Data | Rules | Scorer | |
 |---|---|---|---|---|
+| 0.1.8 | 0.4 | 0.5 | 0.5 | Title page field by field, keywords, mentions without a number |
 | 0.1.7 | 0.3 | 0.4 | 0.4 | Results of tools, provisional; the card begins with a few lines; a link may name a scheme; the printed number of a reference has a row of its own |
 | 0.1.6 | 0.3 | 0.3 | 0.3 | a new checking page that keeps your answers; a paper in Chinese; one kind of paper; choices written into the rules; answers looked at a second time |
 | 0.1.5 | 0.2 | 0.2 | 0.2 | website only: three ways to take part, one form, light and dark |

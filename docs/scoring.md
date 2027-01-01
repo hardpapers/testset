@@ -85,6 +85,8 @@ All marks on one badly read entry are taken together: once a mark has shown whic
 | Numbered equations found; place right | same number and page | numbered equations; those found where both sides give a place |
 | Notes found; mark, page, place of the mark right | | foot- and endnotes; those found |
 | Title, authors, DOI of the paper itself right; given but not the printed one | | those printed; those given |
+| Other metadata: fields right, of those that the program reads; given but not the printed one | printed fields given right, title and DOI apart | printed fields of the kinds that the program gives in any paper, or names in `metadata_fields`; those given |
+| ... one row for each field | | printed in these papers; for keywords, each word |
 | Corresponding authors right; given but not the printed one | those the page leaves unknown, and authors not read | those printed; those given |
 | Affiliations found; text (0.80), mark, page right | | printed affiliations; those found |
 | Authors joined to their affiliations; to a wrong one | pairs | pairs whose author and affiliation were read; all pairs given between them |
@@ -95,7 +97,7 @@ All marks on one badly read entry are taken together: once a mark has shown whic
 | Tables found; place right | | printed tables; those found where both sides give a frame |
 | Neighbouring cells right / wrong | pairs of neighbours | pairs in the tables found / pairs given |
 
-A cell of the card holds a figure, or one of: "none" (nothing of this kind printed in these papers), "no validated items yet", "exists, not run", "no such feature", "not stated".
+A cell of the card holds a figure, or one of: "none" (nothing of this kind printed in these papers), "no validated items yet", "exists, not run", "no such feature", "nothing in the output", "not stated". "Exists, not run" and "no such feature" are the words of the tool's developer; "nothing in the output" is what the scorer found where nobody was asked. None of them counts as a fault.
 
 Matching adds runs A and B. "Exact work" and "any version, or the book" are always both printed.
 

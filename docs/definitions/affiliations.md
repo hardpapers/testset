@@ -76,7 +76,7 @@ One item for each author, in the printed order.
 - **The words decide, not the mark.** "Now at River Institute, Southport" is a present address also if its mark is a number like those of the addresses, and also if it is the author's only mark; `to` is then empty.
 - **"On leave from River Institute, Southport":** a note (`other`) **and** an affiliation, in the author's `to_optional`, because it does say where the author belongs. The affiliation is `optional`, unless another author belongs to it. Giving it or not costs nothing.
 
-**Marks that lead to no address** (`*` for the corresponding author, `†` for equal contribution, an envelope) stay in the author's `marks` as printed and never lead to an affiliation. If the text behind such a mark *is* an address and nothing more ("* Address: ..."), it is an affiliation. **ORCID** signs and numbers are not written down: they are no part of the name, the marks or the address.
+**Marks that lead to no address** (`*` for the corresponding author, `†` for equal contribution, an envelope) stay in the author's `marks` as printed and never lead to an affiliation. If the text behind such a mark *is* an address and nothing more ("* Address: ..."), it is an affiliation. **ORCID** signs and numbers are no part of the name, the marks or the address; they have an answer of their own in the [metadata](metadata.md).
 
 **E-mail addresses and telephone numbers are not copied into the answers.** Where one is printed, the text has `[e-mail]` or `[number]` (telephone and fax), and the item says that a contact line is there and where. The check refuses a file that holds an e-mail address, and the list of faults hides those that a program gives.
 

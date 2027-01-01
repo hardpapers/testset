@@ -21,19 +21,13 @@ body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.5 sys
 .mode { display: flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
 .mode > * { padding: .2rem 1rem; font-size: .95rem; color: var(--ink); text-decoration: none; } .mode a:hover { background: var(--on); } .mode [aria-current] { background: var(--main); color: var(--card); font-weight: 600; } .mode a:focus-visible { outline-offset: -3px; }
 .public { --on: #e1f1e9; } @media (prefers-color-scheme: dark) { .public { --on: #16342a; } }
-.public #bar { flex-wrap: nowrap; border-bottom: 0; padding: .45rem 1.1rem .1rem; } .public #bar strong { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 1.05rem; } .public #kept { white-space: nowrap; } @media (min-width: 1201px) { .version { display: none; } } @media (max-width: 820px) { .version { display: none; } } .version { font-size: .84rem; margin-left: .5rem; }
+.public #bar { flex-wrap: nowrap; border-bottom: 0; padding: .45rem 1.1rem .1rem; } .public #bar strong { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 1.05rem; } .public #kept { white-space: nowrap; line-height: 1.25; text-align: right; } .sendline { display: block; font-size: .84rem; } @media (min-width: 1201px) { .version { display: none; } } @media (max-width: 820px) { .version { display: none; } } .version { font-size: .84rem; margin-left: .5rem; }
 #stop b { margin-left: .4rem; padding: 0 .45rem; border-radius: .6rem; background: var(--card); color: var(--main); font-size: .85rem; } #stop b:empty { display: none; }
-#tabs { display: flex; gap: .4rem; padding: 0 .6rem; background: var(--card); border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
-#tabs button { flex: 1 1 0; display: flex; align-items: center; gap: .6rem; padding: .3rem .6rem .25rem; position: relative; border: 0; border-bottom: 3px solid var(--line); border-radius: 6px 6px 0 0; background: none; color: var(--ink); font-weight: 500; text-align: left; line-height: 1.25; }
-#tabs button:hover { background: var(--on); } #tabs [aria-current] { color: var(--main); background: var(--on); font-weight: 600; } #tabs button:focus-visible { outline-offset: -3px; }
-#tabs small, .kinds small { font-size: .82rem; font-weight: 400; color: var(--soft); } #tabs small { display: block; } #tabs span { white-space: nowrap; }
 .ic { display: inline-flex; align-items: center; justify-content: center; position: relative; flex: none; width: 2.25rem; height: 2.25rem; min-width: 0; padding: 0; border: 0; border-radius: 6px; background: none; color: var(--ink); } .ic:hover:not(:disabled) { background: var(--on); color: var(--main); } .ic .icon { width: 1.5rem; height: 1.5rem; stroke-width: 1.9; } .head .ic .icon { width: 1.7rem; height: 1.7rem; stroke-width: 2.5; } .ic:disabled { opacity: .45; } .withicon { display: inline-flex; align-items: center; gap: .4rem; } .withicon .icon { width: 1.2rem; height: 1.2rem; }
 /* the words of an icon: after a short wait, at once for the keyboard */
 body:not(.sited) [data-tip]::after { content: attr(data-tip); position: absolute; z-index: 20; top: calc(100% + 5px); left: 0; padding: .2rem .55rem; border-radius: 5px; background: var(--ink); color: var(--card); font: 500 .84rem/1.35 system-ui, sans-serif; white-space: nowrap; opacity: 0; visibility: hidden; pointer-events: none; }
 body:not(.sited) .head [data-tip]::after { left: auto; right: 0; } body:not(.sited) [data-tip]:hover::after { opacity: 1; visibility: visible; transition: visibility 0s .5s, opacity .1s .5s; } body:not(.sited) [data-tip]:focus-visible::after { opacity: 1; visibility: visible; }
 .icon { width: 1.6rem; height: 1.6rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-#tabs .fill { position: absolute; left: 0; bottom: -3px; height: 3px; background: var(--main); } #tabs .tick { width: 1.1rem; height: 1.1rem; margin-left: .35rem; vertical-align: -.15rem; stroke-width: 3; color: var(--main); }
-.kinds { flex: none; display: flex; flex-wrap: wrap; gap: .35rem; padding: .2rem 0 .35rem; } .kinds button { padding: .1rem .7rem; border: 1px solid var(--line); border-radius: 1rem; background: none; color: var(--ink); font-size: .9rem; font-weight: 400; } .kinds [aria-current] { border-color: var(--main); background: var(--on); color: var(--main); font-weight: 600; } .kinds small { margin-left: .3rem; }
 #thumbs { overflow-y: auto; scrollbar-width: thin; padding: .5rem .5rem .5rem .7rem; border-right: 1px solid var(--line); min-height: 0; }
 #thumbs button { position: relative; display: block; width: 100%; padding: 0; margin: 0 0 .55rem; border: 1px solid var(--line); border-radius: 4px; background: #fff; overflow: hidden; } #thumbs button[aria-current] { outline: 3px solid var(--main); outline-offset: 0; } #thumbs button:focus-visible { outline: 3px dashed var(--main); }
 #thumbs img { display: block; width: 100%; height: 100%; opacity: .55; } #thumbs svg { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .8; } #thumbs .todo { fill: #e0a81c; } #thumbs .done { fill: #0a8a5f; }
@@ -166,14 +160,16 @@ table.cells td, table.cells th { border: 1px solid var(--line); padding: .1rem .
 @media (pointer: coarse) { button, button.small { min-height: 2.75rem; min-width: 2.75rem; } .ic { width: 2.75rem; height: 2.75rem; } body:not(.sited) [data-tip]:hover::after { visibility: hidden; } input[type=text], input[type=number], select, textarea { font-size: 16px; } }
 @media (max-width: 820px) {
   #thumbs:not(.open) { display: none; } #thumbs { position: absolute; z-index: 6; left: 0; right: 0; top: 3rem; background: var(--page); display: flex; gap: .4rem; overflow: auto hidden; padding: .3rem .5rem; border-right: 0; border-bottom: 1px solid var(--line); } #thumbs button { flex: 0 0 2.75rem; min-width: 0; margin: 0; }
-  #tabs { padding: 0 .2rem; } #tabs button { flex: none; gap: .45rem; padding: .3rem .5rem .25rem; } #tabs .icon { width: 1.35rem; }
-  .public #bar { flex-wrap: wrap; padding: .3rem .7rem .2rem; } .public #kept { flex: 1 0 100%; order: 5; font-size: .84rem; }  .public #bar strong { flex: 1 0 100%; max-width: none; font-size: .95rem; } .public .mode { margin-right: auto; }
+  .public #bar { flex-wrap: wrap; padding: .3rem .7rem .2rem; } .public #kept { flex: 1 0 100%; order: 5; font-size: .84rem; white-space: normal; text-align: left; }  .public #bar strong { flex: 1 0 100%; max-width: none; font-size: .95rem; } .public .mode { margin-right: auto; }
   #work { display: flex; flex-direction: column; } #work { position: relative; } #left { flex: 0 0 calc(100% * var(--splitv, .32)); position: relative; }
   #right { display: grid; grid-template: "k h" auto "a a" auto "l l" minmax(0, 1fr) "f f" auto / minmax(0, 1fr) auto; } .kinds { grid-area: k; padding: .1rem 0 .2rem; } .kinds small { display: none; } .head { grid-area: h; } .kinds ~ .head h1 { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; } .head:first-child { grid-area: 1 / 1 / 2 / 3; } .about { grid-area: a; } .lines { grid-area: l; align-self: start; max-height: 100%; } .foot { grid-area: f; } .foot .row { margin: .25rem 0; } .top .tabs { display: none !important; } .head h1 { font-size: 1rem; }
   #tools { position: absolute; z-index: 3; left: 4px; top: 4px; padding: 0 !important; border: 0; border-radius: 8px; background: color-mix(in srgb, var(--card) 88%, transparent); } #right { flex: 1; padding: .3rem .5rem; }
   #bar { padding: .25rem .5rem; } #bar strong { max-width: 11rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } #hint { display: none; } #tools { padding: .2rem .5rem; } button.line, button.line.num { --state: 4.4rem; gap: 0 .5rem; } ol.far { --state: 32%; }
 }
 @media (max-width: 600px) { body:not(.public) #bar strong, #kept:empty { display: none; } body:not(.public) #bar { flex-wrap: nowrap; } #bar button:not(.ic) { padding: .2rem .6rem; } }
+/*TABS.CSS*/
+/*CARDS.CSS*/
+#right.desk { display: flex; flex-direction: column; padding: 0; } #thumbs .cnt { position: absolute; left: 50%; bottom: 3px; transform: translateX(-50%); padding: 0 .3rem; border-radius: .6rem; background: #fffd; color: #22252a; font: 600 .75rem/1.1rem system-ui, sans-serif; } #thumbs .fun { position: absolute; right: 2px; top: 2px; display: none; padding: 2px; border-radius: 4px; background: #fffe; color: #22252a; line-height: 0; } #thumbs button:hover .fun, #thumbs .fun.on { display: block; } #thumbs .fun.on { background: #0a6e4d; color: #fff; } #thumbs .ci { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linejoin: round; } .what1 { flex-wrap: wrap; margin-bottom: .35rem; }
 </style>
 </head>
 <body>
@@ -212,8 +208,10 @@ addEventListener("load", () => {
 </div>
 <!--PACK-->
 <script>
-/*WORK*/
-/*DIVIDER*/
+/*WORK.JS*/
+/*DIVIDER.JS*/
+/*TABS.JS*/
+/*CARDS.JS*/
 </script>
 <script>
 "use strict";
@@ -258,9 +256,9 @@ const KINDS = {
   caption: { one: "caption", many: "captions", shown: "Captions (figures and tables)", ask: "Is this caption whole?", legend: "Are its kind, number and text right?", main: "text",
     fields: [T("kind", "Kind", { t: "pick", of: ["figure", "table", "scheme", "plate", "box", "algorithm", "video", "other"], need: true }), T("label", "Number (“Fig. 3.” → 3)"), T("text", "The whole caption, from its number to the end", { t: "big", need: true }), PAGE],
     help: ["From the label to the end, credit line included.", "The notes under a table are not part of its caption.", "Words inside the figure are not part of it."] },
-  link: { one: "link", many: "links", shown: "Links in the text", ask: "Does this place in the text point there?", legend: "Is that what is meant?", main: "text",
+  link: { one: "mention", many: "mentions", shown: "Mentions in the text", ask: "Does this place in the text point there?", legend: "Is that what is meant?", main: "text",
     fields: [T("text", "The words, as printed", { need: true }), T("to", "Points to", { t: "to", of: ["caption", "equation", "heading", "note", "table"] }), PAGE],
-    help: ["“Figs. 2 and 3” points to both, “Fig. 3a” to figure 3.", "“Fig. 3 of Vale (1998)” is a figure of another paper: it points to nothing, leave the list empty.", "“Figure 3” at the start of the caption itself is not a link."] },
+    help: ["“Figs. 2 and 3” points to both, “Fig. 3a” to figure 3.", "“Fig. 3 of Vale (1998)” is a figure of another paper: it points to nothing, leave the list empty.", "“Figure 3” at the start of the caption itself is not a mention."] },
   pagelabel: { one: "page number", many: "page numbers", ask: "Is this the number printed on the page?", legend: "Is it the printed one?", main: "label", each: "page",
     fields: [T("label", "Number printed on this page", { hint: "as printed, without words or dashes: “Page 3 of 12” → 3" }), T("labels", "Another number that is right too", { t: "lines", hint: "two numbers on one page" })],
     help: ["The number that is printed on the page, not the count of the file.", "No number printed: choose “I cannot tell”."] },
@@ -293,14 +291,17 @@ const KINDS = {
     help: ["Only what is printed; what is not printed stays empty.", "“2nd ed.” or “Part 2” is not a volume."] },
 };
 
-/* Six groups on the surface, as on the site (data/parts.json). Captions and links stand under Figures: they are not told apart here. */
-const GROUPS = [["About the paper", ["metadata", "author", "affiliation"], "paper"], ["Structure", ["heading", "note", "pagelabel"], "structure"], ["Figures", ["figure", "caption", "link"], "figures"], ["Tables", ["table-place", "table"], "tables"], ["Equations", ["equation"], "equations"], ["References", ["ref", "fields", "citation"], "references"]];
-const shownName = type => { const n = KINDS[type].shown || KINDS[type].many; return n[0].toUpperCase() + n.slice(1); };
+/* The title page, one answer for each field (data 0.4): the form is that of the field. An older file holds title and DOI together. */
+const FIELDWISE = PACK.papers.some(p => p.kinds.some(k => k.type === "metadata" && k.items.some(i => i.content.field)));
+const ABSENT = T("absent", "Not printed in this file", { t: "yes" });
+const fieldsOf = (kind, c) => kind !== "metadata" || !c || !c.field ? KINDS[kind].fields : [
+  ...(c.field === "email" ? [T("value", "An e-mail address beside this author (never copy it)", { t: "pick", of: ["printed"] })] : [T("value", (PACK.fields || {})[c.field] || c.field, { t: c.field === "keywords" ? "lines" : ["abstract", "licence", "title", "title_other"].includes(c.field) ? "big" : "text", ...(c.field === "keywords" ? { hint: "one on each line" } : {}) })]),
+  ...(["orcid", "email", "corresponding"].includes(c.field) ? [T("author", "Beside which author", { t: "one", of: ["author"] })] : []), { ...ABSENT, ...(c.field === "email" ? { label: "No e-mail address is printed" } : {}) }];
+if (FIELDWISE) Object.assign(KINDS.metadata, { one: "field of the title page", many: "title page", main: "value", ask: "Is this what the paper prints?", help: ["Only what is printed in this file.", "An e-mail address is never copied: only whether one is printed."] });
 
-const ICONS = {
-  References: "M9 5h12M9 12h12M9 19h12M3.5 5h1M3.5 12h1M3.5 19h1", Figures: "M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM3.500 17.500l5-6.500 4 4 3-3 5 5.500M15.500 8.500h1",
-  Tables: "M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM3 9.500h18M3 15h18M9.500 4v16", Equations: "M17.500 5H6l6.500 7L6 19h11.500", Structure: "M3 5h11M7 10h12M7 15h12M3 20h11",
-  "About the paper": "M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8.500 7h7M12 10.700a1.700 1.700 0 1 0 0 3.400 1.700 1.700 0 0 0 0-3.400M8.700 18c.6-2.200 6-2.200 6.600 0" };
+/* Six groups on the surface, as on the site (data/parts.json). Captions and links stand under Figures: they are not told apart here. */
+const GROUPS = TABS.GROUPS.map(g => [g.name, g.types, g.key]);
+const shownName = type => { const n = KINDS[type].shown || KINDS[type].many; return n[0].toUpperCase() + n.slice(1); };
 
 /* ---------- the state, kept by the browser ---------- */
 const fresh = WORK.fresh;
@@ -320,9 +321,11 @@ function keep(count = false) {
   try { localStorage.setItem(KEY, JSON.stringify({ by: me, waiting: WORK.unsent(S), state: S })); canKeep = true; } catch { canKeep = false; }
   tell();
 }
+const SENDS = "Opens a public issue on GitHub; you see everything before it goes.";
 function tell() {
   const open = WORK.unsent(S), sent = WORK.counted(S).length - open;
   $("kept").textContent = !canKeep ? "This browser keeps nothing." : PUBLIC ? (open || !sent ? "Kept in this browser only. " : "") + (open ? `Not sent yet: ${open}` : sent ? "" : "Nothing sent yet") + (sent ? `${open ? " · " : ""}Sent to GitHub: ${sent}` : "") : !S.sittings.length || PRACTICE || !S.changed ? "" : "Kept in this browser";
+  if (PUBLIC && open && canKeep) $("kept").append(el("span", { class: "sendline" }, SENDS)); $("stop").title = PUBLIC ? SENDS : "";
   $("kept").className = canKeep ? "soft" : "warn";
 }
 addEventListener("storage", e => {
@@ -377,8 +380,9 @@ const seconds = () => { tick(); return Math.round(timer.spent / 1000); };
 /* Which pages were really on the screen while a part was open: at least a third of the page, or half the pane, for a second. It goes with "none missing". */
 setInterval(() => {
   if (document.hidden || $("work").hidden || !P || !K || Date.now() - timer.moved > IDLE) return;
-  const b = $("sheets").getBoundingClientRect(), key = listKey(), seen = S.seen[key] ||= [];
-  for (const x of document.querySelectorAll(".sheet")) { const c = x.getBoundingClientRect(), h = Math.min(b.bottom, c.bottom) - Math.max(b.top, c.top), n = Number(x.dataset.page); if (!seen.includes(n) && h > Math.min(c.height / 3, b.height / 2)) seen.push(n); }
+  const b = $("sheets").getBoundingClientRect(), lists = (DESK ? [...typesIn(TAB)].map(t => listKey(P, kindOf(t))) : [listKey()]).map(key => S.seen[key] ||= []); let news = false;
+  for (const x of document.querySelectorAll(".sheet")) { const c = x.getBoundingClientRect(), h = Math.min(b.bottom, c.bottom) - Math.max(b.top, c.top), n = Number(x.dataset.page); if (h > Math.min(c.height / 3, b.height / 2)) for (const seen of lists) if (!seen.includes(n)) { seen.push(n); news = true; } }
+  if (DESK && news) endAgain();
 }, 1000);
 
 /* ---------- papers, kinds, steps ---------- */
@@ -392,7 +396,7 @@ function targets(p, types) {
   const out = [];
   for (const type of types) {
     const k = p.kinds.find(x => x.type === type);
-    const name = c => type === "caption" ? `${c.kind} ${c.label || "(no number)"}` : type === "equation" ? `equation ${c.label || ""}` : type === "heading" ? `section ${c.label || ""} ${c.title}` : type === "note" ? `note ${c.mark || ""} ${c.text}` : (c.label || c.mark ? (c.label || c.mark) + " · " : "") + (c.text || "");
+    const name = c => type === "caption" ? `${c.kind} ${c.label || "(no number)"}` : type === "equation" ? `equation ${c.label || ""}` : type === "heading" ? `section ${c.label || ""} ${c.title}` : type === "author" ? shownPerson(c.name) : type === "note" ? `note ${c.mark || ""} ${c.text}` : (c.label || c.mark ? (c.label || c.mark) + " · " : "") + (c.text || "");
     const num = c => c.label || c.mark || "";
     if (k) {
       own(p, k).forEach((a, i) => { if (a.verdict !== "none") out.push({ id: `own:${type}:${i + 1}`, name: name(a.content), num: num(a.content), type }); });
@@ -482,6 +486,7 @@ const wordsIn = marks => { let s = taken.get(marks); if (!s) taken.set(marks, s 
 const alsoIn = (words, key) => !ONCE.includes(K.type) ? [] : rowsOf().filter(r => r.state !== "none" && keyOf(r) !== key && [...wordsIn(r.marks)].some(w => words.has(w)));
 const nameOf = r => { const [n, t] = parts(K.type, r.content); return n || `“${short(t, 24)}”`; };
 function paint() {
+  if (DESK) return paintDesk();
   for (const r of document.querySelectorAll("#sheets .mk")) r.remove();
   const gone = card ? [card.row, card.join].filter(Boolean).map(keyOf) : [], rows = rowsOf().map((r, n) => ({ r, n })).filter(({ r }) => r.state !== "none" && r.marks.length && !gone.includes(keyOf(r)));
   const all = [...rows.flatMap(({ r }) => r.marks), ...(card ? card.boxes : [])], lit = !card && hot && rows.find(({ r }) => keyOf(r) === keyOf(hot));
@@ -559,16 +564,16 @@ function textOf(words) {
 function pointing(svg, pic) {
   let from = null, frame = null, grip = null;
   const at = e => { const b = svg.getBoundingClientRect(); return [(e.clientX - b.left) / b.width * pic.w, (e.clientY - b.top) / b.height * pic.h]; };
-  const row = to => rowsOf().filter(r => r.state !== "none" && r.marks.some(m => m[0] === pic.page && inside([to[0], to[1], to[0], to[1]], m))).sort((a, b) => a.marks.length - b.marks.length)[0];
+  const row = to => DESK ? hitDesk(pic.page, to) : rowsOf().filter(r => r.state !== "none" && r.marks.some(m => m[0] === pic.page && inside([to[0], to[1], to[0], to[1]], m))).sort((a, b) => a.marks.length - b.marks.length)[0];
   const nearest = to => { let best = -1, d = 14; pic.words.forEach((w, i) => { const dx = Math.max(w[0] - to[0], 0, to[0] - w[2]), dy = Math.max(w[1] - to[1], 0, to[1] - w[3]); if (dx + 2 * dy < d) { d = dx + 2 * dy; best = i; } }); return best; };
-  const marked = () => MARKED.includes(K.type), may = () => card ? marked() : marked() && !PACK.only_given && (K.way !== "blind" || !!K.blind_first || groups[G].blind);
+  const marked = () => MARKED.includes(K.type), may = () => card ? marked() : DESK ? choices().length > 0 : marked() && !PACK.only_given && (K.way !== "blind" || !!K.blind_first || groups[G].blind);
   const boxed = (a, b) => [pic.page, Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[0], b[0]), Math.max(a[1], b[1])];
-  const area = box => { if (!card) makeCard({ how: "new", i: own().length, content: {}, marks: [], state: "open" }); if (!card) return; const idx = []; pic.words.forEach((w, i) => { const x = (w[0] + w[2]) / 2, y = (w[1] + w[3]) / 2; if (x > box[1] && x < box[3] && y > box[2] && y < box[4]) idx.push(i); }); mark(pic.page, idx, box); };
+  const area = box => { if (!card && DESK) K = kindFor(true); if (!card) makeCard({ how: "new", i: own().length, content: {}, marks: [], state: "open" }); if (!card) return; const idx = []; pic.words.forEach((w, i) => { const x = (w[0] + w[2]) / 2, y = (w[1] + w[3]) / 2; if (x > box[1] && x < box[3] && y > box[2] && y < box[4]) idx.push(i); }); card.area = [pic.page, idx, box]; mark(pic.page, idx, box); marked1(); };
   svg.addEventListener("pointerdown", e => { if (e.button) return; if (card && e.target.dataset.grip) { const [side, n] = e.target.dataset.grip.split(":"); grip = { side, n: Number(n) }; svg.setPointerCapture(e.pointerId); return; } from = at(e); if (e.pointerType === "mouse") svg.setPointerCapture(e.pointerId); });
   svg.addEventListener("pointermove", e => {
     const to = at(e);
     if (grip) { if (card) pull(grip.n, grip.side, ...to); return; }
-    if (!from) { if (!card && e.pointerType === "mouse") { const r = row(to); if (r) point(r, "page"); } return; }
+    if (!from) { if (!card && e.pointerType === "mouse") { const r = row(to); if (r) DESK ? lightId(r.id, "page") : point(r, "page"); } return; }
     if (e.pointerType !== "mouse" || !may()) return;
     if (!frame && Math.hypot(to[0] - from[0], to[1] - from[1]) < 5) return;
     if (!frame) { frame = document.createElementNS("http://www.w3.org/2000/svg", "rect"); frame.setAttribute("class", "frame"); svg.append(frame); }
@@ -580,8 +585,9 @@ function pointing(svg, pic) {
     if (!from) return;
     const to = at(e), start = from; from = null;
     if (frame) { frame.remove(); frame = null; return area(boxed(start, to)); }
-    if (!card) { const r = row(to); if (r) return openCard(r); }
+    if (!card) { const r = row(to); if (r) return DESK ? openId(r.id) : openCard(r); }
     if (!may()) return;
+    if (!card && DESK) K = kindFor(false);
     if (KINDS[K.type].frame || K.type === "table") { // two corners, for a finger
       if (!card) openCard(null); if (!card) return;
       if (!card.corner || card.corner.page !== pic.page) { card.corner = { page: pic.page, to }; return said("Now the opposite corner."); }
@@ -591,7 +597,7 @@ function pointing(svg, pic) {
     if (!card) openCard(null); if (!card) return;
     if (card.splitting) return splitAt(pic.page, best);
     if (!card.first || card.first.page !== pic.page) { card.first = { page: pic.page, i: best, word: pic.words[best] }; return card.refresh(false); }
-    const [a, b] = [card.first.i, best].sort((x, y) => x - y); mark(pic.page, Array.from({ length: b - a + 1 }, (_, i) => a + i));
+    const [a, b] = [card.first.i, best].sort((x, y) => x - y); mark(pic.page, Array.from({ length: b - a + 1 }, (_, i) => a + i)); marked1();
   });
 }
 /* ---------- forms ---------- */
@@ -618,10 +624,11 @@ const fromText = {
 function makeForm(kind, content, changed) {
   const boxes = {}, form = el("div");
   let ids = [...(content.to || [])];
-  for (const f of KINDS[kind].fields) {
+  const fixed = kind === "metadata" && content.field ? { field: content.field, ...(content.language ? { language: content.language } : {}) } : null; if (fixed) content = { ...content, absent: content.printed === false };
+  for (const f of fieldsOf(kind, content)) {
     const id = "f-" + f.k, v = toText[f.t](content[f.k]); let input;
     if (f.t === "pick") input = el("select", { id }, ...["", ...f.of].map(o => el("option", { value: o, selected: o === v }, o || "choose …")));
-    else if (f.t === "one") input = el("select", { id }, el("option", { value: "", selected: !v }, "none, or not in the list"), ...targets(P, f.of).map(t => el("option", { value: t.id, selected: t.id === v }, short(captionOf(t.id), 90))));
+    else if (f.t === "one") input = el("select", { id }, el("option", { value: "", selected: !v }, "none, or not in the list"), ...targets(P, f.of).map(t => el("option", { value: t.id, selected: t.id === v }, short(f.of[0] === "caption" ? captionOf(t.id) : t.name, 90))));
     else if (f.t === "yes") input = el("input", { id, type: "checkbox", checked: v });
     else if (f.t === "int") input = el("input", { id, type: "number", min: 1, value: v });
     else if (f.t === "text" || f.t === "person") input = el("input", { id, type: "text", value: v, autocomplete: "off", spellcheck: false });
@@ -651,7 +658,7 @@ function makeForm(kind, content, changed) {
     boxes[f.k] = { f, input, row }; form.append(row);
   }
   const refresh = () => { for (const b of Object.values(boxes)) if (b.f.when) { const t = boxes[KINDS[kind].main].input.value; b.row.hidden = !b.f.when.test(t) && !b.input.value; } };
-  form.addEventListener("input", () => { refresh(); changed(); }); refresh();
+  form.addEventListener("input", e => { if (fixed && boxes.value && e.target === boxes.value.input && e.target.value) boxes.absent.input.checked = false; refresh(); changed(); }); refresh();
   return {
     node: form,
     set(k, v) { const b = boxes[k]; if (b) { b.input.value = v; b.input.dispatchEvent(new Event("input", { bubbles: true })); } },
@@ -659,6 +666,7 @@ function makeForm(kind, content, changed) {
     read() {
       const out = {};
       for (const { f, input } of Object.values(boxes)) { const v = f.t === "to" ? ids : fromText[f.t](f.t === "yes" ? input.checked : input.value); if (f.t === "to" || !(v === undefined || v === "" || Array.isArray(v) && !v.length)) out[f.k] = v; }
+      if (fixed) { const { absent, value, ...rest } = out; return { ...fixed, ...(absent ? { printed: false } : { ...(value === undefined || value === "" ? {} : { value }), ...rest }) }; }
       return out;
     },
     faults() {
@@ -668,6 +676,7 @@ function makeForm(kind, content, changed) {
         if (f.t === "to" && input.value.trim()) out.push("Press Enter to add the target, or empty its field.");
         if (f.t === "int" && c[f.k] !== undefined && (!Number.isInteger(c[f.k]) || c[f.k] < 1 || (f.k !== "level" && c[f.k] > P.pages))) out.push(`${f.label}: a whole number${f.k === "level" ? "" : " up to " + P.pages}.`);
       }
+      if (fixed && c.printed !== false && (c.value === undefined || boxes.author && !c.author)) out.push(c.value === undefined ? c.field === "email" ? "Say whether one is printed." : "Write it as printed, or tick that it is not printed." : "Choose its author.");
       if (/[^\s@]+@[^\s@]+\.[a-z]{2,}/i.test(JSON.stringify(c))) out.push("Write [e-mail] in place of the e-mail address.");
       if (c.parts && c.parts.length === 1) out.push("One part is no part: leave the parts empty, or write the others too.");
       if (c.parts && new Set(c.parts.map(p => p.part)).size < c.parts.length) out.push("Two parts have the same letter.");
@@ -690,7 +699,7 @@ const cells = rows => el("table", { class: "cells" }, ...rows.map(r => el("tr", 
 function showContent(kind, c) {
   if (kind === "table") return el("div", { class: "wide" }, c.to && c.to.length ? el("p", { class: "soft" }, targets(P, ["caption"]).filter(t => c.to.includes(t.id)).map(t => t.name).join(", ")) : null, cells(c.rows || []));
   const rows = [];
-  for (const f of KINDS[kind].fields) {
+  for (const f of fieldsOf(kind, c)) {
     const v = c[f.k];
     if (f.t === "to") { const all = targets(P, f.of); rows.push([f.label, (v || []).length ? v.map(i => short((all.find(t => t.id === i) || { name: i }).name, 110)).join("\n") : "nothing"]); continue; }
     if (f.t === "one") { if (v) rows.push([f.label, captionOf(v)]); continue; }
@@ -702,7 +711,7 @@ function showContent(kind, c) {
 }
 
 /* ---------- one screen for every kind: the list beside the pages ---------- */
-const MARKED = ["ref", "citation", "heading", "caption", "link", "equation", "figure", "table-place", "note", "affiliation", "author", "table"]; // found on the page by their place
+const MARKED = [...(FIELDWISE ? ["metadata"] : []), "ref", "citation", "heading", "caption", "link", "equation", "figure", "table-place", "note", "affiliation", "author", "table"]; // found on the page by their place
 const QUICK = ["ref", "heading", "caption", "note"]; // marking the words is enough; the fields open on demand
 const BLOCK = ["fields", "metadata", "table"]; // too long for one line
 const SIZE = { table: 1, metadata: 1, fields: 3, affiliation: 8, note: 8 };
@@ -751,6 +760,7 @@ const spanList = l => l.reduce((o, n) => { const a = o.at(-1); if (a && a[1] ===
 /* One thing in one line: number and text together. */
 function parts(kind, c) {
   const num = (k, types) => (c[k] || []).map(i => { const t = targets(P, types).find(x => x.id === i); return t ? t.num || short(t.name, 24) : i; }).join(", ") || "nothing";
+  if (kind === "metadata" && c.field) return [(PACK.fields || {})[c.field] || c.field, c.printed === false ? "Not printed" : c.field === "email" ? "Printed, not copied here" : c.value == null ? "Left open" : [].concat(c.value).join("; "), ""];
   if (kind === "ref") return [c.label ? /^\w+$/.test(c.label) ? `[${c.label}]` : c.label : "", c.text || "", c.parts ? `${c.parts.length} works` : ""];
   if (kind === "citation") return ["", c.text || "", "→ " + num("to", ["ref"])];
   if (kind === "link") return ["", c.text || "", "→ " + (c.to || []).map(i => (targets(P, ["caption", "equation", "heading", "note", "table"]).find(x => x.id === i) || { name: i }).name).map(t => short(t, 26)).join(", ") || "→ nothing"];
@@ -773,17 +783,14 @@ function iconButton(d, tip, go, off = false) { const g = svgEl("svg", { class: "
 function count(p, kinds) { let done = 0, all = 0; for (const k of kinds) for (const r of rowsOf(p, k)) { all++; if (r.state !== "open") done++; } return [done, all, kinds.some(k => blindNow(p, k) || k.way === "blind" && eachCount(p, k) == null && !k.blind_first)]; }
 const said2 = ([done, all, blind]) => blind ? `${done} so far` : `${done} of ${all}`;
 const groupsIn = p => GROUPS.map(([name, types, key]) => [name, types.flatMap(t => p.kinds.filter(k => k.type === t)), key]).filter(g => g[1].length);
-const openPart = (p, kinds) => openKind(p, kinds.find(k => !finished(p, k)) || kinds[0]);
-const allDone = () => { const g = svgEl("svg", { class: "icon tick", viewBox: "0 0 24 24", role: "img", "aria-label": "All done" }); g.append(svgEl("path", { d: "M4.500 12.500l5 5L19.500 7" })); return g; };
+const openPart = (p, kinds) => DESK ? openTab(groupsIn(p).find(g => g[1] === kinds || g[1].includes(kinds[0]))[2]) : openKind(p, kinds.find(k => !finished(p, k)) || kinds[0]);
 /* Answers given on an earlier version whose text changed since: the tab says so, whichever part is open. */
 const again = kinds => kinds.reduce((n, k) => n + k.items.filter(it => S.before[it.id] && !S.done[it.id]).length, 0);
 function tabs() {
+  if (DESK) return tabsDesk();
   const p = P || (PACK.papers.length === 1 ? PACK.papers[0] : null), box = $("tabs"); box.hidden = !p; if (!p) return;
-  const at = document.activeElement && box.contains(document.activeElement) ? [...box.children].indexOf(document.activeElement) : -1, x = box.scrollLeft;
-  box.replaceChildren(...groupsIn(p).map(([name, kinds]) => { const n = count(p, kinds), over = kinds.every(k => finished(p, k)), icon = svgEl("svg", { class: "icon", viewBox: "0 0 24 24", "aria-hidden": "true" }); icon.append(svgEl("path", { d: ICONS[name] }));
-    return el("button", { type: "button", "aria-current": P && kinds.includes(K) ? "true" : null, title: kinds.map(k => shownName(k.type)).join(", "), onclick: () => openPart(p, kinds) }, icon, el("span", {}, name, over ? allDone() : null, el("small", {}, again(kinds) ? `${said2(n)} · ${again(kinds)} to look again` : n[2] ? said2(n) : `${said2(n)} checked`)), el("i", { class: "fill", style: `width:${over ? 100 : n[0] ? Math.max(2, Math.min(97, 100 * n[0] / n[1])) : 0}%` })); }));
-  box.scrollLeft = x; if (at >= 0 && box.children[at]) box.children[at].focus({ preventScroll: true });
-  const on = box.querySelector("[aria-current]"); if (on && (on.offsetLeft < box.scrollLeft || on.offsetLeft + on.offsetWidth > box.scrollLeft + box.clientWidth)) box.scrollLeft = on.offsetLeft - 8;
+  const list = groupsIn(p), of = key => list.find(g => g[2] === key)[1];
+  TABS.tabs(box, list.map(([name, kinds, key]) => { const n = count(p, kinds), more = again(kinds); return { key, name, done: n[0], all: n[1], over: kinds.every(k => finished(p, k)), tip: kinds.map(k => shownName(k.type)).join(", "), note: more ? `${said2(n)} · ${more} to look again` : n[2] ? said2(n) : `${said2(n)} checked` }; }), { now: (list.find(g => P && g[1].includes(K)) || [])[2], open: key => openPart(p, of(key)) });
   if (PUBLIC) $("stop").replaceChildren("Send", el("b", {}, waiting() ? String(waiting()) : ""));
 }
 function chips() {
@@ -800,6 +807,7 @@ function thumbs() {
     box.dataset.of = P.id; box.scrollTop = 0;
     box.replaceChildren(...P.pictures.map(pic => { const b = el("button", { type: "button", "data-page": pic.page, onclick: () => { toPage(pic.page); $("thumbs").classList.remove("open"); $("pages").setAttribute("aria-expanded", "false"); } }, picture(""), svgEl("svg", { viewBox: `0 0 ${pic.w} ${pic.h}`, preserveAspectRatio: "none" }), el("em", {}, String(pic.page))); b.style.aspectRatio = `${pic.w} / ${pic.h}`; small.observe(b); return b; }));
   }
+  if (DESK) return;
   const rows = rowsOf().filter(r => r.state !== "none" || r.item), g = groups[G], now = g.empty ? g.pages[0] : g.page || (g.rows[0] ? pageOf(g.rows[0]) : 0);
   for (const b of box.children) {
     const page = Number(b.dataset.page), svg = b.querySelector("svg"), here = rows.filter(r => r.marks.some(m => m[0] === page) || !r.marks.length && pageOf(r) === page), done = here.filter(r => r.state !== "open").length, none = !here.length && listed(P, K);
@@ -810,6 +818,7 @@ function thumbs() {
   }
 }
 function toPage(page) {
+  if (DESK) return toPageDesk(page);
   if (card && card.changed()) return said("Keep or close the open line first.");
   const has = groups.map((g, i) => [g, i]).filter(([g]) => g.page === page || g.empty && g.pages.includes(page)), to = has.find(([g]) => !groupDone(g)) || has[0];
   if (to) { if (to[1] !== G) turn(to[1]); } goTo(to && to[0].rows[0] && to[0].rows[0].marks[0] && to[0].rows[0].marks[0][0] === page ? to[0].rows[0].marks : null, page);
@@ -823,6 +832,7 @@ const keyOf = r => r.how === "draft" ? r.item.id : `${r.how}:${r.i}`;
 const SIGN = { ok: "✓", fixed: "✎", mine: "✓", unsure: "?", none: "✕" };
 const STATE = { open: "not looked at yet", ok: "right", fixed: "corrected", mine: "yours", unsure: "cannot tell", none: "taken away" };
 function draw(focus) {
+  if (DESK) return drawDesk(focus);
   follow();
   const kd = KINDS[K.type]; groups = groupsOf(); G = Math.max(0, Math.min(G, groups.length - 1));
   const g = groups[G], open = g.rows.filter(r => r.state === "open"), right = $("right"), blind = g.blind;
@@ -927,6 +937,7 @@ const sorted = sel => sel.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
 /* What the words on the page say: the number goes into its own box. */
 function readWords(kind, sel, old = {}) {
   const out = {}, main = KINDS[kind].main; let text = textOf(sel.map(wordOf)), m; if (!sel.length) return out;
+  if (kind === "metadata") return old.field === "email" ? {} : { value: old.field === "keywords" ? text.split(/\s*[;,，；·]\s*/).join("\n") : text };
   out.page = sel[0][0];
   if (kind === "ref") {
     if ((m = /^(?:\[(\w{1,8})\]|\(?(\d{1,3})[.)\]]?)\s+(?=\S)/.exec(text))) { out.label = m[1] || m[2]; text = text.slice(m[0].length); }
@@ -984,11 +995,12 @@ function makeCard(r, half, told) {
     el("div", { class: "row tools" }, go,
       small("Split in two", () => { c.splitting = true; c.first = null; tip.className = "advice"; tip.replaceChildren(el("b", {}, `Now click on the page the first word of the second ${kd.one}.`)); }, !place || !["ref", "heading", "caption", "note", "affiliation"].includes(kind)),
       small("Join with the next", () => { const n = next(); if (!n) return said("There is no next one."); c.join = n; c.second = null; c.touched = true; const was = [...c.sel, ...selOf(n.marks)]; if (was.length) { c.sel = sorted(was); c.boxes = selBoxes(c.sel); } form.set(kd.main, squeeze(form.get(kd.main) + " " + (n.content[kd.main] || ""))); c.refresh(); }, !place || !["ref", "heading", "caption", "note", "affiliation"].includes(kind)),
-      small(notOne(), () => record("none"), !r.item || kd.single || kd.each), small("Take it away", () => { shut(); dropOwn(r.i); settle(); keep(true); draw(); }, r.how !== "own" || !r.a || !!kd.each || !!kd.single), editor, small("More", () => { more.hidden = !more.hidden; })), more, need, note, help);
+      small(notOne(), () => record("none"), !r.item || kd.single || kd.each), small("Take it away", () => { const was = DESK && photo(); shut(); dropOwn(r.i); if (DESK) undo = { was, tab: TAB, text: "1 taken away." }; settle(); keep(true); draw(); }, r.how !== "own" || !r.a || !!kd.each || !!kd.single), editor, small("More", () => { more.hidden = !more.hidden; })), more, need, note, help);
   const record = how => {
+    if (DESK) before1 = photo();
     const note = squeeze(remark.value), base = { at: day(), seconds: lap() + (old ? old.seconds || 0 : 0), ...(note ? { remark: note } : {}) }, later = !blindNow() && !(K.way === "blind" && !K.blind_first);
     if (/[^\s@]+@[^\s@]+\.[a-z]{2,}/i.test(note)) return said("Write [e-mail] in place of the e-mail address.");
-    if (r.item) S.done[r.item.id] = how === "none" ? { vote: "wrong", verdict: "none", ...base } : how === "unsure" ? { vote: "cannot tell", ...base } : !c.changed() ? old && old.vote === "wrong" && !old.verdict ? { ...old, ...base } : { vote: "same", ...base } : { vote: "wrong", content: form.read(), ...(c.touched ? { marks: c.boxes } : old && old.marks ? { marks: old.marks } : {}), ...base };
+    if (r.item) S.done[r.item.id] = how === "none" ? { vote: "wrong", verdict: "none", ...base } : how === "unsure" ? { vote: "cannot tell", ...base } : !c.changed() ? old && old.vote === "wrong" && !old.verdict ? { ...old, ...base } : { vote: "same", ...base } : { vote: "wrong", content: form.read(), ...(form.read().printed === false ? {} : c.touched ? { marks: c.boxes } : old && old.marks ? { marks: old.marks } : {}), ...base };
     else {
       const content = form.read(), bare = { ...content }; delete bare.to;
       if (how === "unsure" && !Object.keys(bare).length && !kd.each && !kd.single) return said("Mark or write it all the same, so that it can be found.");
@@ -998,7 +1010,7 @@ function makeCard(r, half, told) {
     }
     if (!how && c.second && !c.second.known) own().push({ content: c.second.content, verdict: "required", marks: c.second.marks, ...(later ? { later: true } : {}), at: day(), seconds: 0 });
     if (!how && c.join) { if (c.join.item) S.done[c.join.item.id] = { vote: "wrong", verdict: "none", at: day(), seconds: 0 }; else dropOwn(c.join.i); }
-    delete S.passed[passKey(r)]; shut(); settle(); keep(true);
+    delete S.passed[passKey(r)]; shut(); settle(); keep(true); if (DESK) return recorded(r, how);
     const at = rowsOf().find(x => keyOf(x) === keyOf(r)), j = at && judge(at); if (j && j.good === false) { hot = at; return draw(keyOf(at)); } // the practice has something to say here
     const g = groupsOf()[G], open = g && g.rows.find(x => x.state === "open"); hot = null;
     if (K.way === "blind" && K.blind_first && r.how === "new" && !later && !blindNow()) G = 0;
@@ -1088,6 +1100,7 @@ function lessonFoot(g, open) {
 
 /* ---------- from one kind to the next ---------- */
 function onward() {
+  if (DESK) return onwardDesk();
   shut();
   if (!finished(P, K)) { const i = groupsOf().findIndex(g => !groupDone(g)); if (i >= 0) { groups = groupsOf(); return turn(i); } }
   const all = groupsIn(P).flatMap(g => g[1]), i = all.indexOf(K);
@@ -1095,6 +1108,7 @@ function onward() {
   home(P);
 }
 function openKind(p, k) {
+  if (DESK) return openTab(groupsIn(p).find(g => g[1].includes(k))[2]);
   const sit = S.sittings.at(-1); if (!sit || sit.end || sit.live !== me) sitDown();
   const other = P !== p; if (card) shut(); card = null; hot = null; P = p; K = k;
   $("home").hidden = true; $("work").hidden = false; $("overview").hidden = $("stop").hidden = false; $("overview").hidden = PACK.papers.length === 1;
@@ -1136,7 +1150,7 @@ function home(after) {
   const sitting = S.sittings.at(-1), on = sitting && !sitting.end && sitting.live === me;
   $("stop").hidden = !on;
   if (!on) return (PUBLIC || PRACTICE) && !stopped ? begin() : welcome(box);
-  if (PUBLIC && after && after.id && PACK.papers.every(p => p.kinds.every(k => finished(p, k)))) return finish();
+  if (PUBLIC && after && after.id && (DESK ? allOver() : PACK.papers.every(p => p.kinds.every(k => finished(p, k))))) return finish();
   const table = PACK.papers.map(p => {
     const open = p.kinds.find(k => !finished(p, k)), begun = p.kinds.some(k => finished(p, k) || rowsOf(p, k).some(r => r.state !== "open"));
     return el("tr", {}, el("td", {}, el("strong", {}, p.practice ? "Practice" : PUBLIC ? "" : p.place || p.id)), el("td", {}, p.title, ...partsOf(p)), el("td", {}, el("button", { type: "button", class: open ? "" : "quiet", onclick: () => openKind(p, open || p.kinds[0]) }, !open ? "Look again" : begun ? "Go on" : "Begin")));
@@ -1154,7 +1168,7 @@ function opener() { // a file saved earlier, by this page or in another browser
   open.addEventListener("change", async () => { if (open.files[0]) { try { read(await open.files[0].text(), note); } catch (e) { note.textContent = "This file cannot be used: " + e.message; } } open.value = ""; });
   return { open, note, button: el("button", { type: "button", class: "quiet", onclick: () => open.click() }, "Open a file I saved") };
 }
-function resume() { for (const p of PACK.papers) for (const k of groupsIn(p).flatMap(g => g[1])) if (!finished(p, k)) return openKind(p, k); openKind(PACK.papers[0], PACK.papers[0].kinds[0]); }
+function resume() { if (DESK) return resumeDesk(); for (const p of PACK.papers) for (const k of groupsIn(p).flatMap(g => g[1])) if (!finished(p, k)) return openKind(p, k); openKind(PACK.papers[0], PACK.papers[0].kinds[0]); }
 let stopped = false;
 function welcome(box) {
   const again = S.sittings.length > 0, back = stopped ? "Stopped. Your place is kept." : "Welcome back"; stopped = false;
@@ -1249,14 +1263,14 @@ function finish() {
     const a = link("GitHub"); document.body.append(a); a.click(); a.remove();
     told.replaceChildren(el("p", { class: "good" }, "Copied. GitHub did not open? ", link("Open it here"), "."), sentYet());
   } }, "Copy my answers and open GitHub");
-  const sentYet = () => el("div", { class: "row" }, el("strong", {}, "Did you press Create on GitHub?"), el("button", { type: "button", onclick: () => { WORK.markSent(S, { at: clock() }); keep(); finish(); } }, "Yes, it is sent"), el("span", { class: "soft" }, "Until then they stay marked as not sent."));
+  const sentYet = () => el("div", { class: "row" }, el("strong", {}, "Did you press Create on GitHub?"), el("button", { type: "button", onclick: () => { WORK.markSent(S, { at: clock() }); if (DESK) undo = null; keep(); finish(); } }, "Yes, it is sent"), el("span", { class: "soft" }, "Until then they stay marked as not sent."));
   const named = thanks(ok => { send.disabled = save.disabled = !ok; }); named.read();
   $("home").replaceChildren(el("h1", {}, `${n} answer${n === 1 ? "" : "s"} ready. Not sent yet.`), el("section", { class: "card" }, named.node, long ? el("p", {}, "Your answers are too long for the text field of GitHub. Save them as a file, ", link("open GitHub"), " and add the file there.") : [el("div", { class: "row" }, send), el("p", {}, "Paste them into the text field and press Create. This makes a public issue on GitHub under your own account; nothing was sent before.")], el("p", { class: "soft" }, "Send as often as you like: each time only what is new goes. They hold what you confirmed and corrected, your remarks, and when and how long you read."), told, el("div", { class: "row" }, save, file.button, file.open, back), file.note));
 }
 /* One line of help above the paper, until the first answer. */
 function helpLine() {
   document.documentElement.classList.toggle("working", !$("work").hidden); const h = $("help"); h.hidden = !(PUBLIC || PRACTICE) || $("work").hidden || anyAnswer();
-  h.textContent = PRACTICE ? "Practice with invented papers: some lines are wrong on purpose, and here the page tells you at once which. Nothing is counted or sent." : "Nobody has checked these answers yet. One corrected line already helps. Nothing is sent until you press Send.";
+  h.textContent = PRACTICE ? "Practice with invented papers: some lines are wrong on purpose, and here the page tells you at once which. Nothing is counted or sent." : "Click a line to correct it, or press the button if all is right. Nothing is sent until you press Send.";
 }
 document.body.classList.toggle("public", !!PUBLIC); document.body.classList.toggle("sited", !!document.querySelector(".top")); // on the site its own script shows the tooltips
 { const n = document.querySelector(".top .numbers"); if (n) { const c = n.cloneNode(true); c.className = "version soft"; document.querySelector("#tools .push").before(c); } } // where the bar has no room for the numbers, they stand here
@@ -1268,11 +1282,12 @@ $("minus").addEventListener("click", () => { setZoom(zoom - .2); });
 $("plus").addEventListener("click", () => { setZoom(zoom + .2); });
 $("fit").addEventListener("click", () => { setZoom(1); });
 addEventListener("keydown", e => {
+  if (DESK && undo && !card && (e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === "z" && !e.target.matches("textarea, input[type=text], input[type=number]")) { e.preventDefault(); return undoLast(); }
   if ($("work").hidden || e.ctrlKey || e.metaKey || e.altKey) return;
   if (e.key === "Escape" && card) { const k = keyOf(card.row); shut(); return draw(k); }
   if (e.key === "Enter" && card && !e.repeat && !card.node.contains(e.target) && !e.target.matches("button, a")) { e.preventDefault(); return card.node.requestSubmit(); }
   if (card || e.repeat && e.key === "Enter" || e.target.matches("textarea, input[type=text], input[type=number], select")) return;
-  const all = [...document.querySelectorAll("#lines .line")], i = all.indexOf(document.activeElement), key = e.key.toLowerCase();
+  const all = [...document.querySelectorAll(DESK ? ".clist .piece" : "#lines .line")].filter(x => DESK ? inSight(x) : x.offsetParent), i = all.indexOf(document.activeElement), key = e.key.toLowerCase();
   if (key === "arrowdown" || key === "arrowup") { if (!all.length) return; e.preventDefault(); all[Math.max(0, Math.min(all.length - 1, i < 0 ? 0 : i + (key === "arrowdown" ? 1 : -1)))].focus(); }
   else if (key === "a" && !e.repeat) { const b = $("all"); if (b) { e.preventDefault(); b.click(); } }
 });
@@ -1281,18 +1296,21 @@ if (PACK.back && !PACK.look) { const a = $("back"), g = svgEl("svg", { class: "i
 let walked = false; for (const e of ["pointerdown", "keydown"]) addEventListener(e, () => { walked = true; }, { capture: true });
 function here() {
   if (!P || !K) return ""; if (card && card.row.item) return "#" + card.row.item.id;
+  if (DESK) { const n = topGroup(); return "#part=" + TAB + (n && TAB !== "paper" && TAB !== "structure" ? "&page=" + n.dataset.page : ""); }
   const g = groups[G] || {}, page = g.page || (g.pages || [])[0] || (g.rows && g.rows[0] && pageOf(g.rows[0])); return "#part=" + groupsIn(P).find(x => x[1].includes(K))[2] + (page ? "&page=" + page : "");
 }
 function follow(hash = here()) { if (walked && PACK.papers.length === 1 && location.hash !== hash) try { history.replaceState(null, "", hash || location.pathname + location.search); } catch { /* the address stays as it is */ } }
 function openAddress(h) {
   if (h === "send") return finish();
   const m = /^part=([a-z]+)(?:&page=(\d+))?$/.exec(h); if (!m) return openAt(h);
-  const p = P || PACK.papers[0], g = groupsIn(p).find(x => x[2] === m[1]); if (g) openPart(p, g[1]); if (m[2] && P && P.pictures.some(x => x.page === Number(m[2]))) toPage(Number(m[2]));
+  const p = P || PACK.papers[0], g = groupsIn(p).find(x => x[2] === m[1]); if (DESK) openTab(m[1]); else if (g) openPart(p, g[1]); if (m[2] && P && P.pictures.some(x => x.page === Number(m[2]))) toPage(Number(m[2]));
 }
 addEventListener("hashchange", () => { if (location.hash.length > 1 && location.hash !== here() && !(card && card.changed())) openAddress(decodeURIComponent(location.hash.slice(1))); });
 function openAt(id) {
+  if (DESK) return openOne(id);
   for (const p of PACK.papers) for (const k of p.kinds) if (k.items.some(i => i.id === id)) { openKind(p, k); const n = groups.findIndex(g => g.rows.some(r => r.item && r.item.id === id)); if (n < 0) return; if (card) shut(); turn(n); const r = groups[n].rows.find(r => r.item && r.item.id === id); hot = r; draw(id); return openCard(r); }
 }
+/*DESK.JS*/
 reconcile();
 if (!canKeep || location.hash.length < 2 || !OPEN) home(); else { const h = decodeURIComponent(location.hash.slice(1)); home(); openAddress(h); }
 { const c = $("coming"); if (c) c.remove(); } try { sessionStorage.removeItem("hardpapers-again"); } catch { /* this browser keeps nothing */ }

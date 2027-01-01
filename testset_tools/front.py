@@ -16,7 +16,7 @@ LINES = (("Headings", "Headings found, as users see it", "Shown but no heading",
          ("Printed number of the reference", "Printed numbers of the entries right, on entries read, PDF as published", "... given but not the printed one", None),
          ("Citations that lead to the right reference", "Citation targets right, as users see it", "Citation targets wrong", "Citation targets left out, entry not read, as users see it"))
 PART_OF = dict(zip((x[0] for x in LINES), ("outline", "figures", "tables", "links", "equations", "part_links", "references", "reference_numbers", "citations")))  # the name of the part in faults.json
-NOT_DONE = {"no such feature": "does not do this", "exists, not run": "not tried", "not stated": "not stated", "no validated items yet": "no answers yet"}
+NOT_DONE = {"no such feature": "does not do this", "nothing in the output": "nothing in the output", "exists, not run": "not tried", "not stated": "not stated", "no validated items yet": "no answers yet"}
 
 
 def _all(cells):

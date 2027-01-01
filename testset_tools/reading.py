@@ -40,7 +40,9 @@ def to_item(kind, content, item=None, about=None):
         old = new.get("fields", {})
         new["fields"] = {**asked, **({"kind": old["kind"]} if "kind" in old else {})}
         return new
-    if kind == "metadata":
+    if kind == "metadata" and ("field" in new or "field" in asked):
+        fields = ("field", "value", "printed", "author", "language", "page")
+    elif kind == "metadata":
         fields = ("title", "subtitle", "doi", "year", "container", "volume", "issue", "pages")
     elif kind == "ref":
         fields = ("label", "text", "parts", "dois", "urls", "page", "texts")
@@ -104,6 +106,9 @@ def compared(kind, item, about=None):
     if kind == "table":
         out["rows"] = [[(signs(c["text"]), c.get("colspan", 1), c.get("rowspan", 1)) for c in r] for r in item.get("rows", [])]
         out["caption"] = item.get("caption")
+    if kind == "metadata" and "field" in item:
+        v = item.get("value", "")
+        return {"field": item["field"], "value": [flat(x) for x in v] if isinstance(v, list) else v.lower() if item["field"] == "doi" else flat(v), "author": item.get("author")}
     if kind == "metadata":
         for f in ("subtitle", "container", "volume", "issue", "pages", "year"):
             out[f] = flat(item.get(f, ""))
@@ -133,7 +138,7 @@ def likeness(kind, a, b, about=None):
     if kind == "fields":
         return 1.0 if a["ref"] == b["ref"] and a.get("part") == b.get("part") else 0.0
     if kind == "metadata":
-        return 1.0
+        return 1.0 if all(a.get(k) == b.get(k) for k in ("field", "language", "author")) else 0.0
     if kind == "pagelabel":
         return 1.0 if a["page"] == b["page"] else 0.0
     same_page = a.get("page") == b.get("page")

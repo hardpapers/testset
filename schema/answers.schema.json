@@ -235,7 +235,8 @@
         "source": {"$ref": "#/$defs/source"}, "note": {"type": "string"},
         "page": {"$ref": "#/$defs/page"}, "regions": {"$ref": "#/$defs/regions"}, "text": {"$ref": "#/$defs/text"},
         "to": {"type": "array", "items": {"$ref": "#/$defs/itemid"}},
-        "to_optional": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/itemid"}, "description": "targets the page does not settle; giving them or not costs nothing"}
+        "to_optional": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/itemid"}, "description": "targets the page does not settle; giving them or not costs nothing"},
+        "kind": {"enum": ["figure", "scheme", "table", "equation", "section", "other"], "description": "what the words name, if it is not in this paper (`to` is empty)"}
       }
     },
     "heading": {
@@ -307,7 +308,17 @@
         "doi": {"type": "string"}, "year": {"type": "string"},
         "container": {"type": "string"}, "volume": {"type": "string"}, "issue": {"type": "string"}, "pages": {"type": "string"},
         "abstracts": {"$ref": "#/$defs/texts"}, "keywords": {"type": "array", "items": {"type": "string"}},
-        "unsure": {"type": "array", "items": {"enum": ["title", "doi"]}, "description": "nobody has asked, or the page does not settle it: giving it or not costs nothing"}
+        "unsure": {"type": "array", "items": {"enum": ["title", "doi"]}, "description": "nobody has asked, or the page does not settle it: giving it or not costs nothing"},
+        "field": {"enum": ["title", "title_other", "journal", "journal_short", "year", "volume", "issue", "pages", "doi", "article_kind", "publisher", "open_access", "licence", "received", "revised", "accepted", "published", "keywords", "abstract", "orcid", "corresponding", "email"], "description": "one answer for each field; an answer without it holds title and DOI together, as before rules 0.4"},
+        "value": {"anyOf": [{"type": "string", "minLength": 1}, {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}], "description": "as printed; a list for keywords; only \"printed\" for an e-mail address, which is never copied"},
+        "printed": {"const": false, "description": "this field is not printed in the file"},
+        "as": {"enum": ["link", "sign"], "description": "not printed in letters: a link behind a sign, or the sign alone"},
+        "date": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"}, "licence": {"type": "string", "pattern": "^CC"}, "language": {"type": "string", "pattern": "^[a-z]{2}"},
+        "author": {"$ref": "#/$defs/itemid"}, "page": {"$ref": "#/$defs/page"}, "regions": {"$ref": "#/$defs/regions"},
+        "also": {"type": "array", "minItems": 1, "description": "the same field where it is printed again, or in another form", "items": {
+          "type": "object", "additionalProperties": false, "required": ["value", "page"],
+          "properties": {"value": {"type": "string", "minLength": 1}, "page": {"$ref": "#/$defs/page"}, "regions": {"$ref": "#/$defs/regions"},
+            "date": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"}}}}
       }
     },
     "figure": {

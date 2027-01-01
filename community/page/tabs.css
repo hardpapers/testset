@@ -1,0 +1,13 @@
+/* The tabs of a paper and the chips of a group (tabs.js). The colours are those of the page it stands on: the checking page's own names, or those of the site. */
+.parttabs, .kinds { --t-card: var(--card, var(--panel)); --t-line: var(--line); --t-ink: var(--ink, var(--fg)); --t-soft: var(--soft); --t-main: var(--main, var(--go)); --t-on: var(--on, var(--tint)); }
+.parttabs { display: flex; gap: .4rem; padding: 0 .6rem; background: var(--t-card); border-bottom: 1px solid var(--t-line); overflow-x: auto; scrollbar-width: none; }
+.parttabs button { flex: 1 1 0; display: flex; align-items: center; gap: .6rem; position: relative; padding: .3rem .6rem .25rem; border: 0; border-bottom: 3px solid var(--t-line); border-radius: 6px 6px 0 0; background: none; color: var(--t-ink); font-weight: 500; text-align: left; line-height: 1.25; }
+.parttabs button:hover { background: var(--t-on); } .parttabs [aria-current] { color: var(--t-main); background: var(--t-on); font-weight: 600; } .parttabs button:focus-visible { outline-offset: -3px; }
+.parttabs .fill { position: absolute; left: 0; bottom: -3px; height: 3px; background: var(--t-main); }
+.parttabs small, .kinds small { font-size: .82rem; font-weight: 400; color: var(--t-soft); } .parttabs small { display: block; } .parttabs span { white-space: nowrap; }
+.kinds { flex: none; display: flex; flex-wrap: wrap; gap: .35rem; padding: .2rem 0 .35rem; } .kinds button { padding: .1rem .7rem; border: 1px solid var(--t-line); border-radius: 1rem; background: none; color: var(--t-ink); font-size: .9rem; font-weight: 400; } .kinds [aria-current] { border-color: var(--t-main); background: var(--t-on); color: var(--t-main); font-weight: 600; } .kinds small { margin-left: .3rem; }
+.parttabs .icon { width: 1.6rem; height: 1.6rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.parttabs .n { margin-left: .4rem; font-weight: 400; color: var(--t-soft); }
+.parttabs .tick { width: 1.1rem; height: 1.1rem; margin-left: .35rem; vertical-align: -.15rem; stroke-width: 3; color: var(--t-main); }
+.parttabs .faint { opacity: .5; cursor: default; } .parttabs .faint:hover { background: none; }
+@media (max-width: 820px) { .parttabs { padding: 0 .2rem; } .parttabs button { flex: none; gap: .45rem; padding: .3rem .5rem .25rem; } .parttabs .icon { width: 1.35rem; } }

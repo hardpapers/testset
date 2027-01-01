@@ -10,7 +10,8 @@
     "person": {"anyOf": [{"type": "string"}, {"type": "object", "additionalProperties": false, "properties": {
       "family": {"type": "string"}, "given": {"type": "string"}, "name": {"type": "string"}}}]},
     "author": {"anyOf": [{"type": "string"}, {"type": "object", "additionalProperties": false, "properties": {
-      "family": {"type": "string"}, "given": {"type": "string"}, "name": {"type": "string"}, "corresponding": {"type": "boolean"},
+      "family": {"type": "string"}, "given": {"type": "string"}, "name": {"type": "string"}, "corresponding": {"type": "boolean"}, "orcid": {"type": "string"},
+      "email": {"type": "boolean", "description": "an address is printed for this author; never the address itself"},
       "affiliations": {"type": "array", "items": {"type": "string"}, "description": "ids of this output's affiliations"}}}]},
     "cell": {"anyOf": [{"type": "string"}, {"type": "object", "additionalProperties": false, "required": ["text"],
       "properties": {"text": {"type": "string"}, "header": {"type": "boolean"},
@@ -37,6 +38,7 @@
             "reference_numbers": {"$ref": "#/$defs/feature", "description": "the printed numbers of the entries; if left out, the output shows whether it gives any"}
           }
         },
+        "metadata_fields": {"type": "array", "items": {"enum": ["title_other", "journal", "journal_short", "year", "volume", "issue", "pages", "article_kind", "publisher", "open_access", "licence", "received", "revised", "accepted", "published", "keywords", "abstract", "orcid", "email"]}, "description": "the fields of the paper itself that the program reads; if left out, the output shows which it gives"},
         "note": {"type": "string"}
       }
     },
@@ -101,7 +103,11 @@
           "properties": {"page": {"$ref": "#/$defs/page"}, "label": {"type": "string"}, "box": {"$ref": "#/$defs/box"},
             "rows": {"type": "array", "items": {"type": "array", "items": {"$ref": "#/$defs/cell"}}}}}},
         "metadata": {"type": "object", "additionalProperties": false,
-          "properties": {"title": {"type": "string"}, "authors": {"type": "array", "items": {"$ref": "#/$defs/author"}}, "doi": {"type": "string"}}},
+          "properties": {"title": {"type": "string"}, "authors": {"type": "array", "items": {"$ref": "#/$defs/author"}}, "doi": {"type": "string"},
+            "title_other": {"anyOf": [{"type": "string"}, {"type": "array", "items": {"type": "string"}}]}, "abstract": {"anyOf": [{"type": "string"}, {"type": "array", "items": {"type": "string"}}]},
+            "keywords": {"type": "array", "items": {"type": "string"}}, "open_access": {"type": ["boolean", "string"]},
+            "journal": {"type": "string"}, "journal_short": {"type": "string"}, "year": {"type": "string"}, "volume": {"type": "string"}, "issue": {"type": "string"}, "pages": {"type": "string"}, "article_kind": {"type": "string"}, "publisher": {"type": "string"}, "licence": {"type": "string"}, "received": {"type": "string"}, "revised": {"type": "string"}, "accepted": {"type": "string"}, "published": {"type": "string"},
+            "from": {"type": "object", "additionalProperties": {"type": "string", "minLength": 1}, "description": "fields that were not read on the page, and where they come from, such as {\"year\": \"Crossref\"}"}}},
         "affiliations": {"type": "array", "items": {
           "type": "object", "additionalProperties": false, "required": ["id", "text"],
           "properties": {"id": {"type": "string", "minLength": 1}, "text": {"type": "string"}, "mark": {"type": "string"}, "page": {"$ref": "#/$defs/page"},

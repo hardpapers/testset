@@ -3,7 +3,7 @@ import html
 import random
 import re
 
-from . import ai, RULES, VERSION, challenge, front
+from . import about, ai, RULES, VERSION, challenge, front
 from .files import only_group
 from .score import GROUPS, WAYS, stated as features_stated
 
@@ -74,7 +74,7 @@ def rows():
 
 
 RUNS = ("A", "C1", "C2", "AB")
-ORDER = ("metadata", "affiliations", "outline", "notes", "page_labels", "figures", "captions", "links", "tables", "table_cells", "equations", "part_links",
+ORDER = ("metadata", "metadata_fields", *("metadata:" + f for f in about.FIELDS), "affiliations", "outline", "notes", "page_labels", "figures", "captions", "links", "tables", "table_cells", "equations", "part_links",
          "references", "reference_numbers", "fields", "citations", "matching")  # the order of the parts on the whole site
 
 
@@ -95,6 +95,11 @@ def _more_rows(run, words):
     for x, name in (("title", "Title"), ("doi", "DOI")):
         out += [(f"{name} of the paper itself right, {words}", run, "metadata", [f"metadata.{x}.right"], [f"metadata.{x}.required"]),
                 ("... given but not the printed one", run, "metadata", [f"metadata.{x}.wrong"], [f"metadata.{x}.right", f"metadata.{x}.wrong"])]
+    out += [(f"Other metadata: fields right, of those that the program reads, {words}", run, "metadata_fields", [f"metadata.{f}.right" for f in about.FIELDS], [f"metadata.{f}.required" for f in about.FIELDS]),
+            ("... given but not the printed one", run, "metadata_fields", [f"metadata.{f}.wrong" for f in about.FIELDS], [f"metadata.{f}.{x}" for x in ("right", "wrong") for f in about.FIELDS])]
+    for f, name in about.ABOUT:
+        x = "words" if f == "keywords" else f
+        out.append((f"... {name} right", run, "metadata:" + f, [f"metadata.{x}.right"], [f"metadata.{x}.required"]))
     out += [(f"Authors of the paper itself right, {words}", run, "metadata", ["authors.right"], ["authors.required"]),
             ("... given but not printed so", run, "metadata", ["authors.wrong"], ["authors.right", "authors.wrong"]),
             ("... in the printed order", run, "metadata", ["authors.order"], ["authors.right"]),
@@ -133,11 +138,14 @@ def _kind(feature, top):
 
 def _has_items(answers, feature, accept):
     """Is there any answer of this kind that counts?"""
+    if feature.startswith("metadata"):
+        fields = ("title", "doi", None) if feature == "metadata" else about.FIELDS if feature == "metadata_fields" else (feature.split(":")[1],)
+        return any(x["status"] in accept and x["verdict"] == "required" and x.get("field") in fields for p in answers.papers.values() for x in p.items["metadata"])
     kind, fits = {"references": ("ref", None), "reference_numbers": ("ref", lambda x: x.get("label")), "matching": ("match", None), "citations": ("citation", None), "outline": ("heading", None),
                   "captions": ("caption", lambda x: x["kind"] in ("figure", "table")), "page_labels": ("pagelabel", None),
                   "links": ("link", lambda x: any("-cap-" in t for t in x["to"])), "part_links": ("link", lambda x: any("-equ-" in t or "-hea-" in t for t in x["to"])),
                   "equations": ("equation", lambda x: "label" in x), "notes": ("note", lambda x: x["where"] in ("foot", "end")),
-                  "metadata": ("metadata", None), "authors": ("author", None), "affiliations": ("affiliation", None), "fields": ("fields", None), "figures": ("figure", None),
+                  "authors": ("author", None), "affiliations": ("affiliation", None), "fields": ("fields", None), "figures": ("figure", None),
                   "tables": ("table", None), "table_cells": ("table", lambda x: x.get("rows"))}[feature]
     return any((x["status"] in accept or feature == "tables" and x.get("place", x)["status"] in accept) and x["verdict"] == "required" and (fits is None or fits(x)) for p in answers.papers.values() for x in p.items[kind])
 
@@ -261,12 +269,18 @@ def _released(said, n):
     return ("Yes" if n["before"] == n["of"] else "No" if n["after"] == n["of"] else f"Before {n['before']} of {n['of']} papers, by the year") + f" (this version: {day})"
 
 
-def _features(header, results):
-    """Who says nothing about the numbers of the entries: the output shows whether it gives any."""
+NOTHING = "nothing in the output"  # found by us; the other states are the words of the tool's developer
+
+
+def _features(header, results, earlier=False):
+    """What the developer states for each feature. Where nobody was asked, the output shows whether it gives any. earlier: made before the single fields of the title page were asked for."""
     out = features_stated(header["features"])
+    read, said = set().union(*(r.about for r in results.values())), out.get("metadata", "not stated")
+    for f in ("metadata_fields", *("metadata:" + f for f in about.FIELDS)):
+        out[f] = "run" if said == "run" and (read if f == "metadata_fields" else f.split(":")[1] in read) else ("no such feature" if "metadata_fields" in header else NOTHING) if said == "run" else NOTHING if earlier else said
     if out["references"] != "run":
         return {**out, "reference_numbers": out["references"]}
-    return {"reference_numbers": "run" if any(r.numbered for r in results.values()) else "no such feature", **out}
+    return {"reference_numbers": "run" if any(r.numbered for r in results.values()) else NOTHING, **out}
 
 
 def make(answers, results, outputs, stated, prints, accept, makers=()):
@@ -275,18 +289,23 @@ def make(answers, results, outputs, stated, prints, accept, makers=()):
     given = {pid for o in outputs.values() for pid in o.papers}
     given_cases = challenge.make(answers, results, first, accept, makers)
     items = [x for p in answers.papers.values() for t in ANSWERS for x in p.items[t]]
-    return {"card": "testset-card/1", "scorer": VERSION, "rules": RULES, "edition": answers.header["edition"], "self_reported": True,
+    return {"card": "testset-card/1", "scorer": VERSION, "rules": RULES, "edition": answers.header["edition"], **({"output_edition": first["edition"]} if first["edition"] != answers.header["edition"] else {}), "self_reported": True,
             "partial": sorted({"A", "B", "C1", "C2"} - set(results)), "statuses_counted": list(accept),
             "answers": {"confirmed": sum(x["status"] in ("confirmed", "validated") for x in items), "of": len(items)},
             "program": first["program"], "version": first["version"], "mode": first["mode"],
             **({"ai": stated["ai"]} if "ai" in stated else {}),
             "stated": {k: stated.get(k, "not stated") for k, _ in STATED}, "released": released(stated.get("released"), [p.info.get("year") for p in answers.papers.values()]),
-            "groups": [_group(g, only_group(answers, g["id"]), results, _features(first, results), given, accept) for g in answers.header["groups"]],
+            "groups": [_group(g, only_group(answers, g["id"]), results, _features(first, results, first["edition"] != answers.header["edition"]), given, accept) for g in answers.header["groups"]],
             **({"challenge": given_cases} if given_cases else {}), "fingerprints": prints}
 
 
 def _name(row):
     return row["row"] + (". " + row["note"] if "note" in row else "")
+
+
+def data(card):
+    """The edition of the answers, and the one that the output was made with if that was an earlier one."""
+    return card["edition"] + (f" (the output was made with data {card['output_edition']})" if "output_edition" in card else "")
 
 
 def _cell(cell):
@@ -308,7 +327,7 @@ def markdown(card, page=False):
         out += [f"PARTIAL: {', '.join(sorted({'A', 'B', 'C1', 'C2'} - set(card['partial'])))} of the four runs A, B, C1 and C2 given.", ""]
     if front.notice(card):
         out += [f"**{front.notice(card).replace('Provisional', 'PROVISIONAL', 1)}**", "", front.ASK, ""]
-    out += [f"Data {card['edition']}, rules {card.get('rules', 'not stated')}, scorer {card['scorer']}, {card['mode']}.{'' if card['statuses_counted'] != ['validated'] else ' Only validated answers count.'} Date of the run: {card['stated']['run_date']}.", ""]
+    out += [f"Data {data(card)}, rules {card.get('rules', 'not stated')}, scorer {card['scorer']}, {card['mode']}.{'' if card['statuses_counted'] != ['validated'] else ' Only validated answers count.'} Date of the run: {card['stated']['run_date']}.", ""]
     for g in card["groups"]:
         short = front.table(g)
         if short:
@@ -338,7 +357,7 @@ def markdown(card, page=False):
             out += [f"| {r['row']} | " + " | ".join(_cell(r["languages"][x]) for x in said) + " |" for r in g["rows"] if any(r["languages"][x].get("of") for x in said)]
         rest = [r for r in g["rows"] if r not in seen]
         if rest:  # nothing is taken out: what has no figure stands folded below
-            out += ["", f"<details><summary>{len(rest)} rows without a figure: not run, or no such feature</summary>", "", "| | " + " | ".join(cols) + " |", "|---|" + "---|" * len(cols)]
+            out += ["", f"<details><summary>{len(rest)} rows without a figure</summary>", "", "“No such feature” and “exists, not run” are the words of the tool's developer. “Nothing in the output” is what we found in it. Neither counts as a fault.", "", "| | " + " | ".join(cols) + " |", "|---|" + "---|" * len(cols)]
             out += [f"| {_name(r)} | " + " | ".join(_cell(r["cells"][c]) for c in cols) + " |" for r in rest] + ["", "</details>"]
         if "lookalikes_right_in_both" in g:
             x = g["lookalikes_right_in_both"]
@@ -358,7 +377,7 @@ body{font:16px/1.5 system-ui,sans-serif;max-width:1000px;margin:0 auto;padding:1
 p.loud{background:var(--warn);padding:8px 12px;border-radius:6px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:5px 8px;border-bottom:1px solid var(--line)}
 tr.none{color:var(--soft)}li{overflow-wrap:anywhere}
 """ + front.STYLE
-NO_FIGURE = re.compile(r"no such feature|none|not stated|no validated items yet|run \w+ not given")
+NO_FIGURE = re.compile(r"no such feature|nothing in the output|none|not stated|no validated items yet|run \w+ not given")
 
 
 def _inline(text):

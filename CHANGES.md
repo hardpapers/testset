@@ -2,6 +2,14 @@
 
 Which answers changed from one version of the data to the next: `data/changes.jsonl`, explained in [versions](docs/versions.md).
 
+## 0.1.8, 1 January 2027: data 0.4, rules 0.5, scorer 0.5
+
+- The title page field by field (title, journal, dates, licence, abstract and more) and the keywords: new answers and rows of their own. A field that is not printed is named as such and not counted.
+- Mentions: four places in the text that name a figure or equation without a number, as answers that a program may give or not. A mention of something outside the paper says what kind of thing it names.
+- The page for checking a paper and the page for looking at it show the same cards, one for each thing: a figure with its caption and the places that mention it, a reference with its citations, the title page as one table. One button says that a whole card is right; any single answer in it can be said wrong. "Undo" takes the last step back, and "Send" says what will be sent.
+- The page Papers says in words how many answers are checked, without rings.
+- The results on the page Tools were scored again with these answers, from the same outputs. For this the scorer has the option `--output-edition`: an output made with earlier data is accepted if the PDF of every paper is the same file, and the card says so. Where an output holds nothing of a kind and its developer was not asked, the card says "nothing in the output".
+
 ## 0.1.7, 1 January 2027: data 0.3, rules 0.4, scorer 0.4
 
 - Results of tools: an author sends the output of the tool, we score it again with the same command, and a few figures stand on the page Tools, with the card and the output behind them. The card is a picture: one bar for each part, the languages beside it, and behind each bar every fault with a piece of the page and a link to its place. The same for every tool, no ranking, no overall mark. With several versions a ring on the bar shows each earlier one.

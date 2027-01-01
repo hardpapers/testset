@@ -5,7 +5,7 @@ import unicodedata
 from bisect import bisect_left
 from collections import Counter
 
-from . import clean
+from . import about, clean
 from .pairing import NO_PAGE, best_pairs, nearest_only, real_first, split
 
 SAME = 800000  # similarity 0.80
@@ -103,8 +103,9 @@ class MoreKinds:
         """Title, authors and DOI printed in the paper about itself."""
         self.authors()
         given = self.given.get("metadata") or {}
+        self.about(given)
         for t in self.items["metadata"]:
-            if not self.wanted(t):
+            if not self.wanted(t) or "field" in t:
                 continue
             titles = [x for x in (t.get("title"), " ".join(x for x in (t.get("title"), t.get("subtitle")) if x), *t.get("other_titles", [])) if x]
             unsure = t.get("unsure", [])  # nobody has asked, or the page does not settle it
@@ -113,6 +114,84 @@ class MoreKinds:
                                lambda x: any(clean.similarity(clean.letters(x), clean.letters(y)) >= SAME for y in titles))
             if "doi" not in unsure:
                 self.one_value("metadata.doi", t["id"], bool(t.get("doi")), given.get("doi"), lambda x: clean.doi(x) == clean.doi(t.get("doi", "")))
+
+    def about(self, given):
+        """One answer for each field that the paper prints about itself."""
+        items = {}
+        for t in self.items["metadata"]:
+            if "field" in t:
+                items.setdefault(t["field"], []).append(t)
+        read = lambda f: [t for t in items.get(f, []) if "value" in t]  # noqa: E731
+        for t in items.get("title", []):
+            if self.wanted(t):
+                names = [x for y in read("title") + read("title_other") for x in about.values(y)]
+                self.one_value("metadata.title", t["id"], "value" in t, given.get("title"), lambda x: any(clean.similarity(clean.letters(x), clean.letters(y)) >= SAME for y in names))
+        for t in items.get("doi", []):
+            if self.wanted(t):
+                self.one_value("metadata.doi", t["id"], "value" in t, given.get("doi"), lambda x: clean.doi(x) in [clean.doi(y) for y in about.values(t)])
+        elsewhere = given.get("from", {})
+        for f in about.FIELDS:
+            if f not in items or f not in self.result.about:
+                continue  # a field that the program never gives costs nothing
+            if f in about.OF_AUTHOR:
+                self.about_authors(f, items[f], f in elsewhere)
+                continue
+            shown = [] if f in elsewhere else [x for x in (given.get(f) if isinstance(given.get(f), list) else [given.get(f)]) if x]
+            if f == "keywords":
+                self.keywords(items[f], shown)
+                continue
+            truth = read(f)
+            pairs = dict(best_pairs({(i, j): 1 + self.wanted(t) for i, t in enumerate(truth) for j, s in enumerate(shown) if about.same(f, t, s)}))
+            # the one name of a journal that is printed, full or short, is never a wrong one
+            other = read({"journal": "journal_short", "journal_short": "journal"}.get(f, ""))
+            free = {j for j, s in enumerate(shown) if j not in pairs.values() and any(about.same(f, t, s) for t in truth + other)}
+            self.about_field(f, items[f], {truth[i]["id"] for i in pairs}, [s for j, s in enumerate(shown) if j not in pairs.values() and j not in free])
+
+    def about_field(self, f, items, right, wrong):
+        """items: all answers of this field; right: ids of those that were given; wrong: values that stand for none of them."""
+        name = "metadata." + f
+        if any(not self.counts(t) for t in items):  # the page does not settle it
+            wrong = []
+        printed = [t for t in items if self.wanted(t) and "value" in t]
+        self.c[name + ".required"] += len(printed)
+        self.c[name + ".right"] += sum(t["id"] in right for t in printed)
+        self.c[name + ".wrong"] += len(wrong)
+        for t in items:
+            if self.wanted(t):
+                good = t["id"] in right if "value" in t else not wrong
+                self.tick("metadata " + f, t["id"], good)
+                if not good and "value" in t and not wrong:
+                    self.fault("metadata", f + " missed", t["id"], "")
+        for s in wrong:
+            self.fault("metadata", f + (" not right" if printed else " not printed"), items[0]["id"], s)
+
+    def keywords(self, items, shown):
+        """One by one, in any order. The list is right as a field if all are there and no other."""
+        words = [(t, w) for t in items if "value" in t for w in t["value"]]
+        pairs = dict(best_pairs({(i, j): clean.similarity(clean.letters(w), clean.letters(s)) for i, (_, w) in enumerate(words) for j, s in enumerate(shown)
+                            if clean.similarity(clean.letters(w), clean.letters(s)) >= SAME}))
+        wrong = [s for j, s in enumerate(shown) if j not in pairs.values()] if all(self.counts(t) for t in items) else []
+        for i, (t, _) in enumerate(words):
+            if self.wanted(t):
+                self.c["metadata.words.required"] += 1
+                self.c["metadata.words.right"] += i in pairs
+        self.c["metadata.words.wrong"] += len(wrong)
+        whole = {t["id"] for t in items if "value" in t and not wrong and all(i in pairs for i, (x, _) in enumerate(words) if x is t)}
+        self.about_field("keywords", items, whole, [", ".join(wrong)] if wrong else [])
+
+    def about_authors(self, f, items, elsewhere):
+        """ORCID and e-mail stand beside an author: right only beside the right one."""
+        truth, shown, pairs, _, copies = self.people()
+        at = {t["id"]: i for i, t in enumerate(truth)}
+        said = {} if elsewhere else {j: s[f] for j, s in enumerate(shown) if isinstance(s, dict) and s.get(f)}
+        right, used = set(), set()
+        for t in items:
+            i = at.get(t.get("author"))
+            for j in [pairs[i], *copies.get(i, [])] if i in pairs and "value" in t else []:
+                if j in said and (f == "email" or about.orcid(str(said[j])) == about.orcid(t["value"])):
+                    right.add(t["id"])
+                    used.add(j)
+        self.about_field(f, items, right, [s if f == "orcid" else "beside another author" for j, s in said.items() if j not in used])
 
     def authors(self):
         truth, shown, pairs, form, copies = self.people()
