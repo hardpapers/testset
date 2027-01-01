@@ -8,7 +8,9 @@
       "type": "object", "additionalProperties": false, "required": ["format", "program", "ai"],
       "properties": {
         "format": {"const": "testset-cases/1"},
-        "by": {"type": "string", "description": "a name or pseudonym for the list of contributors; left out: nobody is named"},
+        "thanks": {"description": "false or left out: nobody is named", "anyOf": [{"const": false}, {"type": "object", "additionalProperties": false, "properties": {
+          "name": {"$ref": "#/$defs/text", "description": "name or pseudonym"}, "github": {"type": "string", "pattern": "^[A-Za-z0-9](-?[A-Za-z0-9])*$", "maxLength": 39}, "tool": {"$ref": "#/$defs/text"}}}]},
+        "by": {"type": "string", "description": "older form of thanks.name"},
         "program": {"type": "string", "minLength": 1, "description": "the program for reading PDFs that the contributor works on, or none"},
         "ai": {"type": "string", "minLength": 1, "description": "the AI (name and version) that prepared the cases, or none"},
         "date": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},

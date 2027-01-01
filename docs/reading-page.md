@@ -88,7 +88,7 @@ and prints minutes for each kind, with and without a proposal.
 
 ## The saved file (`testset-reading/1`)
 
-One JSON object a line: a header with the reader's number and the program they work on, the sittings, then
+One JSON object a line: a header with the reader's number and the program they work on, the sittings, then the lines below. On a public page the header also says whether the person wants to be thanked by name: `"thanks": false`, or `"thanks": {"name": ..., "github": ..., "tool": ...}` with a name or a GitHub user name, or both.
 
 | `type` | Holds |
 |---|---|

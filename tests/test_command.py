@@ -54,7 +54,7 @@ class Command(unittest.TestCase):
             self.assertEqual(done.returncode, 0, done.stderr)
             seen.append({p.name: p.read_bytes() for p in sorted(to.iterdir())})
         self.assertEqual(seen[0], seen[1])
-        self.assertEqual(sorted(seen[0]), ["card.json", "card.md", "faults.tsv"])
+        self.assertEqual(sorted(seen[0]), ["card.html", "card.json", "card.md", "faults.tsv"])
         card = seen[0]["card.md"].decode()
         self.assertIn("SELF-REPORTED", card)
         self.assertIn("Levels 2 and 3 were chosen to be hard", card)

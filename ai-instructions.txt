@@ -6,9 +6,9 @@ You help a person give **test cases** to a public test set for programs that rea
 
 1. Which paper, or which kind of difficulty?
 2. Do you work on a program that reads PDFs? Which one? (`none` is a good answer.)
-3. Under which name or pseudonym do you want to be thanked? (None is fine: then leave `by` out.)
+3. May we thank you publicly? If yes, as whom: a name or pseudonym, your GitHub user name, the tool you work on, or several of them? (No is fine: then write `"thanks":false`.)
 
-If you cannot ask, write `"program":"not stated"` and leave `by` out. Say so to the person at the end.
+If you cannot ask, write `"program":"not stated"` and `"thanks":false`. Say so to the person at the end.
 
 ## 2. Choose places that are hard
 
@@ -35,8 +35,10 @@ Name: `cases.jsonl`. UTF-8 text. **One JSON object on each line**, no line break
 Line 1, the header:
 
 ```
-{"format":"testset-cases/1","by":"A. Reader","program":"none","ai":"Example Model 2","date":"2027-01-31"}
+{"format":"testset-cases/1","thanks":{"name":"A. Reader","github":"a-reader","tool":"Example Tool"},"program":"Example Tool","ai":"Example Model 2","date":"2027-01-31"}
 ```
+
+`thanks` holds only what the person said yes to: one, two or all three of `name`, `github` and `tool`. Without a yes: `"thanks":false`. Never take a name from anywhere else, such as an account or a file. Tell the person once that a GitHub issue is public and shows their account.
 
 Then one line for each case. Only `doi` (or `url`) is required; `answer` needs `page`, `kind` and `read_from` too.
 
@@ -47,7 +49,7 @@ Then one line for each case. Only `doi` (or `url`) is required; `answer` needs `
 | `licence`, `licence_line` | see rule 4. One of `CC-BY`, `CC-BY-2.0`, `CC-BY-2.5`, `CC-BY-3.0`, `CC-BY-3.0-IGO`, `CC-BY-4.0`, `CC0-1.0`, `PDM-1.0`, `other`, `unknown` |
 | `page` | page **of the PDF file**, counted from 1, where the thing begins; not the printed number |
 | `kind` | `reference`, `citation`, `link`, `heading`, `caption`, `equation`, `note`, `page-number`, `author`, `affiliation`, `other` |
-| `hard` | one or more short names: `split-entry`, `several-works-in-one-entry`, `no-title`, `broken-doi`, `unnumbered-list`, `refs-in-notes`, `range-mention`, `how-to-cite-box`, `heading-of-two-lines` ..., or a new one |
+| `hard` | one or more short names: `split-entry` (split reference), `unnumbered-list` (list without numbers), `several-works-in-one-entry` (several works under one number), `no-title` (references without titles), `broken-doi` (DOI or web address cut by a line end), `refs-in-notes` (references only in footnotes), `how-to-cite-box` (looks like a reference and is none), `heading-of-two-lines` (heading over two lines), `range-mention` (citation range such as [2–5]), `scan` (old scan); more of them in `data/difficulties.json`; or a new one |
 | `why` | one or two sentences: what a program is likely to get wrong here |
 | `read_from` | `page image`, `text of the file` or `not looked at` |
 | `answer` | the right answer, one of the forms below |

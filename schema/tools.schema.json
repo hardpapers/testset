@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Tools whose authors publish their own results, format testset-tools/1: one JSON file. Only tools whose author asked to be listed",
+  "type": "object", "additionalProperties": false, "required": ["format", "tools"],
+  "properties": {
+    "format": {"const": "testset-tools/1"},
+    "tools": {"type": "array", "items": {
+      "type": "object", "additionalProperties": false, "required": ["name", "link", "parts"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1, "maxLength": 80},
+        "link": {"$ref": "#/$defs/address", "description": "the tool"},
+        "results": {"$ref": "#/$defs/address", "description": "the page where its author publishes the results; left out: results are coming"},
+        "parts": {"type": "object", "additionalProperties": false, "description": "what it reads, by its author's word, at least one; the ids of data/parts.json. What is not named, it does not read",
+          "properties": {"reference_list": {"$ref": "#/$defs/part"}, "fields": {"$ref": "#/$defs/part"}, "citations": {"$ref": "#/$defs/part"}, "matching": {"$ref": "#/$defs/part"}, "pictures": {"$ref": "#/$defs/part"}, "figure_captions": {"$ref": "#/$defs/part"}, "figure_links": {"$ref": "#/$defs/part"}, "table_places": {"$ref": "#/$defs/part"}, "table_captions": {"$ref": "#/$defs/part"}, "table_links": {"$ref": "#/$defs/part"}, "table_cells": {"$ref": "#/$defs/part"}, "numbered_equations": {"$ref": "#/$defs/part"}, "equation_links": {"$ref": "#/$defs/part"}, "outline": {"$ref": "#/$defs/part"}, "section_links": {"$ref": "#/$defs/part"}, "notes": {"$ref": "#/$defs/part"}, "page_labels": {"$ref": "#/$defs/part"}, "metadata": {"$ref": "#/$defs/part"}, "authors": {"$ref": "#/$defs/part"}, "affiliations": {"$ref": "#/$defs/part"}}},
+        "reads": {"type": "string", "minLength": 1, "maxLength": 200, "description": "one line: what it reads"},
+        "kind": {"type": "string", "minLength": 1, "maxLength": 60, "description": "for example Zotero plugin, converter, library, AI model"},
+        "version": {"type": "string", "minLength": 1, "maxLength": 40, "description": "version of the tool"},
+        "edition": {"type": "string", "minLength": 1, "maxLength": 20, "description": "edition of this test set"},
+        "date": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "description": "day of the results, or of the request"},
+        "card": {"$ref": "#/$defs/address", "description": "the card.json of these results, so that they can be read by a program later; nothing reads it today"},
+        "asked": {"$ref": "#/$defs/address", "description": "where its author asked to be listed"}
+      }
+    }}
+  },
+  "$defs": {
+    "part": {"type": "object", "additionalProperties": false, "required": ["reads"], "properties": {
+      "reads": {"enum": ["yes", "in part"]}, "what": {"type": "string", "minLength": 1, "maxLength": 120, "description": "in a few words: which part of it"}, "since": {"type": "string", "minLength": 1, "maxLength": 40, "description": "from this version of the tool on"}}},
+    "address": {"type": "string", "pattern": "^https://[A-Za-z0-9.-]+\\.[A-Za-z]{2,}(:[0-9]+)?([/?#][^\\s\"<>`\\\\]*)?$"}}
+}

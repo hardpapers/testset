@@ -6,11 +6,22 @@ python3 testset.py score --answers answers.jsonl --info info.json --to card/ my-
 
 It needs Python 3.9 or later and nothing else, opens no connection, and gives the same bytes every time. It writes:
 
-- `card.md`, the card to publish, always with the same rows;
+- `card.html`, the card to publish: one page that needs nothing else, for your own website; it names the edition, the scorer and the date of the run (`run_date` in `info.json`), so that results can be compared later;
+- `card.md`, the same as text; always the same rows;
 - `card.json`, the same for machines, with all counts;
 - `faults.tsv`, every single fault with the answer's identifier, to look at or to contest.
 
 With a run missing, the card says PARTIAL. Each [group of papers](format.md#groups-of-papers) has its own table, and no figure adds up two groups.
+
+## Publish your results
+
+1. **Score**: run the command above. In `info.json` at least `{"run_date": "2027-01-31", "link": "https://..."}`: the day, and where your version can be had.
+2. **Put `card.html` on your own website or repository**, and `card.json` beside it.
+3. **Tell us the address** of that page, with the form on the page [Tools](../tools.html#add-tool). We list a tool only if the person who asks works on it.
+
+We link to your page. We do not copy its figures, check them or order the tools by them. As long as the answers are drafts, every card says "DRAFT ANSWERS ... Not a result".
+
+The list is [data/tools.json](../data/tools.json); `python3 testset.py check --tools data/tools.json` checks it.
 
 ## How things are paired
 

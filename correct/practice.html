@@ -197,13 +197,13 @@ const KINDS = {
       T("parts", "Several works in it: one on each line, as “a) text”", { t: "parts", hint: "leave empty for one work", when: /;|\b[ab]\)/ }),
       T("dois", "Printed DOI", { t: "lines", hint: "one on each line, as printed, without gaps", when: /10\.\s?\d{4}|doi/i }),
       T("urls", "Printed web address", { t: "lines", hint: "one on each line", when: /https?:|www\./i }), PAGE],
-    help: ["Everything printed about that work: authors, title, journal, pages, DOI, address, “in Russian”, “accessed 3 May 2021”.", "Not the number in front, and not the header or footer of the page if the entry runs over two pages.", "One printed entry is one reference, also if it holds several works: a) … b) … go into the parts.", "In a footnote: words that lead to the work (“See”, “but cf”) are left out, the place cited (“at 45”) belongs to it. “Ibid.” and short forms: “cannot decide”.", "Not a reference: “How to cite this article”, “Reprinted from …” under a figure."] },
+    help: ["Everything printed about that work: authors, title, journal, pages, DOI, address, “in Russian”, “accessed 3 May 2021”.", "Not the number in front, and not the header or footer of the page if the entry runs over two pages.", "One printed entry is one reference, also if it holds several works: a) … b) … go into the parts.", "In a footnote: words that lead to the work (“See”, “but cf”) are left out, the place cited (“at 45”) belongs to it. “Ibid.” and short forms: “I cannot tell”.", "Not a reference: “How to cite this article”, “Reprinted from …” under a figure."] },
   citation: { one: "citation", many: "citations", ask: "Does this place in the text point to these references?", legend: "Are these the references meant, no more and no fewer?", main: "text",
     fields: [T("text", "The citation, as printed", { need: true }), T("to", "Points to", { t: "to", of: ["ref"] }), PAGE],
     help: ["[2-5] is one citation that points to 2, 3, 4 and 5.", "“(Vale 1998; Orlo and Dane 2003)” points to both.", "Two brackets with words between them are two citations.", "A number whose entry does not exist points to nothing: leave the list empty.", "Not a citation: x², an equation number, a year in brackets."] },
   heading: { one: "heading", many: "headings", ask: "Is this a heading, with the right level?", legend: "Are its words, number, level and page right?", main: "title",
     fields: [T("label", "Number in front, if there is one"), T("title", "The heading, as printed", { need: true }), T("level", "Level (1 = highest)", { t: "int", need: true }), PAGE],
-    help: ["A heading on its own line that opens a part. Abstract, References and Acknowledgements too.", "The title of the paper is not level 1; the sections are.", "The level comes from the number (2.1 is one below 2), else from the print.", "Not a heading: “Theorem 2”, a caption, the header of the page, “Research article”.", "A heading run in at the start of a paragraph: “cannot decide”."] },
+    help: ["A heading on its own line that opens a part. Abstract, References and Acknowledgements too.", "The title of the paper is not level 1; the sections are.", "The level comes from the number (2.1 is one below 2), else from the print.", "Not a heading: “Theorem 2”, a caption, the header of the page, “Research article”.", "A heading run in at the start of a paragraph: “I cannot tell”."] },
   caption: { one: "caption", many: "captions", ask: "Is this caption whole?", legend: "Are its kind, number and text right?", main: "text",
     fields: [T("kind", "Kind", { t: "pick", of: ["figure", "table", "scheme", "plate", "box", "algorithm", "video", "other"], need: true }), T("label", "Number (“Fig. 3.” → 3)"), T("text", "The whole caption, from its number to the end", { t: "big", need: true }), PAGE],
     help: ["From the label to the end, credit line included.", "The notes under a table are not part of its caption.", "Words inside the figure are not part of it."] },
@@ -212,7 +212,7 @@ const KINDS = {
     help: ["“Figs. 2 and 3” points to both, “Fig. 3a” to figure 3.", "“Fig. 3 of Vale (1998)” is a figure of another paper: it points to nothing, leave the list empty.", "“Figure 3” at the start of the caption itself is not a link."] },
   pagelabel: { one: "page number", many: "page numbers", ask: "Is this the number printed on the page?", legend: "Is it the printed one?", main: "label", each: "page",
     fields: [T("label", "Number printed on this page", { hint: "as printed, without words or dashes: “Page 3 of 12” → 3" }), T("labels", "Another number that is right too", { t: "lines", hint: "two numbers on one page" })],
-    help: ["The number that is printed on the page, not the count of the file.", "No number printed: choose “cannot decide”."] },
+    help: ["The number that is printed on the page, not the count of the file.", "No number printed: choose “I cannot tell”."] },
   equation: { one: "numbered equation", many: "numbered equations", ask: "Is this equation marked in the right place, with the right number?", legend: "Are its number and place right?", main: "label", frame: true,
     fields: [T("label", "Its number, without brackets", { need: true }), PAGE],
     help: ["Only formulas on a line of their own that carry a number.", "Several numbers in one block, (4a) and (4b): one for each number.", "Draw a frame round the formula; its number may be in the frame or not."] },
@@ -604,9 +604,9 @@ function draw(focus) {
   const title = blind || g.empty ? "" : ` on page ${g.page}${g.of > 1 ? ` (part ${g.no} of ${g.of})` : ""}`;
   const head = el("div", { class: "head" }, el("h1", { tabIndex: -1 }, kd.many[0].toUpperCase() + kd.many.slice(1) + title), el("span", { class: "push" }),
     groups.length > 1 ? [el("button", { type: "button", class: "quiet small", disabled: !G, "aria-label": "The page before", onclick: () => turn(G - 1) }, "‹"), el("span", { class: "soft" }, `${G + 1} / ${groups.length}`), el("button", { type: "button", class: "quiet small", disabled: G === groups.length - 1, "aria-label": "The next page", onclick: () => turn(G + 1) }, "›")] : null);
-  const about = blind ? (K.blind_first ? `Mark the first ${K.blind_first} yourself, from the start of the list. Then you are shown the rest.` : `Here you are shown nothing, on purpose: mark each ${kd.one} yourself.`) + (P.pictures.length ? (kd.frame ? " Draw a frame round it on the page." : " Click its first word on the page, then its last word.") : " Copy it from the paper.")
+  const about = blind ? (K.blind_first ? `Mark the first ${K.blind_first} yourself, from the start of the list. Then you are shown the rest.` : `No list here, on purpose: mark each ${kd.one} yourself.`) + (P.pictures.length ? (kd.frame ? " Draw a frame round it on the page." : " Click its first word on the page, then its last word.") : " Copy it from the paper.")
     : g.empty ? `On ${g.pages.length > 1 ? "pages" : "page"} ${spans(g.pages)} no ${kd.one} was taken. Look through ${g.pages.length > 1 ? "them" : "it"}: is that right?${P.pictures.length && !kd.frame ? " If one is missing, click its first and its last word." : ""}`
-    : K.way === "blind" && eachCount(P, K) != null ? "Here you are shown nothing, on purpose: write what is printed."
+    : K.way === "blind" && eachCount(P, K) != null ? "No list here, on purpose: write what is printed."
     : !open.length ? "" : `Compare with the page. Wrong: click it. ${PACK.only_given ? `Only the given cases are shown; the other ${kd.many} are not part of it.` : MARKED.includes(K.type) && P.pictures.length ? "Missing (no colour on the page): " + (kd.frame ? "draw a frame round it." : "click its first and its last word.") : ""}${g.rows.some(r => r.state !== "none" && alsoIn(wordsIn(r.marks), keyOf(r)).length) ? " Striped: words taken by two lines." : ""}`;
   const list = el("ol", { class: "lines", id: "lines" }, ...g.rows.map(r => line(r)));
   if (card && card.row.how === "new") list.append(el("li", { class: "on" }, card.node));
@@ -740,7 +740,7 @@ function makeCard(r, half, told) {
     take.replaceChildren(...(c.first ? [el("b", {}, c.first.word[4]), el("span", { class: "soft" }, " … now click the last word")] : empty ? [el("span", { class: "soft" }, marks ? kd.frame ? "Draw a frame round it on the page." : "Click its first word on the page, then its last word. Start at the number if it has one." : "Write it here.")] : whole(kind, now)), other ? el("div", { class: "warn" }, `This is number ${now.label}; the line was number ${r.item.content.label}. Each number has its own line.`) : "", also.length ? el("div", { class: "warn" }, `Striped words: also in ${also.map(nameOf).join(", ")}.`) : "");
     second.hidden = !c.second && !c.join;
     if (c.second) second.replaceChildren(el("span", { class: "soft" }, c.second.known ? "The other one is in the list already: " : "A line of its own: "), ...whole(kind, c.second.content));
-    if (c.join) second.replaceChildren(el("span", { class: "soft" }, "Taken into this line, its own line goes: "), ...whole(kind, c.join.content).slice(0, 2));
+    if (c.join) second.replaceChildren(el("span", { class: "soft" }, "Joined with the next line, which then disappears: "), ...whole(kind, c.join.content).slice(0, 2));
     go.textContent = r.item && !moved ? "It is right" : blank ? "Keep it" : "Keep the change";
     if (told && !moved && !blank) go.textContent = "Keep the change";
     go.disabled = !(r.item && !moved) && faults.length > 0 || !!told && !moved; need.textContent = go.disabled && !empty && faults[0] || "";
@@ -751,11 +751,12 @@ function makeCard(r, half, told) {
   const editor = small("Edit the text", () => { edit.open = true; c.refresh(false); const i = fields.querySelector(`#f-${kd.main}`); if (i) i.focus(); });
   const place = marks && !["equation", "table", "citation", "link"].includes(kind) && !blank;
   const next = () => { const l = rowsOf(), i = l.findIndex(x => keyOf(x) === keyOf(r)); return l.slice(i + 1).find(x => x.state !== "none"); };
+  const tip = el("p", { class: "soft tip" }, kd.frame ? "Blue on the page: its place. Wrong? Draw the frame again." : "Blue on the page: the words of this line. Click the first and the last word to take those instead; words outside the blue are added.");
   const more = el("div", { class: "row", hidden: !remark.value }, small("I cannot tell", () => record("unsure")), small("Remark", () => { note.hidden = !note.hidden; if (!note.hidden) remark.focus(); }), small("What counts?", () => { help.hidden = !help.hidden; }));
   c.node = el("form", { class: "card1" }, el("button", { type: "button", class: "shut", title: "Close without a change (Esc)", "aria-label": "Close without a change", onclick: () => { shut(); draw(r.how === "new" ? "head" : keyOf(r)); } }, "×"), r.item && r.item.beside ? el("div", { class: "soft" }, r.item.beside) : kd.each === "ref" ? el("div", { class: "soft" }, targets(P, ["ref"])[r.i].name) : kd.each === "page" ? el("div", { class: "soft" }, `Page ${pageOf(r)} of the file`) : null, take, second, told && (told.should || told.none) ? el("div", { class: "verdict good" }, should(told, el("b", {}, "Practice: "))) : null,
-    marks && !blank ? el("p", { class: "soft tip" }, kd.frame ? "Blue on the page: its place. Wrong? Draw the frame again." : "Blue on the page: the words of this line. Click the first and the last word to take those instead; words outside the blue are added.") : null, fields,
+    marks && !blank ? tip : null, fields,
     el("div", { class: "row tools" }, go,
-      small("Split in two", () => { c.splitting = true; c.first = null; need.textContent = "Click the first word of the second one on the page."; }, !place || !["ref", "heading", "caption", "note", "affiliation"].includes(kind)),
+      small("Split in two", () => { c.splitting = true; c.first = null; tip.className = "tip"; tip.replaceChildren(el("b", {}, `Now click on the page the first word of the second ${kd.one}.`)); }, !place || !["ref", "heading", "caption", "note", "affiliation"].includes(kind)),
       small("Join with the next", () => { const n = next(); if (!n) return said("There is no next one."); c.join = n; c.second = null; c.touched = true; const was = [...c.sel, ...selOf(n.marks)]; if (was.length) { c.sel = sorted(was); c.boxes = selBoxes(c.sel); } form.set(kd.main, squeeze(form.get(kd.main) + " " + (n.content[kd.main] || ""))); c.refresh(); }, !place || !["ref", "heading", "caption", "note", "affiliation"].includes(kind)),
       small(notOne(), () => record("none"), !r.item || kd.single || kd.each), small("Take it away", () => { shut(); dropOwn(r.i); settle(); keep(true); draw(); }, r.how !== "own" || !r.a || !!kd.each || !!kd.single), editor, small("More", () => { more.hidden = !more.hidden; })), more, need, note, help);
   const record = how => {
@@ -827,7 +828,7 @@ function judge(r) {
   if (R && R.answer === "yes") return r.state === "ok" ? { good: true } : { good: unsure ? null : false, text: unsure ? "This line was right." : "This line was right before.", should: unsure ? null : r.item.content, back: true };
   if (R) {
     if (R.expect ? r.state === "fixed" && asPrinted(r.content, R.expect) : r.state === "none") return { good: true, text: "Now it is right. " + R.why };
-    return { good: false, text: (r.state === "fixed" || r.state === "none" ? "Not right yet. " : "This line was wrong. ") + R.why, should: R.expect, none: !R.expect };
+    return { good: false, text: (unsure ? "Here one can tell: this line was wrong. " : r.state === "fixed" || r.state === "none" ? "Not right yet. " : "This line was wrong. ") + R.why, should: R.expect, none: !R.expect };
   }
   const want = r.how === "own" && (K.way === "blind" ? K.right : K.complete && K.complete.right && [K.complete.right.expect]);
   if (!want) return null;
@@ -914,10 +915,11 @@ function home(after) {
 }
 function begin(program) { const last = S.sittings.at(-1); if (last && !last.end) { last.end = last.last || last.start; last.guessed = true; } S.program = program; S.sittings.push({ start: clock(), live: me }); keep(); if (PUBLIC && PACK.papers.length === 1) resume(); else home(); }
 function resume() { for (const p of PACK.papers) for (const k of p.kinds) if (!finished(p, k)) return openKind(p, k); openKind(PACK.papers[0], PACK.papers[0].kinds[0]); }
+let stopped = false;
 function welcome(box) {
-  const again = S.sittings.length > 0;
+  const again = S.sittings.length > 0, back = stopped ? "Stopped. Your place is kept." : "Welcome back"; stopped = false;
   const how = el("ul", {}, el("li", {}, "You see a page of the paper and, beside it, the list of what a program took from it: each thing with its colour on the page, each in one line."), el("li", {}, "All right? One button for the whole page. Something wrong? Click its line, or its colour, and put it right."), el("li", {}, "No colour on a reference means it was not taken: click its first and its last word to add it."));
-  if (PRACTICE) return box.replaceChildren(el("h1", {}, again ? "Welcome back" : PACK.title || "Practice"), el("section", { class: "card" }, el("p", {}, `${PACK.papers.length} invented papers to try the page on. Some lines are wrong on purpose. Here, and only here, the page tells you at once which ones.`), how, el("p", {}, "Nothing is counted, sent or saved as a file.")), el("button", { type: "button", onclick: () => begin("none") }, again ? "Go on" : "Begin"));
+  if (PRACTICE) return box.replaceChildren(el("h1", {}, again ? back : PACK.title || "Practice"), el("section", { class: "card" }, el("p", {}, `${PACK.papers.length} invented papers to try the page on. Some lines are wrong on purpose. Here, and only here, the page tells you at once which ones.`), how, el("p", {}, "Nothing is counted, sent or saved as a file.")), el("button", { type: "button", onclick: () => begin("none") }, again ? "Go on" : "Begin"));
   const open = el("input", { type: "file", accept: ".jsonl,.txt", hidden: true }), note = el("p", { class: "warn", role: "status" });
   open.addEventListener("change", async () => { if (open.files[0]) { try { read(await open.files[0].text(), note); } catch (e) { note.textContent = "This file cannot be used: " + e.message; } } open.value = ""; });
   const works = v => el("label", { class: "choice" }, el("input", { type: "radio", name: "works", value: v, checked: S.program != null && (S.program === "none") === (v === "no") }), el("span", {}, v === "no" ? "No" : "Yes (you are welcome; two people of one program count as one)"));
@@ -928,7 +930,7 @@ function welcome(box) {
   form.addEventListener("input", refresh);
   form.addEventListener("submit", e => { e.preventDefault(); if (!go.disabled) begin(val() === "yes" ? squeeze(which.value) : "none"); });
   const papers = PACK.papers.filter(p => !p.practice).length, blind = PACK.papers.some(p => p.kinds.some(k => k.way === "blind"));
-  box.replaceChildren(el("h1", {}, again ? "Welcome back" : PACK.title || "Reading page"),
+  box.replaceChildren(el("h1", {}, again ? back : PACK.title || "Reading page"),
     PUBLIC ? el("p", {}, "You see a paper and, beside it, what was taken from it. Nobody has checked these answers yet: put right what is wrong, one corrected line is already a help. Nothing is sent until you send it yourself.", again ? " Your answers from last time are still here." : "") : again ? el("p", {}, `Last time: ${S.sittings.at(-1).start}. Your answers are still here.`) : el("section", { class: "card" }, el("p", {}, `You read ${papers} paper${papers === 1 ? "" : "s"}. The page wins: what is right is what is printed, also a misprint.`), how,
       el("ul", {}, blind ? el("li", {}, "In some parts you are shown no list and mark everything yourself. That is on purpose: we learn whether a list misleads.") : null, el("li", {}, "“I cannot tell” is a good answer."),
         el("li", {}, "Please do not talk about the papers with the other readers before all have finished."),
@@ -937,7 +939,7 @@ function welcome(box) {
   refresh();
 }
 function lines() {
-  const out = [{ type: "header", format: "testset-reading/1", pack: PACK.id, who: PACK.reader, program: S.program || "none", saved: clock() }];
+  const out = [{ type: "header", format: "testset-reading/1", pack: PACK.id, who: PACK.reader, program: S.program || "none", saved: clock(), ...(PUBLIC ? { thanks: S.thanks || false } : {}) }];
   for (const { start, end, last, guessed } of S.sittings) out.push({ type: "sitting", start, end: end || last || start, ...(guessed || !end ? { guessed: true } : {}) });
   const vote = (item, rec, saw) => ({ type: "vote", item: item.id, rev: item.rev, vote: rec.vote, who: PACK.reader, program: S.program || "none", saw, at: rec.at, seconds: rec.seconds });
   for (const p of PACK.papers) for (const k of p.kinds) {
@@ -962,7 +964,7 @@ function read(text, note) {
   const all = text.split("\n").filter(l => l.trim()).map(l => JSON.parse(l)), h = all[0];
   if (!h || h.format !== "testset-reading/1") throw Error("it is not a file saved by this page.");
   if (h.pack !== PACK.id || h.who !== PACK.reader) throw Error(`it belongs to another page (${h.pack}, ${h.who}).`);
-  const N = fresh(); N.program = h.program;
+  const N = fresh(); N.program = h.program; if (h.thanks) N.thanks = h.thanks;
   for (const { type, ...r } of all.slice(1)) {
     if (type === "sitting") N.sittings.push(r);
     else if (type === "vote") N.done[r.item] = { vote: r.vote, at: r.at, seconds: r.seconds, ...(r.together ? { together: r.together } : {}), ...(r.remark ? { remark: r.remark } : {}) };
@@ -977,7 +979,7 @@ function read(text, note) {
 }
 $("overview").addEventListener("click", () => home());
 $("stop").addEventListener("click", () => {
-  const s = S.sittings.at(-1), end = () => { s.end = clock(); delete s.live; keep(); home(); };
+  const s = S.sittings.at(-1), end = () => { s.end = clock(); delete s.live; keep(); stopped = true; home(); };
   if (PRACTICE) return end();
   if (PUBLIC) return finish();
   const n = Object.keys(S.done).length + Object.values(S.own).reduce((a, l) => a + l.filter(Boolean).length, 0);
@@ -990,6 +992,21 @@ $("stop").addEventListener("click", () => {
 function copied(text) {
   const t = el("textarea", { value: text, readOnly: true }); t.style.cssText = "position:fixed;top:0;opacity:0"; document.body.append(t); t.select();
   let ok = false; try { ok = document.execCommand("copy"); } catch { /* shown below instead */ } t.remove(); return ok;
+}
+/* Nobody is named without asking: the box is empty until the person ticks it. */
+function thanks(changed) {
+  const old = S.thanks || null, tool = S.program && S.program !== "none" ? S.program : "";
+  const box = el("input", { type: "checkbox", checked: !!old }), field = (label, value, hint) => { const i = el("input", { type: "text", value, autocomplete: "off", spellcheck: false, maxLength: 200 }); return { i, node: el("div", { class: "f" }, el("label", {}, label, i), hint && el("span", { class: "soft" }, hint)) }; };
+  const name = field("Name or pseudonym", old && old.name || ""), github = field("GitHub user name", old && old.github || ""), forTool = field("For the tool", old ? old.tool || "" : tool);
+  const more = el("div", { class: "grid" }, el("div", {}, name.node, github.node, forTool.node)), fault = el("p", { class: "warn", role: "status" });
+  const read = () => {
+    more.hidden = !box.checked; let bad = "";
+    const g = github.i.value.trim().replace(/^(?:https?:\/\/)?(?:www\.)?github\.com\//i, "").replace(/^@/, "").replace(/\/.*$/, ""), n = squeeze(name.i.value), t = squeeze(forTool.i.value);
+    if (box.checked) bad = !n && !g ? "Write a name or a GitHub user name, or take the tick away." : g && !/^(?=.{1,39}$)[a-z\d]+(?:-[a-z\d]+)*$/i.test(g) ? "A GitHub user name has letters, digits and single hyphens, at most 39." : /[^\s@]+@[^\s@]+\.[a-z]{2,}/i.test(n + " " + t) ? "Please write no e-mail address: this is public." : "";
+    fault.textContent = bad; S.thanks = box.checked && !bad ? { ...(n ? { name: n } : {}), ...(g ? { github: g } : {}), ...(t ? { tool: t } : {}) } : false; keep(); changed(!bad);
+  };
+  box.addEventListener("change", () => { read(); if (box.checked) name.i.focus(); }); more.addEventListener("input", read);
+  return { read, node: el("div", {}, el("label", { class: "choice" }, box, el("span", {}, "Thank me publicly as:")), more, fault) };
 }
 function finish() {
   shut(); P = null; K = null; $("work").hidden = true; $("sheets").replaceChildren(); $("overview").hidden = true; $("stop").hidden = true; $("home").hidden = false; $("where").textContent = PACK.title || "Reading page"; scrollTo(0, 0);
@@ -1005,7 +1022,8 @@ function finish() {
     const a = link("GitHub"); document.body.append(a); a.click(); a.remove();
     told.replaceChildren(el("p", { class: "good" }, "Copied. GitHub did not open? ", link("Open it here"), "."));
   } }, "Copy my answers and open GitHub");
-  $("home").replaceChildren(el("h1", {}, `Thank you: ${n} answer${n === 1 ? "" : "s"}`), el("section", { class: "card" }, long ? el("p", {}, "Your answers are too long for the text field of GitHub. Save them as a file, ", link("open GitHub"), " and add the file there.") : [el("div", { class: "row" }, send), el("p", {}, "Paste them into the text field and press Create. The issue is public, with your GitHub name.")], el("p", { class: "soft" }, "They hold what you confirmed and corrected, your remarks, the program you named, and when and how long you read."), told, el("div", { class: "row" }, save, back)));
+  const named = thanks(ok => { send.disabled = save.disabled = !ok; }); named.read();
+  $("home").replaceChildren(el("h1", {}, `Thank you: ${n} answer${n === 1 ? "" : "s"}`), el("section", { class: "card" }, named.node, long ? el("p", {}, "Your answers are too long for the text field of GitHub. Save them as a file, ", link("open GitHub"), " and add the file there.") : [el("div", { class: "row" }, send), el("p", {}, "Paste them into the text field and press Create. The issue itself is public and shows your GitHub account.")], el("p", { class: "soft" }, "They hold what you confirmed and corrected, your remarks, the program you named, and when and how long you read."), told, el("div", { class: "row" }, save, back)));
 }
 if (PUBLIC) { $("stop").textContent = "Finish"; if (PACK.papers.length === 1) $("overview").textContent = "All parts"; }
 $("minus").addEventListener("click", () => { setZoom(zoom - .2); });

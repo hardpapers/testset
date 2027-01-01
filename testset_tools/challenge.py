@@ -113,8 +113,8 @@ def credits(answers, people):
     for p in answers.papers.values():
         items = {x["id"]: x for t in p.items.values() for x in t}
         for c in p.cases:
-            who = c["by"] if names.get(c["by"], {}).get("name") else None
-            x = out.setdefault(who, {"name": names[who]["name"] if who else "People who want no name", **({"program": names[who]["program"]} if who and names[who].get("program") else {}),
+            who = c["by"] if c["by"] in names else None
+            x = out.setdefault(who, {"name": names[who].get("name") or "@" + names[who]["github"] if who and {"name", "github"} & set(names[who]) else "Somebody" if who else "People who want no name", **({"program": names[who]["program"]} if who and names[who].get("program") else {}),
                                      "confirmed": 0, "waiting": 0, "kinds": set()})
             good = status(c, items) == "confirmed"
             x["confirmed" if good else "waiting"] += 1

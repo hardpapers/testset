@@ -1,5 +1,14 @@
 # Changes
 
+## 0.1.3, 1 January 2027
+
+- The page Tools: tools whose authors say what they read and link to their own results. No figure, no ranking. A form to list yours.
+- The page Contributors: people and tools are thanked there, only if they ticked the box "Thank me publicly". The same box is on every form and in the instructions for an AI.
+- The scorer writes the card also as one web page, `card.html`, for your own website.
+- Tabs at the top and an outline at the left of every page.
+- Draft answers for the whole structure of the five papers: also citations, links, equations, notes, page numbers, title, authors and affiliations. One wrong letter in a given answer was corrected (Cossío).
+- One list of the parts of a paper in six groups, `data/parts.json`, and one list of names for the difficulties, `data/difficulties.json`.
+
 ## 0.1.2, 1 January 2027
 
 - A new start page and a new look for all pages.

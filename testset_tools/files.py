@@ -98,6 +98,31 @@ def read_output(path):
     return Output(lines[0], {x["paper"]: x for x in lines[1:]})
 
 
+def check_tools(path):
+    """(problems, number of tools) of the list of tools: one JSON file."""
+    try:
+        value = read_json(Path(path).read_bytes().decode("utf-8"))
+    except ValueError as e:
+        return [f"this is not JSON in UTF-8 ({e})"], 0
+    found = schema.errors(value, load_schema("tools"))
+    if not found:
+        names = [clean.letters(x["name"]) if hasattr(clean, "letters") else x["name"].casefold() for x in value["tools"]]
+        found = [f"{x['name']}: at least one part is needed" for x in value["tools"] if not x["parts"]]
+        found += [f"{x['name']}: listed twice" for i, x in enumerate(value["tools"]) if names[i] in names[:i]]
+    return found, 0 if found else len(value["tools"])
+
+
+def problems_in_contributors(lines):
+    seen, found = set(), []
+    for x in lines:
+        if not ({"name", "github", "program"} & set(x)):
+            found.append(f"{x['id']}: needs a name, a GitHub user name or a tool")
+        if x["id"] in seen:
+            found.append(f"{x['id']}: stands twice")
+        seen.add(x["id"])
+    return found
+
+
 def check_lines(path, name):
     """Problems of form, with the number of the line."""
     rules, found = load_schema(name), []

@@ -141,6 +141,14 @@ class WithProposal(unittest.TestCase):
         self.assertNotIn("remark", t.votes[0])
         self.assertEqual(t.remarks[0]["remark"], "rule 3?")
 
+    def test_thanks_in_the_header_change_nothing(self):
+        lines = unread()
+        plain, named, silent = [self.one("same") for _ in range(3)]
+        named[0]["thanks"] = {"name": "A. Vale", "github": "a-vale"}
+        silent[0]["thanks"] = False
+        self.assertEqual(taken(lines, named)[1], taken(lines, plain)[1])
+        self.assertEqual(taken(lines, silent)[1], taken(lines, plain)[1])
+
     def test_a_correction_is_a_new_revision_with_one_vote(self):
         for placed in (True, False):
             lines = unread()

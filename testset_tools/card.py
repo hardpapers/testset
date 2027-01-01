@@ -1,5 +1,7 @@
 """The card: always the same rows, in the same order; nothing can be taken out."""
+import html
 import random
+import re
 
 from . import VERSION, challenge
 from .files import only_group
@@ -241,7 +243,7 @@ def markdown(card):
         out += [f"**PARTIAL: run {', '.join(card['partial'])} not given. Do not quote single figures.**", ""]
     if card["statuses_counted"] != ["validated"]:
         out += [f"**DRAFT ANSWERS: items with status {', '.join(card['statuses_counted'])} were counted. Not a result.**", ""]
-    out += [f"Edition {card['edition']}, scorer {card['scorer']}, {card['mode']}. Only validated answers count.", "",
+    out += [f"Edition {card['edition']}, scorer {card['scorer']}, {card['mode']}.{'' if card['statuses_counted'] != ['validated'] else ' Only validated answers count.'} Date of the run: {card['stated']['run_date']}.", "",
             "| Stated by the author | |", "|---|---|"]
     names = dict(STATED)
     out += [f"| {names[k]} | {str(x).replace('|', '/')} |" for k, x in card["stated"].items()]
@@ -266,3 +268,45 @@ def markdown(card):
     out += ["", "In brackets: 95 % interval over papers, from 10 papers up. Level 3 has no overall figure and no interval. The groups are never added up.", ""]
     out += FIXED + ["", "Fingerprints (SHA-256):", ""] + [f"- {k}: `{x}`" for k, x in card["fingerprints"].items()]
     return "\n".join(out) + "\n"
+
+
+STYLE = """:root{color-scheme:light dark;--line:#ccd3d8;--soft:#5b656d;--warn:#fff4d6}@media(prefers-color-scheme:dark){:root{--line:#3b444b;--soft:#a5b0b8;--warn:#3a2f10}}
+body{font:16px/1.5 system-ui,sans-serif;max-width:1000px;margin:0 auto;padding:16px 20px 48px}h1{font-size:26px;margin:12px 0}h2{font-size:20px;margin:32px 0 8px}
+p.loud{background:var(--warn);padding:8px 12px;border-radius:6px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:5px 8px;border-bottom:1px solid var(--line)}
+tr.none{color:var(--soft)}li{overflow-wrap:anywhere}"""
+NO_FIGURE = re.compile(r"no such feature|none|not stated|no validated items yet|run \w+ not given")
+
+
+def _inline(text):
+    text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", html.escape(text))
+    return re.sub(r"`([^`]+)`", r"<code>\1</code>", text)
+
+
+def web_page(card):
+    """The card as one page that needs nothing else: for the author's own website. Same rows as card.md."""
+    out, table = [], []
+
+    def close():
+        if table:
+            head, *rows = table
+            cells = [[c.strip() for c in r.strip("|").split("|")] for r in rows[1:]]
+            top = [c.strip() for c in head.strip("|").split("|")]
+            out.append('<div class="scroll"><table><tr>' + "".join(f"<th>{_inline(c)}</th>" for c in top) + "</tr>" + "".join(
+                f'<tr{" class=none" if all(NO_FIGURE.fullmatch(c) for c in r[1:]) else ""}>' + "".join(f"<td>{_inline(c)}</td>" for c in r) + "</tr>" for r in cells) + "</table></div>")
+            table.clear()
+    for line in markdown(card).split("\n"):
+        if line.startswith("|"):
+            table.append(line)
+            continue
+        close()
+        if m := re.match(r"(#+) (.*)", line):
+            out.append(f"<h{len(m[1])}>{_inline(m[2])}</h{len(m[1])}>")
+        elif line.startswith("- "):
+            out.append(f"<ul><li>{_inline(line[2:])}</li></ul>")
+        elif line.strip():
+            out.append(f'<p{" class=loud" if line.startswith("**") else ""}>{_inline(line)}</p>')
+    close()
+    name = html.escape(f"{card['program']} {card['version']}, edition {card['edition']}")
+    return ('<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n'
+            "<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'unsafe-inline'\">\n"
+            f"<title>{name}</title><style>{STYLE}</style></head>\n<body>\n" + "\n".join(out).replace("</ul>\n<ul>", "\n") + "\n</body></html>\n")

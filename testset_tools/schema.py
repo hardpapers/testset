@@ -1,7 +1,7 @@
 """A small JSON Schema checker: only the words that our own schemas use."""
 import re
 
-KNOWN = {"$schema", "$defs", "$ref", "title", "description", "type", "const", "enum", "pattern", "minLength", "minimum",
+KNOWN = {"$schema", "$defs", "$ref", "title", "description", "type", "const", "enum", "pattern", "minLength", "maxLength", "minimum",
          "minItems", "maxItems", "items", "required", "properties", "additionalProperties", "oneOf", "anyOf"}
 TYPES = {
     "object": lambda x: isinstance(x, dict),
@@ -36,6 +36,8 @@ def errors(value, schema, root=None, at=""):
     if isinstance(value, str):
         if len(value) < schema.get("minLength", 0):
             found.append(f"{where} is empty")
+        if len(value) > schema.get("maxLength", len(value)):
+            found.append(f"{where} is longer than {schema['maxLength']} letters")
         if "pattern" in schema and not re.search(schema["pattern"], value):
             found.append(f"{where} does not have the right form ({schema['pattern']}): {value!r}")
     if TYPES["number"](value) and "minimum" in schema and value < schema["minimum"]:

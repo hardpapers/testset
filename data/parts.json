@@ -1,0 +1,141 @@
+{
+ "about": "The parts of a paper, in two levels: one list for the whole website. feature: the name in `features` of a program's output (docs/format.md); two parts may share one. null: the scorer does not know it yet.",
+ "groups": [
+  {
+   "id": "references",
+   "name": "References",
+   "parts": [
+    {
+     "id": "reference_list",
+     "name": "the list of references",
+     "feature": "references"
+    },
+    {
+     "id": "fields",
+     "name": "fields of each reference (authors, title, year)",
+     "feature": "fields"
+    },
+    {
+     "id": "citations",
+     "name": "citations in the text",
+     "feature": "citations"
+    },
+    {
+     "id": "matching",
+     "name": "matching to a library",
+     "feature": "matching"
+    }
+   ]
+  },
+  {
+   "id": "figures",
+   "name": "Figures",
+   "parts": [
+    {
+     "id": "pictures",
+     "name": "the pictures",
+     "feature": null
+    },
+    {
+     "id": "figure_captions",
+     "name": "captions of figures",
+     "feature": "captions"
+    },
+    {
+     "id": "figure_links",
+     "name": "links to figures in the text",
+     "feature": "links"
+    }
+   ]
+  },
+  {
+   "id": "tables",
+   "name": "Tables",
+   "parts": [
+    {
+     "id": "table_places",
+     "name": "where the tables are",
+     "feature": "tables"
+    },
+    {
+     "id": "table_captions",
+     "name": "captions of tables",
+     "feature": "captions"
+    },
+    {
+     "id": "table_links",
+     "name": "links to tables in the text",
+     "feature": "links"
+    },
+    {
+     "id": "table_cells",
+     "name": "contents of the cells",
+     "feature": "tables"
+    }
+   ]
+  },
+  {
+   "id": "equations",
+   "name": "Equations",
+   "parts": [
+    {
+     "id": "numbered_equations",
+     "name": "numbered equations",
+     "feature": "equations"
+    },
+    {
+     "id": "equation_links",
+     "name": "links to equations in the text",
+     "feature": "part_links"
+    }
+   ]
+  },
+  {
+   "id": "structure",
+   "name": "Structure",
+   "parts": [
+    {
+     "id": "outline",
+     "name": "headings",
+     "feature": "outline"
+    },
+    {
+     "id": "section_links",
+     "name": "links to sections",
+     "feature": "part_links"
+    },
+    {
+     "id": "notes",
+     "name": "notes",
+     "feature": "notes"
+    },
+    {
+     "id": "page_labels",
+     "name": "page numbers",
+     "feature": "page_labels"
+    }
+   ]
+  },
+  {
+   "id": "paper",
+   "name": "About the paper",
+   "parts": [
+    {
+     "id": "metadata",
+     "name": "title and metadata",
+     "feature": "metadata"
+    },
+    {
+     "id": "authors",
+     "name": "authors",
+     "feature": "metadata"
+    },
+    {
+     "id": "affiliations",
+     "name": "affiliations",
+     "feature": "affiliations"
+    }
+   ]
+  }
+ ]
+}

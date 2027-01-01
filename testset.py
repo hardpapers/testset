@@ -76,10 +76,16 @@ def check(args):
         found, count = cases.check(args.cases)
         show("\n".join([*found, f"{len(found)} problems. Correct them and run the check again" if found else f"{count} cases, no problem found"]))
         return 1 if found else 0
+    if args.tools:
+        if args.answers or args.votes or args.output or args.library_a or args.library_b:
+            stop(["--tools is checked alone"])
+        found, count = files.check_tools(args.tools)
+        show("\n".join([*found, f"{len(found)} problems" if found else f"{count} tools, no problem found"]))
+        return 1 if found else 0
     named = [(args.answers, "answers"), (args.votes, "votes"), (args.output, "output"), (args.library_a, "library"), (args.library_b, "library")]
     given = [(p, n) for p, n in named if p]
     if not given:
-        stop(["nothing to check: give --cases, or --answers, --votes, --library-a and --library-b, or --output"])
+        stop(["nothing to check: give --cases, --tools, or --answers, --votes, --library-a and --library-b, or --output"])
     found = [x for p, n in given for x in well_formed(p, n)]
     if not found:
         lines = files.read_lines(args.answers) if args.answers else None
@@ -133,12 +139,12 @@ def make_score(args):
     results = {run: score.score(answers, out, accept) for run, out in sorted(outputs.items())}
     made = card.make(answers, results, outputs, stated, prints, accept)
     faults = ["run\tpaper\trow\tfault\tanswer\tgiven", *("\t".join([run, *map(str, f)]) for run, x in results.items() for f in x.faults)]
-    texts = {"card.json": json.dumps(made, ensure_ascii=False, indent=1) + "\n", "card.md": card.markdown(made), "faults.tsv": "\n".join(faults) + "\n"}
+    texts = {"card.json": json.dumps(made, ensure_ascii=False, indent=1) + "\n", "card.md": card.markdown(made), "card.html": card.web_page(made), "faults.tsv": "\n".join(faults) + "\n"}
     to = Path(args.to)
     to.mkdir(parents=True, exist_ok=True)
-    for name, text in texts.items():  # only when all three are made
+    for name, text in texts.items():  # only when all are made
         save(to / name, text)
-    show(f"written: {to / 'card.md'}, card.json, faults.tsv")
+    show(f"written: {to / 'card.html'}, card.md, card.json, faults.tsv")
     return 0
 
 
@@ -226,6 +232,9 @@ def make_credits(args):
     problems = well_formed(args.contributors, "contributors")
     if problems:
         stop(problems)
+    problems = files.problems_in_contributors(files.read_lines(args.contributors))
+    if problems:
+        stop(problems)
     people = challenge.credits(answers, files.read_lines(args.contributors))
     if args.to:
         save(args.to, json.dumps(people, ensure_ascii=False, indent=1) + "\n")
@@ -238,7 +247,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="command", required=True)
     p = sub.add_parser("check", help="check the form and the sense of a file")
-    for name in ("cases", "answers", "votes", "output", "library-a", "library-b"):
+    for name in ("cases", "tools", "answers", "votes", "output", "library-a", "library-b"):
         p.add_argument("--" + name)
     p.set_defaults(do=check)
     p = sub.add_parser("baseline", help="write the output of a baseline")
