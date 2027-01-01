@@ -2,6 +2,14 @@
 
 Which answers changed from one version of the data to the next: `data/changes.jsonl`, explained in [versions](docs/versions.md).
 
+## 0.1.12, 2 January 2027: data 0.5, rules 0.6, scorer 0.6
+
+- The page of each paper is now in six languages.
+- "Report a problem" on the page of each paper: one click takes the answer and its place along. A report changes no answer and does not count as a check.
+- Where a table stands counts only once people have confirmed the place itself, not when they have confirmed its cells.
+- The note of the Chinese paper says exactly what we cover on page 8: of the birth dates only year and month are printed.
+- The results on the page Tools were scored again with this scorer, from the same outputs.
+
 ## 0.1.11, 2 January 2027: the website only, data 0.4 as before
 
 - The site in six languages: English, French, German, Spanish, Italian and Chinese. It follows the language of the browser; the menu with the globe changes it. Looking at a paper and checking it are still in English. Translated by a language model, not yet checked by speakers.

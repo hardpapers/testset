@@ -81,6 +81,20 @@ class Costs(unittest.TestCase):
         c = score.score(answers, self.out).total()
         self.assertEqual((c["tables.required"], c["tables.right"], c["tables.place"], c["cells.required"]), (1, 1, 1, 0))
 
+    def test_cells_settled_before_the_place(self):
+        answers = copy.deepcopy(ANSWERS)
+        del answers.papers["p001"].items["table"][0]["place"]  # nobody has voted on it yet
+        at = {top[0]: n for n, (_, run, _, top, _) in enumerate(card.rows()) if run == "A"}
+        for accept, placed in (("validated",), 0), (score.DRAFTS, 1):
+            result = score.score(answers, self.out, accept)
+            c = result.total()
+            self.assertEqual((c["tables.required"], c["tables.right"], c["tables.placed"]), (1, 1, placed))
+            made = card.make(answers, {"A": result}, {"A": self.out}, {}, {}, accept)
+            rows = next(g["rows"] for g in made["groups"] if g.get("rows") and g["rows"][0]["cells"])
+            place, cells = (next(iter(rows[at[x]]["cells"].values())) for x in ("tables.place", "cells.right"))
+            self.assertEqual(place.get("state"), None if placed else "no validated items yet")
+            self.assertGreater(cells["of"], 0)
+
     def test_shares(self):
         t = {"regions": [[1, 0, 0, 10, 10]]}
         self.assertEqual(more.overlap(t, {"page": 1, "box": [0, 0, 10, 10]}), 1)

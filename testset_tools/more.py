@@ -7,6 +7,7 @@ from collections import Counter
 
 from . import about, clean
 from .pairing import NO_PAGE, best_pairs, nearest_only, real_first, split
+from .status import of_place
 
 SAME = 800000  # similarity 0.80
 FIELDS = ("authors", "title", "year", "container", "volume", "issue", "first_page", "last_page", "publisher")
@@ -475,7 +476,7 @@ class MoreKinds:
         real, got = [Counter(neighbours(t.get("rows", []))) for t in truth], [Counter(neighbours(s.get("rows", []))) for s in shown]
 
         def framed(t):  # the frame may be settled before the cells are
-            return t.get("place", t)["status"] in self.accept
+            return of_place(t) in self.accept
 
         def counts(t):
             return t["verdict"] != "optional" and (t["status"] in self.accept or framed(t))

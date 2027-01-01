@@ -152,7 +152,7 @@ def build(plan, answers, pdfs, dpi=130, key=None):
     pack = {"format": "testset-pack/1", "id": plan["id"], "reader": plan["reader"], "title": plan.get("title"), "papers": papers, "fields": FIELDS, **{k: plan[k] for k in ("back", "look", "work", "public", "only_given") if k in plan}}
     text = json.dumps(pack, ensure_ascii=False).replace("<", "\\u003c")
     page = (HERE / "page" / "reader.html").read_text(encoding="utf-8")
-    for part in ("work.js", "way.js", "pages.js", "divider.js", "tabs.js", "cards.js", "desk.js", "colours.css", "tabs.css", "cards.css", "pages.css"):
+    for part in ("say.js", "work.js", "way.js", "pages.js", "divider.js", "tabs.js", "cards.js", "desk.js", "colours.css", "tabs.css", "cards.css", "pages.css"):
         page = page.replace(f"/*{part.upper()}*/", (HERE / "page" / part).read_text(encoding="utf-8"), 1)
     page = page.replace("<title>Reading page</title>", f"<title>{html.escape(plan.get('title') or 'Reading page')}</title>", 1)
     return page.replace("<!--PACK-->", "\n".join(pictures) + f'\n<script type="application/json" id="pack">{text}</script>', 1)

@@ -41,7 +41,7 @@ The PDFs are the publishers' files, unchanged. The website shows their pages as 
 - Authors: 张永春, 董文利, 孙涛, 高胤宇, 李至柔, 段文豪, 周小明
 - DOI: [10.11728/cjss2024.03.2023-0105](https://doi.org/10.11728/cjss2024.03.2023-0105)
 - Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), read in the PDF: "©The Author(s) 2024. This is an open access article under the CC-BY 4.0 License (https://creativecommons.org/licenses/by/4.0/)"
-- Note: In the pictures on our site, the biographies of two authors on page 8 (portraits, birth dates, e-mail addresses) are covered. That is our change to the picture; the PDF is as published.
+- Note: In the pictures on our site, the biographies of two authors on page 8 (portraits, year and month of birth, e-mail addresses) are covered. That is our change to the picture; the PDF is as published.
 - File: [pdfs/exa005.pdf](pdfs/exa005.pdf), as published, unchanged. SHA-256 `e1ac695677049e5efae7122beae7b4602232f1705ab93634a2b3e77d0e620784`
 - Status: 130 draft answers, 0 checked by a person. Prepared by this test set.
 

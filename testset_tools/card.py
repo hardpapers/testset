@@ -6,6 +6,7 @@ import re
 from . import about, ai, RULES, VERSION, challenge, front
 from .files import only_group
 from .score import GROUPS, WAYS, stated as features_stated
+from .status import of_place
 
 FEWEST_FOR_INTERVAL = 10
 DRAWS = 2000
@@ -132,12 +133,14 @@ def _more_rows(run, words):
 
 
 def _kind(feature, top):
-    """Authors are part of the feature "metadata", but items of their own."""
-    return "authors" if top[0].startswith("authors.") else feature
+    """Authors are part of the feature "metadata", but items of their own; where a table stands is confirmed apart from its cells."""
+    return "authors" if top[0].startswith("authors.") else "table_places" if top == ["tables.place"] else feature
 
 
 def _has_items(answers, feature, accept):
     """Is there any answer of this kind that counts?"""
+    if feature == "table_places":
+        return any(of_place(x) in accept and x["verdict"] == "required" and "regions" in x for p in answers.papers.values() for x in p.items["table"])
     if feature.startswith("metadata"):
         fields = ("title", "doi", None) if feature == "metadata" else about.FIELDS if feature == "metadata_fields" else (feature.split(":")[1],)
         return any(x["status"] in accept and x["verdict"] == "required" and x.get("field") in fields for p in answers.papers.values() for x in p.items["metadata"])
@@ -147,7 +150,7 @@ def _has_items(answers, feature, accept):
                   "equations": ("equation", lambda x: "label" in x), "notes": ("note", lambda x: x["where"] in ("foot", "end")),
                   "authors": ("author", None), "affiliations": ("affiliation", None), "fields": ("fields", None), "figures": ("figure", None),
                   "tables": ("table", None), "table_cells": ("table", lambda x: x.get("rows"))}[feature]
-    return any((x["status"] in accept or feature == "tables" and x.get("place", x)["status"] in accept) and x["verdict"] == "required" and (fits is None or fits(x)) for p in answers.papers.values() for x in p.items[kind])
+    return any((x["status"] in accept or feature == "tables" and of_place(x) in accept) and x["verdict"] == "required" and (fits is None or fits(x)) for p in answers.papers.values() for x in p.items[kind])
 
 
 def _sum(counter, names):

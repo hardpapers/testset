@@ -4,6 +4,11 @@
 THE_TEST_SET = "this test set"  # the giver of what the makers of this set prepared, and of everybody who works on a tool with `test_set` in the list of tools
 
 
+def of_place(table):
+    """Where a table stands is a question of its own: a draft until somebody votes on it, whatever is known about the cells."""
+    return table.get("place", {}).get("status", "draft")
+
+
 def program(x):
     """The listed tool this person works on, in small letters; None if nothing is known: then they are like anybody."""
     name = " ".join(x.get("program", "none").lower().split())

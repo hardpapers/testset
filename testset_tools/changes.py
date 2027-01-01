@@ -4,6 +4,7 @@ The list is made from the two files and never by hand. Only the reason is writte
 import json
 
 from . import clean
+from .status import of_place
 
 BESIDE = ("rev", "status", "place", "source", "note", "kinds", "type", "id", "paper")  # not the answer itself
 RANK = {"draft": 0, "as-read": 0, "disputed": 0, "confirmed": 1, "validated": 2}
@@ -43,7 +44,7 @@ def compare(old, new, part_of=None):
             wrong.append(f"{i}: {', '.join(fields)} changed, but the revision is still {x.get('rev')}")
         if fields:
             out.append({**line, "what": "corrected", "rev": [y.get("rev", 1), x.get("rev", 1)], "fields": fields})
-        for name, s, t in [("status", y, x)] + ([("status of the place", y.get("place", y), x["place"])] if "place" in x else []):
+        for name, s, t in [("status", y, x)] + ([("status of the place", {"status": of_place(y)}, x["place"])] if "place" in x else []):
             s, t = s.get("status"), t.get("status")
             if s != t and not (fields and RANK.get(t, 0) < RANK.get(s, 0)):  # a corrected answer begins again: no news
                 out.append({**line, "what": "confirmed" if RANK.get(t, 0) > RANK.get(s, 0) else "doubted", "rev": [y.get("rev", 1), x.get("rev", 1)], "fields": {name: [s, t]}})

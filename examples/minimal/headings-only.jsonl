@@ -1,4 +1,4 @@
-{"format": "testset-output/1", "edition": "0.4", "run": "A", "mode": "offline", "program": "My program", "version": "1.0", "features": {"references": "no such feature", "matching": "no such feature", "citations": "no such feature", "outline": "run", "captions": "no such feature", "links": "no such feature", "page_labels": "no such feature"}}
+{"format": "testset-output/1", "edition": "0.5", "run": "A", "mode": "offline", "program": "My program", "version": "1.0", "features": {"references": "no such feature", "matching": "no such feature", "citations": "no such feature", "outline": "run", "captions": "no such feature", "links": "no such feature", "page_labels": "no such feature"}}
 {"paper": "exa001", "status": "ok", "outline": [{"title": "Abstract", "level": 1, "page": 1}, {"title": "Funding", "level": 1, "page": 2}, {"title": "References", "level": 1, "page": 2}]}
 {"paper": "exa002", "status": "ok", "outline": [{"title": "1 Introduction", "level": 1, "page": 1}, {"title": "2 Equations of motion", "level": 1, "page": 2}]}
 {"paper": "exa003", "status": "failed", "message": "stopped after 60 seconds"}

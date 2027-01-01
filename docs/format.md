@@ -60,7 +60,7 @@ First a header, then one line for each paper, then the items. Items of one type 
 
 **Nothing is deleted.** An item that turns out to be no reference gets the verdict `none`; it then serves as a look-alike ([the rules](definitions/00-common.md#verdict-is-it-one-or-not)). Then `page`, and the `level` of a heading, may be left out. An author may always lack a page, and a reference or an affiliation while it is a `draft` or `as-read`, or outside the drawn papers.
 
-**Figures and tables.** A `figure` has `regions` (its frame; one on each page), `kind`, `label` and `caption`. A `table` has `regions`, `caption` and `rows`; where it stands may have votes of its own, and then `place` holds their revision and status. Such votes say `"about":"place"`.
+**Figures and tables.** A `figure` has `regions` (its frame; one on each page), `kind`, `label` and `caption`. A `table` has `regions`, `caption` and `rows`; where it stands may have votes of its own, and then `place` holds their revision and status; without it the place is a draft, whatever the status of the cells. Such votes say `"about":"place"`.
 
 **`to_optional`** of a citation or a link: targets that the page does not settle. A program may give them or not. **`unsure`** of `metadata`, `fields` or an affiliation: names of what nobody has asked or the page does not settle ("title", "volume", "city"); it is never judged. A `match` may leave out `A` or `B`: then nobody has asked for that library.
 

@@ -2,7 +2,7 @@
 
 **Edition 1:** tables and their cells are scored, on every paper where such answers are validated. Until a group of papers has one, the card says "no validated items yet". The [caption](captions.md) of a table is scored by itself.
 
-An item is one printed table, joined to its caption. It has a **place** on the page and holds **rows** of **cells**. These are two questions: where the table is, and what it says. Each can be confirmed alone, and a program can do the first without the second (`table_cells`: `no such feature`).
+An item is one printed table, joined to its caption. It has a **place** on the page and holds **rows** of **cells**. These are two questions: where the table is, and what it says. Each can be confirmed alone: until somebody has voted on the place, it is a draft, also if the cells are confirmed. And a program can do the first without the second (`table_cells`: `no such feature`).
 
 **The frame** holds all rows and columns with the head of the table, but not its caption and not the notes under it. A table that goes on on the next page has one frame on each page.
 
