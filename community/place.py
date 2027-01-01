@@ -28,6 +28,20 @@ def cover(pdf, name):
             pdf[n - 1].insert_textbox(fitz.Rect(box) + (0, (box[3] - box[1]) / 2 - 8, 0, 0), words, fontsize=10, align=fitz.TEXT_ALIGN_CENTER)
 
 
+AT = re.compile(r"""[^\s"'<>()\[\],;:⋆*†‡]*[@\uff20][^\s"'<>()\[\],;:⋆*†‡]*""")
+
+
+def mask(words):
+    """E-mail addresses printed on the page: the word keeps its place, not its letters. One cut at the end of a line goes on in the next word."""
+    cut = False
+    for w in words:
+        if cut:
+            w[4], cut = "[e-mail]", False
+        elif AT.search(w[4]):
+            cut = w[4].rstrip()[-1] in ".-@\uff20"
+            w[4] = AT.sub("[e-mail]", w[4])
+
+
 class Pages:
     def __init__(self, path, pages=None):
         self.pdf = fitz.open(path)
@@ -43,6 +57,7 @@ class Pages:
                 self.owner += [(n, len(self.words[n]))] * len(key)
                 self.text += key
                 self.words[n].append([round(v, 1) for v in box] + [w[4].translate(LIGATURES).replace("\u200b", "")])
+            mask(self.words[n])
 
     def to_pdf(self, page, box):
         """A box of the picture (origin top left) in PDF user space."""

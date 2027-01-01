@@ -89,6 +89,17 @@ They are scored **apart**, so that a broken one does not hide behind a good text
 - Several printed DOIs or addresses in one entry are counted one by one.
 - An address is right if it is the printed one, apart from "http://", "https://", "www." and a final "/" or full stop.
 
+## Printed number
+
+The number or label in front of an entry ("17", "[Smi04]") is scored **apart**, on the entries that were read. A wrong number sends every citation of it to the wrong entry, also if the text of the entry is right.
+
+- It is right if it is the printed one, without brackets and full stop: "[17]", "17." and "17" are the same.
+- It never changes whether the reference itself is right.
+- A program gives it as `label`, or leaves it in front of the text.
+- An entry given in its parts: each part may have the number alone or with its letter ("4", "4b").
+- A list printed without numbers is not counted, whatever the program gives.
+- A program that gives no numbers at all has "no such feature" in this row. If it gives some, each one left out is missed.
+
 ## Fields
 
 Authors as printed, in order; year with its letter ("2004a"); title; container (journal, book, conference); volume; issue; first and last page or article number; publisher; type of work.
@@ -132,5 +143,6 @@ Use it when the page does not show where one entry ends and the next begins, whe
 | Two entries glued together | 2 missed, 1 wrong | - |
 | One entry too many | 1 wrong | - |
 | Broken DOI | nothing | 1 wrong |
+| Wrong or missing number | nothing; 1 missed in the row of the numbers | - |
 
 If one piece still has 80 % of the entry, that piece is right and only the other is wrong. The same holds for two glued entries of very unequal length.

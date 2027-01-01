@@ -9,17 +9,24 @@ It needs Python 3.9 or later and nothing else, opens no connection, and gives th
 - `card.html`, the card to publish: one page that needs nothing else, for your own website; it names the data, the rules, the scorer and the date of the run (`run_date` in `info.json`), so that results can be compared later;
 - `card.md`, the same as text; always the same rows;
 - `card.json`, the same for machines, with all counts;
-- `faults.tsv`, every single fault with the answer's identifier, to look at or to contest.
+- `faults.tsv`, every single fault with the answer's identifier, to look at or to contest;
+- `faults.json`, the same to show: for each fault the part, the paper, its language, the page, the answer and its frame, what is printed there and what the program gave. It also names each place that got no right link. `group` says whether something was `missed`, is `wrong`, or was found but is `not exact`. `near`: the program's link fits no answer, this one is beside it.
 
 With a run missing, the card says PARTIAL. Each [group of papers](format.md#groups-of-papers) has its own table, and no figure adds up two groups.
 
 ## Publish your results
 
 1. **Score**: run the command above. In `info.json` at least `{"run_date": "2027-01-31", "link": "https://..."}`: the day, and where your version can be had.
-2. **Put `card.html` on your own website or repository**, and `card.json` beside it.
-3. **Tell us the address** of that page, with the form [Add your tool](../add-tool.html). We list a tool only if the person who asks works on it.
+2. **Send the output file and `info.json`**: a link to both, in the GitHub issue of your tool (the form [Add your tool](../add-tool.html) opens it). We take results only from somebody who works on the tool. Look first that nothing private is in the files: they are published.
+3. **We score it again** and put the output, `info.json` and `card.json` into `data/cards/`, where anybody can repeat it. The page [Tools](../tools.html) shows a few figures of the card and links to the whole card.
 
-We link to your page. We do not copy its figures, check them or order the tools by them. As long as the answers are drafts, every card says "DRAFT ANSWERS ... Not a result".
+Or keep `card.html` on your own website and give us only its address: then we link to it and show no figure.
+
+**Every tool the same way.** All outputs that stand on the page are scored with the same data, the same rules and the same scorer. When one of these changes, all of them are scored again, older versions of a tool too, and the page says so. There is no overall mark, and the order of the tools is the alphabet.
+
+**Provisional.** As long as an answer counts that no person has confirmed, a card says so: "Provisional: scored on draft answers written by an AI; 0 of N confirmed by people." N is the number of answers, and the line goes away by itself when all are confirmed.
+
+**Who ran it.** "Run by its author, not repeated yet": nobody else has run the program and got the same. To score the same output again is no repeat of the run.
 
 The list is [data/tools.json](../data/tools.json); `python3 testset.py check --tools data/tools.json` checks it.
 
@@ -60,6 +67,7 @@ All marks on one badly read entry are taken together: once a mark has shown whic
 |---|---|---|
 | References read correctly | entries paired at 0.80, or given in all their parts | required entries |
 | Shown but not a correct reference | wrong entries: pieces, glued entries, repeated ones, invented ones | shown minus set aside |
+| Printed numbers of the entries right; given but not the printed one | the same number. A wrong number sends citations to the wrong entry | entries read that have a printed number; those of them with a number given |
 | Printed DOIs (addresses) right | the same DOI | DOIs printed in the entries that were read |
 | DOIs (addresses) given that are not the printed ones | broken or added ones | all given in the entries that were read |
 | Works found when present | right marks | works present in that library |
@@ -166,6 +174,14 @@ What the author states; anything left out is printed as "not stated":
 `link`, `released`, `run_date`, `host`, `settings`, `services`, `tuned`, `full_runs`, `draft_model`, `raw_output`, `route`, `limits`.
 
 `ai` says whether the program uses AI to read the paper: `{"uses": "no", "pdf_leaves": "no"}`. `uses` is `no` (fixed rules only), `trained` (a trained model that gives the same answer each time) or `generative` (a language or vision model, whose answer can change); for the last two, `model` gives its name and version. `pdf_leaves` says whether the PDF leaves the user's computer: `yes`, `no` or `choice`. It stands on the card as a fact; no figure depends on it.
+
+## Open question: one citation linked in two pieces
+
+Some PDFs link “Zhang et al.” and “2017” apart, and both lead to the right reference. Today the second link counts as **wrong**: it is one too many. The list of faults says apart that it leads to the right reference.
+
+The other reading: such a second link counts neither right nor wrong, because who clicks on it sees no error.
+
+On the first result we have, today's rule gives 13 wrong of 118 given, the other reading 4 wrong of 109 (118 − 9 = 109); what is right stays the same. The tool of that result would gain by the change, and its author also works on this test set. So it is **not decided by us alone**: if you make a tool that reads citations, please tell us what you think, in an issue of this repository. If the rule changes, the scorer gets a new number and the results of all tools are worked out again. This holds for every change that would favour a tool of somebody who works on this test set.
 
 ## Known limits of the scorer
 

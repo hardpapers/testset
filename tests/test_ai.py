@@ -21,7 +21,7 @@ class Ai(unittest.TestCase):
         self.assertEqual(ai.words(None), ("AI: not stated yet", ""))
 
     def test_the_card_says_it(self):
-        made = {"program": "Alder", "version": "1", "partial": [], "statuses_counted": ["draft"], "edition": "9", "scorer": "0.1", "mode": "offline",
+        made = {"program": "Alder", "version": "1", "partial": [], "statuses_counted": ["draft"], "answers": {"confirmed": 0, "of": 1}, "edition": "9", "scorer": "0.1", "mode": "offline",
                 "stated": {"run_date": "2027-01-31"}, "groups": [], "fingerprints": {"answers": "00"}}
         self.assertIn("AI: not stated yet", card.markdown(made))
         text = card.web_page({**made, "ai": {"uses": "generative", "model": "Elm 5.1", "pdf_leaves": "yes"}})

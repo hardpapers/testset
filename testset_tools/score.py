@@ -15,6 +15,7 @@ MAIN = 80
 GROUPS = ("ordinary", "lookalike", "damaged", "other")
 DRAFTS = ("draft", "confirmed", "validated", "disputed")  # for trials
 COMPARED = ("draft", "confirmed", "validated", "as-read")  # for two outputs of one program; never for a score
+WITH_CAPTION = ("figure", "table", "scheme", "plate", "box", "algorithm", "video", "other")  # what a link may name by kind and number
 WAYS = {"exact": ("same",), "wide": ("same", "version", "book")}
 
 
@@ -25,6 +26,8 @@ class Result:
         self.items = {}    # (paper, row, answer id) -> right, wrong, or unread (hangs on something that was not read)
         self.faults = []   # (paper, row, kind, answer id or "", what the program gave)
         self.texts = []    # for each fault the letters of the whole text, for compare
+        self.things = []   # for each fault the thing in the program's output, if it is one
+        self.numbered = set()  # papers in which the program gives a number with some entry
         self.links = {}    # paper -> how often it gives each link: Counter of (page, words, target)
         self.by_link = {}  # (paper, row, answer id) -> (that link, True if its words are those of the answer)
 
@@ -80,11 +83,12 @@ class _Paper(MoreKinds):
     def complete(self, kind):
         return any(x["of"] == kind and self.wanted(x) for x in self.items["complete"])
 
-    def fault(self, row, kind, item="", shown=""):
+    def fault(self, row, kind, item="", shown="", thing=None):
         if self.quiet:  # other parts need this one; the program itself says that it does not do it
             return
         self.result.faults.append((self.info["id"], row, kind, item, clean.EMAIL.sub("[e-mail]", " ".join(str(shown).split()))[:200]))
         self.result.texts.append(clean.letters(str(shown)))
+        self.result.things.append(thing)
 
     def tick(self, row, item, good):
         """Note what became of one answer. good: True, False, or None if it hangs on something that was not read."""
@@ -214,7 +218,7 @@ class _Paper(MoreKinds):
                 self.bad_ref[shown[j]["id"]] = "invented" if kind == "invented" else "wrong"
             if twins and all(truth[i]["verdict"] == "none" for i in twins):
                 kind = "text that is no reference"  # one more copy of it
-            self.fault("references", kind, of_none[j]["id"] if j in of_none else "", shown[j]["text"])
+            self.fault("references", kind, of_none[j]["id"] if j in of_none else "", shown[j]["text"], shown[j])
         first = {}  # an entry given twice in the same words: which of the two was paired must not matter
         for s in shown:
             if s["id"] in self.true_ref:
@@ -231,6 +235,7 @@ class _Paper(MoreKinds):
                     self.fault("references", "missed", t["id"], t["text"])
         if "references" in self.features:
             self.identifiers(truth, shown, read)
+            self.numbers(truth, shown, read)
 
     def what_is_it(self, j, truth, whole, read, twins):
         """Name the fault of a shown entry without a partner; None if it has to be set aside."""
@@ -279,6 +284,31 @@ class _Paper(MoreKinds):
                 self.tick(row, t["id"], got == printed)
                 for x in sorted(wrong):
                     self.fault(row, "broken or not printed", t["id"], x)
+
+    def numbers(self, truth, shown, read):
+        """The printed number of each entry that was read. It never changes whether the entry itself is right."""
+        found, some = [], any(clean.number(s.get("label") or "") for s in shown)
+        for i, t in enumerate(truth):
+            if not (self.wanted(t) and clean.number(t.get("label", ""))):
+                continue
+            if i not in read:
+                self.tick("reference number", t["id"], None)
+                continue
+            parts = {clean.number(p["part"]) for p in t.get("parts", [])}
+            good = {clean.number(t["label"] + p) for p in ("", *parts)}
+            got = {_number_given(t, shown[j]) for j in read[i]} - parts - {""}  # "(b)" alone is the name of a part
+            some = some or bool(got)
+            self.c["refs.number.required"] += 1
+            self.c["refs.number.right"] += bool(got) and got <= good
+            self.c["refs.number.wrong"] += not got <= good
+            found.append((t, got, good))
+        if not some:
+            return  # a program that gives no numbers has no faults in them
+        self.result.numbered.add(self.info["id"])
+        for t, got, good in found:
+            self.tick("reference number", t["id"], bool(got) and got <= good)
+            if not got or not got <= good:
+                self.fault("reference numbers", "wrong number" if got else "no number", t["id"], ", ".join(sorted(got)))
 
     # matching -------------------------------------------------------------------------------------------------
     def matching(self):
@@ -499,7 +529,7 @@ class _Paper(MoreKinds):
                 self.c["captions.aside"] += 1
             elif t is None or t["verdict"] == "none" and self.counts(t):
                 self.c["captions.wrong"] += 1
-                self.fault("captions", "no caption", "", s["text"])
+                self.fault("captions", "no caption", "", s["text"], s)
             elif not self.wanted(t) or t["kind"] not in in_edition:
                 self.c["captions.aside"] += 1
         if not count:
@@ -513,7 +543,7 @@ class _Paper(MoreKinds):
         if root and any(t["verdict"] == "none" and self.counts(t) and may_be(t, everything[0]) and clean.similarity(root, clean.letters(t["title"])) >= MAIN * 10000 for t in truth):
             self.c["outline.shown"] += 1  # else a top entry made of the title costs nothing
             self.c["outline.wrong"] += 1
-            self.fault("outline", "no heading", "", everything[0]["title"])
+            self.fault("outline", "no heading", "", everything[0]["title"], everything[0])
         edges, likeness = {}, {}
         for i, t in enumerate(truth):
             texts = {clean.letters(x) for x in [t["title"], *t.get("titles", [])]}
@@ -552,7 +582,7 @@ class _Paper(MoreKinds):
                 self.c["outline.aside"] += 1
             elif t is None or t["verdict"] == "none":
                 self.c["outline.wrong"] += 1
-                self.fault("outline", "no heading", "", s["title"])
+                self.fault("outline", "no heading", "", s["title"], s)
 
     def links(self, row, kind):
         """Pairs (place, target), page by page. Targets are the answers' identifiers."""
@@ -673,12 +703,12 @@ class _Paper(MoreKinds):
             self.result.by_link[self.info["id"], name, t["id"]] = (s["page"], clean.letters(s["text"]), x), exact
         else:
             self.c[row + ".wrong"] += 1
-            self.fault(row, "wrong target", "", f"page {s['page']}: {s['text']}")
+            self.fault(row, "wrong target", "", f"page {s['page']}: {s['text']}", s)
 
     def target(self, x, row, page):
         """An output's target as an answer's identifier; aside if it was badly read; None if it is of another kind."""
         if isinstance(x, dict):
-            if row == "links" and x["kind"] in ("figure", "table"):
+            if row == "links" and x["kind"] in WITH_CAPTION:
                 found = [t for t in self.items["caption"] if _same_label(t, x)]
                 found = [t for t in found if t["verdict"] != "none"] or found
             elif row == "part_links" and x["kind"] in ("equation", "section"):
@@ -772,6 +802,14 @@ def _as_list(x):
 
 def _same_number(t, s):
     return "label" in t and clean.number(t["label"]) == clean.number(s.get("label") or clean.label_of(s["text"]))
+
+
+def _number_given(t, s):
+    """The number that a program gives with an entry, apart or in front of the text; a text that begins like a number is none."""
+    if s.get("label"):
+        return clean.number(s["label"])
+    first = clean.number(clean.label_of(s["text"]))
+    return "" if first in {clean.number(clean.label_of(x)) for x in [t["text"], *t.get("texts", []), *(p["text"] for p in t.get("parts", []))]} else first
 
 
 def with_number(mark, refs):

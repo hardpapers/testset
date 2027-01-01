@@ -1,0 +1,18 @@
+{
+ "link": "https://github.com/mjthoraval/Weavero",
+ "run_date": "2027-01-01",
+ "host": "Zotero 11.0.1, Linux",
+ "settings": "as installed",
+ "services": "none; every outside request was refused during the run",
+ "ai": {
+  "uses": "trained",
+  "model": "Zotero's own, for the blocks of a page (block-seg, part of Zotero 11.0.1); Weavero adds fixed rules",
+  "pdf_leaves": "no"
+ },
+ "tuned": "no: no rule of Weavero was written or changed for these six papers before this run",
+ "full_runs": "none before this one. The record of that one run was not changed; the file was written from it again because the format changed (schemes), and the script that writes it was corrected twice after scoring: it had written some links twice and schemes as figures, and the words of the links in \"(1a)-(1c)\" wrongly",
+ "draft_model": "yes: the drafts of the answers were written by the same family of AI (Claude) that helps to develop Weavero",
+ "route": "Each PDF was attached to a Zotero item with its title and authors, opened in Zotero 11.0.1 with Weavero 1.3.18 and no connection to the outside, and the links on every page (Zotero's own and Weavero's), Weavero's reference list and its outline were recorded. A script rewrote the record in this format without reading the answers, and wrote two links on the same words to the same place once.",
+ "limits": "Captions, pictures, tables and equations are not read by this version. The outline of exa004 was not ready when it was recorded: its 5 headings were read afterwards from the same run's structure data with the same version's code. In exa005 the links on [1], [2] and [3,4] open the numbered conclusions of the paper instead of its references; this format has no way to write that, so they are missing here and not counted as wrong.",
+ "released": "2027-01-01"
+}

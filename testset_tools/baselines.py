@@ -3,7 +3,7 @@ from . import clean
 from .files import Output
 
 FEATURES = ("references", "matching", "citations", "outline", "captions", "links", "page_labels",
-            "part_links", "equations", "notes", "metadata", "affiliations", "fields", "figures", "tables", "table_cells")
+            "part_links", "equations", "notes", "metadata", "affiliations", "fields", "figures", "tables", "table_cells", "reference_numbers")
 
 
 def _header(answers, run, name, features):

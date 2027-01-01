@@ -45,8 +45,8 @@ class People(unittest.TestCase):
 class Page(unittest.TestCase):
     def test_the_card_page_needs_nothing_and_runs_nothing(self):
         made = {"program": "<script>x</script>", "version": "1", "partial": [], "statuses_counted": ["draft"], "edition": "9", "scorer": "0.1", "mode": "offline",
-                "stated": {"run_date": "2027-01-31"}, "groups": [], "fingerprints": {"answers": "00"}}
+                "answers": {"confirmed": 2, "of": 9}, "stated": {"run_date": "2027-01-31"}, "groups": [], "fingerprints": {"answers": "00"}}
         text = card.web_page(made)
         self.assertNotIn("<script", text)
-        for part in ("&lt;script&gt;", "Data 9", "scorer 0.1", "2027-01-31", "DRAFT ANSWERS", "default-src 'none'"):
+        for part in ("&lt;script&gt;", "Data 9", "scorer 0.1", "2027-01-31", "PROVISIONAL", "2 of 9 confirmed by people", "default-src 'none'"):
             self.assertIn(part, text)

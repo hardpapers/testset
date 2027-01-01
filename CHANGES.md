@@ -2,6 +2,24 @@
 
 Which answers changed from one version of the data to the next: `data/changes.jsonl`, explained in [versions](docs/versions.md).
 
+## 0.1.7, 1 January 2027: data 0.3, rules 0.4, scorer 0.4
+
+- Results of tools: an author sends the output of the tool, we score it again with the same command, and a few figures stand on the page Tools, with the card and the output behind them. The card is a picture: one bar for each part, the languages beside it, and behind each bar every fault with a piece of the page and a link to its place. The same for every tool, no ranking, no overall mark. With several versions a ring on the bar shows each earlier one.
+- "Provisional": as long as an answer counts that no person has confirmed, every result says so, with how many are confirmed. It ends by itself.
+- The card begins with a few lines: references, citations, headings, links, figures, tables, equations, over all papers and by language. Rows without a figure are folded at the end of the table; none is taken out.
+- The scorer: a link may name a scheme (also a plate, box, algorithm or video) by kind and number: "scheme 1" is not "figure 1".
+- The scorer: the printed number of a reference is scored in a row of its own, with a row for wrong ones. It never changes whether the reference is right. A wrong number sends citations to the wrong entry.
+- Every fault of a scored output stands in `faults.json`, with its place on the page, the printed words and what the program gave.
+- The start page says who made this.
+- The page for checking a paper fills the window, and its address follows the part and the page you look at.
+- One order of the parts of a paper everywhere: about the paper, structure, figures, tables, equations, references.
+- A link can lead to one answer: `papers/exa001.html#exa001-cit-0002` opens the paper there.
+- The pages Papers and Tools can be narrowed by labels: a click shows only these, Alt and a click hides them.
+- The page Contributors: the name of a person and the tool they develop stand apart; the tool leads to its place on the page Tools.
+- E-mail addresses printed in the papers are no longer in the text of our checking pages: "[e-mail]" stands there. The PDFs are unchanged.
+- The start page says in one line what this is, and shows five hard places before and after: what programs often read, and what is printed.
+- The page "Add a tool" says what happens next, what is not listed, and how an entry is changed or removed.
+
 ## 0.1.6, 1 January 2027: data 0.3, rules 0.3, scorer 0.3
 
 - A new page for checking a paper: one tab for each part, the same top bar as every other page, and a switch between looking and checking.

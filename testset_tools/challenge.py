@@ -43,7 +43,7 @@ def _solved(item, results):
                         (fault[3] == item["id"] or not fault[3] and text and (clean.part_of(text, own) or clean.part_of(own, text))):
                     return False
             continue
-        ticks = {row: x for (p, row, i), x in r.items.items() if p == pid and i == item["id"] and not (row in ("heading parent", "equation place") and x == "unread")}
+        ticks = {row: x for (p, row, i), x in r.items.items() if p == pid and i == item["id"] and row != "reference number" and not (row in ("heading parent", "equation place") and x == "unread")}
         if "right" not in ticks.values() or set(ticks.values()) != {"right"}:
             return False
     return True

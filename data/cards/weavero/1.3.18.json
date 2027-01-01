@@ -1,0 +1,5079 @@
+{
+ "card": "testset-card/1",
+ "scorer": "0.4",
+ "rules": "0.4",
+ "edition": "0.3",
+ "self_reported": true,
+ "partial": [
+  "B",
+  "C1",
+  "C2"
+ ],
+ "statuses_counted": [
+  "draft",
+  "confirmed",
+  "validated",
+  "disputed"
+ ],
+ "answers": {
+  "confirmed": 0,
+  "of": 547
+ },
+ "program": "Weavero",
+ "version": "1.3.18",
+ "mode": "offline",
+ "ai": {
+  "uses": "trained",
+  "model": "Zotero's own, for the blocks of a page (block-seg, part of Zotero 11.0.1); Weavero adds fixed rules",
+  "pdf_leaves": "no"
+ },
+ "stated": {
+  "link": "https://github.com/mjthoraval/Weavero",
+  "released": "2027-01-01",
+  "run_date": "2027-01-01",
+  "host": "Zotero 11.0.1, Linux",
+  "settings": "as installed",
+  "services": "none; every outside request was refused during the run",
+  "tuned": "no: no rule of Weavero was written or changed for these six papers before this run",
+  "full_runs": "none before this one. The record of that one run was not changed; the file was written from it again because the format changed (schemes), and the script that writes it was corrected twice after scoring: it had written some links twice and schemes as figures, and the words of the links in \"(1a)-(1c)\" wrongly",
+  "draft_model": "yes: the drafts of the answers were written by the same family of AI (Claude) that helps to develop Weavero",
+  "raw_output": "not stated",
+  "route": "Each PDF was attached to a Zotero item with its title and authors, opened in Zotero 11.0.1 with Weavero 1.3.18 and no connection to the outside, and the links on every page (Zotero's own and Weavero's), Weavero's reference list and its outline were recorded. A script rewrote the record in this format without reading the answers, and wrote two links on the same words to the same place once.",
+  "limits": "Captions, pictures, tables and equations are not read by this version. The outline of exa004 was not ready when it was recorded: its 5 headings were read afterwards from the same run's structure data with the same version's code. In exa005 the links on [1], [2] and [3,4] open the numbered conclusions of the paper instead of its references; this format has no way to write that, so they are missing here and not counted as wrong."
+ },
+ "released": {
+  "before": 0,
+  "after": 6,
+  "of": 6
+ },
+ "groups": [
+  {
+   "id": "papers",
+   "kind": "contributed",
+   "shared": true,
+   "about": "Papers chosen or given because something in them is hard. They are not a sample of anything.",
+   "validated": {
+    "items": 0,
+    "of": 547
+   },
+   "languages": {
+    "Chinese": 1,
+    "English": 4,
+    "Portuguese": 1
+   },
+   "papers": {
+    "All": 6
+   },
+   "failed_papers": {
+    "A": 0
+   },
+   "rows": [
+    {
+     "row": "Title of the paper itself right, as users see it",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "... given but not the printed one",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "DOI of the paper itself right, as users see it",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "... given but not the printed one",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Authors of the paper itself right, as users see it",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "... given but not printed so",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "... in the printed order",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Affiliations found, as users see it",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Shown but no affiliation of an author, as users see it",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "... text right, of the affiliations found",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "... mark right, of the affiliations found",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "... page right, of the affiliations found",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Authors joined to their affiliations, as users see it",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Authors joined to a wrong affiliation, as users see it",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "... left out, author or affiliation not read",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Corresponding authors right, as users see it",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "... given but not the printed one",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Affiliation parts, institutions right, as users see it",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Affiliation parts, departments right, as users see it",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Affiliation parts, city right, as users see it",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Affiliation parts, country right, as users see it",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Affiliation parts given but not printed, as users see it",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Headings found, as users see it",
+     "cells": {
+      "All": {
+       "n": 46,
+       "of": 48,
+       "papers": 6,
+       "percent": 95.8
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "n": 13,
+       "of": 13,
+       "papers": 1,
+       "percent": 100.0
+      },
+      "English": {
+       "n": 32,
+       "of": 34,
+       "papers": 4,
+       "percent": 94.1
+      },
+      "Portuguese": {
+       "n": 1,
+       "of": 1,
+       "papers": 1,
+       "percent": 100.0
+      }
+     }
+    },
+    {
+     "row": "Shown but no heading, as users see it",
+     "cells": {
+      "All": {
+       "n": 2,
+       "of": 48,
+       "papers": 6,
+       "percent": 4.2
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "n": 2,
+       "of": 15,
+       "papers": 1,
+       "percent": 13.3
+      },
+      "English": {
+       "n": 0,
+       "of": 32,
+       "papers": 4,
+       "percent": 0.0
+      },
+      "Portuguese": {
+       "n": 0,
+       "of": 1,
+       "papers": 1,
+       "percent": 0.0
+      }
+     }
+    },
+    {
+     "row": "... page right, of those found",
+     "cells": {
+      "All": {
+       "n": 46,
+       "of": 46,
+       "papers": 6,
+       "percent": 100.0
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "n": 13,
+       "of": 13,
+       "papers": 1,
+       "percent": 100.0
+      },
+      "English": {
+       "n": 32,
+       "of": 32,
+       "papers": 4,
+       "percent": 100.0
+      },
+      "Portuguese": {
+       "n": 1,
+       "of": 1,
+       "papers": 1,
+       "percent": 100.0
+      }
+     }
+    },
+    {
+     "row": "... level right",
+     "cells": {
+      "All": {
+       "n": 36,
+       "of": 46,
+       "papers": 6,
+       "percent": 78.3
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "n": 12,
+       "of": 13,
+       "papers": 1,
+       "percent": 92.3
+      },
+      "English": {
+       "n": 23,
+       "of": 32,
+       "papers": 4,
+       "percent": 71.9
+      },
+      "Portuguese": {
+       "n": 1,
+       "of": 1,
+       "papers": 1,
+       "percent": 100.0
+      }
+     }
+    },
+    {
+     "row": "... parent right",
+     "cells": {
+      "All": {
+       "n": 36,
+       "of": 46,
+       "papers": 6,
+       "percent": 78.3
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "n": 12,
+       "of": 13,
+       "papers": 1,
+       "percent": 92.3
+      },
+      "English": {
+       "n": 23,
+       "of": 32,
+       "papers": 4,
+       "percent": 71.9
+      },
+      "Portuguese": {
+       "n": 1,
+       "of": 1,
+       "papers": 1,
+       "percent": 100.0
+      }
+     }
+    },
+    {
+     "row": "Notes found, as users see it",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Shown but no note, as users see it",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "... mark right, of the notes found",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "... page right, of the notes found",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "... place of the mark in the text right, of the notes found",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Page labels right, as users see it",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Figures found, as users see it",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Shown but no figure, as users see it",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "... frame at least three quarters the same, of those found",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "... number right, of those found",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Captions with number, page and text right, as users see it",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Shown but no caption, as users see it",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Links to figures, schemes and tables right, as users see it",
+     "cells": {
+      "All": {
+       "n": 54,
+       "of": 56,
+       "papers": 5,
+       "percent": 96.4
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "n": 13,
+       "of": 13,
+       "papers": 1,
+       "percent": 100.0
+      },
+      "English": {
+       "n": 41,
+       "of": 43,
+       "papers": 4,
+       "percent": 95.3
+      },
+      "Portuguese": {
+       "n": 0,
+       "of": 0,
+       "papers": 0
+      }
+     }
+    },
+    {
+     "row": "Links to figures, schemes and tables wrong, as users see it",
+     "cells": {
+      "All": {
+       "n": 0,
+       "of": 54,
+       "papers": 5,
+       "percent": 0.0
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "n": 0,
+       "of": 13,
+       "papers": 1,
+       "percent": 0.0
+      },
+      "English": {
+       "n": 0,
+       "of": 41,
+       "papers": 4,
+       "percent": 0.0
+      },
+      "Portuguese": {
+       "n": 0,
+       "of": 0,
+       "papers": 0
+      }
+     }
+    },
+    {
+     "row": "Links left out, caption not read, as users see it",
+     "cells": {
+      "All": {
+       "n": 0,
+       "of": 56,
+       "papers": 5,
+       "percent": 0.0
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "n": 0,
+       "of": 13,
+       "papers": 1,
+       "percent": 0.0
+      },
+      "English": {
+       "n": 0,
+       "of": 43,
+       "papers": 4,
+       "percent": 0.0
+      },
+      "Portuguese": {
+       "n": 0,
+       "of": 0,
+       "papers": 0
+      }
+     }
+    },
+    {
+     "row": "Tables found, as users see it",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Shown but no table, as users see it",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "... place on the page right, where given",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Neighbouring cells right, in tables found, as users see it",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Neighbouring cells wrong, in tables found, as users see it",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Numbered equations found, as users see it",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Shown but not among the numbered equations, as users see it",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "... place on the page right, where given",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Links to equations and sections right, as users see it",
+     "cells": {
+      "All": {
+       "n": 15,
+       "of": 18,
+       "papers": 1,
+       "percent": 83.3
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "n": 0,
+       "of": 0,
+       "papers": 0
+      },
+      "English": {
+       "n": 15,
+       "of": 18,
+       "papers": 1,
+       "percent": 83.3
+      },
+      "Portuguese": {
+       "n": 0,
+       "of": 0,
+       "papers": 0
+      }
+     }
+    },
+    {
+     "row": "Links to equations and sections wrong, as users see it",
+     "cells": {
+      "All": {
+       "n": 0,
+       "of": 15,
+       "papers": 1,
+       "percent": 0.0
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "n": 0,
+       "of": 0,
+       "papers": 0
+      },
+      "English": {
+       "n": 0,
+       "of": 15,
+       "papers": 1,
+       "percent": 0.0
+      },
+      "Portuguese": {
+       "n": 0,
+       "of": 0,
+       "papers": 0
+      }
+     }
+    },
+    {
+     "row": "References read correctly, PDF as published",
+     "cells": {
+      "All": {
+       "n": 75,
+       "of": 88,
+       "papers": 6,
+       "percent": 85.2
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "n": 3,
+       "of": 15,
+       "papers": 1,
+       "percent": 20.0
+      },
+      "English": {
+       "n": 57,
+       "of": 58,
+       "papers": 4,
+       "percent": 98.3
+      },
+      "Portuguese": {
+       "n": 15,
+       "of": 15,
+       "papers": 1,
+       "percent": 100.0
+      }
+     }
+    },
+    {
+     "row": "... at similarity 0.70",
+     "cells": {
+      "All": {
+       "n": 75,
+       "of": 88,
+       "papers": 6,
+       "percent": 85.2
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "n": 3,
+       "of": 15,
+       "papers": 1,
+       "percent": 20.0
+      },
+      "English": {
+       "n": 57,
+       "of": 58,
+       "papers": 4,
+       "percent": 98.3
+      },
+      "Portuguese": {
+       "n": 15,
+       "of": 15,
+       "papers": 1,
+       "percent": 100.0
+      }
+     }
+    },
+    {
+     "row": "... at similarity 0.90",
+     "cells": {
+      "All": {
+       "n": 75,
+       "of": 88,
+       "papers": 6,
+       "percent": 85.2
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "n": 3,
+       "of": 15,
+       "papers": 1,
+       "percent": 20.0
+      },
+      "English": {
+       "n": 57,
+       "of": 58,
+       "papers": 4,
+       "percent": 98.3
+      },
+      "Portuguese": {
+       "n": 15,
+       "of": 15,
+       "papers": 1,
+       "percent": 100.0
+      }
+     }
+    },
+    {
+     "row": "Shown but not a correct reference, PDF as published",
+     "cells": {
+      "All": {
+       "n": 3,
+       "of": 78,
+       "papers": 6,
+       "percent": 3.8
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "n": 0,
+       "of": 3,
+       "papers": 1,
+       "percent": 0.0
+      },
+      "English": {
+       "n": 3,
+       "of": 60,
+       "papers": 4,
+       "percent": 5.0
+      },
+      "Portuguese": {
+       "n": 0,
+       "of": 15,
+       "papers": 1,
+       "percent": 0.0
+      }
+     }
+    },
+    {
+     "row": "Printed DOIs right, on entries read, PDF as published",
+     "cells": {
+      "All": {
+       "n": 18,
+       "of": 18,
+       "papers": 2,
+       "percent": 100.0
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "n": 0,
+       "of": 0,
+       "papers": 0
+      },
+      "English": {
+       "n": 18,
+       "of": 18,
+       "papers": 2,
+       "percent": 100.0
+      },
+      "Portuguese": {
+       "n": 0,
+       "of": 0,
+       "papers": 0
+      }
+     }
+    },
+    {
+     "row": "DOIs given that are not the printed ones, PDF as published",
+     "cells": {
+      "All": {
+       "n": 0,
+       "of": 18,
+       "papers": 2,
+       "percent": 0.0
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "n": 0,
+       "of": 0,
+       "papers": 0
+      },
+      "English": {
+       "n": 0,
+       "of": 18,
+       "papers": 2,
+       "percent": 0.0
+      },
+      "Portuguese": {
+       "n": 0,
+       "of": 0,
+       "papers": 0
+      }
+     }
+    },
+    {
+     "row": "Printed addresses right, on entries read, PDF as published",
+     "cells": {
+      "All": {
+       "n": 1,
+       "of": 1,
+       "papers": 1,
+       "percent": 100.0
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "n": 0,
+       "of": 0,
+       "papers": 0
+      },
+      "English": {
+       "n": 1,
+       "of": 1,
+       "papers": 1,
+       "percent": 100.0
+      },
+      "Portuguese": {
+       "n": 0,
+       "of": 0,
+       "papers": 0
+      }
+     }
+    },
+    {
+     "row": "Addresses given that are not the printed ones, PDF as published",
+     "cells": {
+      "All": {
+       "n": 0,
+       "of": 1,
+       "papers": 1,
+       "percent": 0.0
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "n": 0,
+       "of": 0,
+       "papers": 0
+      },
+      "English": {
+       "n": 0,
+       "of": 1,
+       "papers": 1,
+       "percent": 0.0
+      },
+      "Portuguese": {
+       "n": 0,
+       "of": 0,
+       "papers": 0
+      }
+     }
+    },
+    {
+     "row": "Printed numbers of the entries right, on entries read, PDF as published",
+     "note": "A wrong number sends citations to the wrong entry.",
+     "cells": {
+      "All": {
+       "n": 62,
+       "of": 65,
+       "papers": 5,
+       "percent": 95.4
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "n": 0,
+       "of": 3,
+       "papers": 1,
+       "percent": 0.0
+      },
+      "English": {
+       "n": 47,
+       "of": 47,
+       "papers": 3,
+       "percent": 100.0
+      },
+      "Portuguese": {
+       "n": 15,
+       "of": 15,
+       "papers": 1,
+       "percent": 100.0
+      }
+     }
+    },
+    {
+     "row": "... given but not the printed one",
+     "cells": {
+      "All": {
+       "n": 2,
+       "of": 64,
+       "papers": 5,
+       "percent": 3.1
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "n": 2,
+       "of": 2,
+       "papers": 1,
+       "percent": 100.0
+      },
+      "English": {
+       "n": 0,
+       "of": 47,
+       "papers": 3,
+       "percent": 0.0
+      },
+      "Portuguese": {
+       "n": 0,
+       "of": 15,
+       "papers": 1,
+       "percent": 0.0
+      }
+     }
+    },
+    {
+     "row": "Reference fields, authors right, on entries read, as users see it",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Reference fields, title right, on entries read, as users see it",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Reference fields, year right, on entries read, as users see it",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Reference fields, journal or book right, on entries read, as users see it",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Reference fields, volume right, on entries read, as users see it",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Reference fields, issue right, on entries read, as users see it",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Reference fields, first page right, on entries read, as users see it",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Reference fields, last page right, on entries read, as users see it",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Reference fields, publisher right, on entries read, as users see it",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Reference fields given that are not the printed ones, as users see it",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Citation targets right, as users see it",
+     "cells": {
+      "All": {
+       "n": 105,
+       "of": 113,
+       "papers": 6,
+       "percent": 92.9
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "n": 0,
+       "of": 3,
+       "papers": 1,
+       "percent": 0.0
+      },
+      "English": {
+       "n": 84,
+       "of": 88,
+       "papers": 4,
+       "percent": 95.5
+      },
+      "Portuguese": {
+       "n": 21,
+       "of": 22,
+       "papers": 1,
+       "percent": 95.5
+      }
+     }
+    },
+    {
+     "row": "Citation targets wrong, as users see it",
+     "cells": {
+      "All": {
+       "n": 13,
+       "of": 118,
+       "papers": 5,
+       "percent": 11.0
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "n": 0,
+       "of": 0,
+       "papers": 0
+      },
+      "English": {
+       "n": 11,
+       "of": 95,
+       "papers": 4,
+       "percent": 11.6
+      },
+      "Portuguese": {
+       "n": 2,
+       "of": 23,
+       "papers": 1,
+       "percent": 8.7
+      }
+     }
+    },
+    {
+     "row": "Citation targets left out, entry not read, as users see it",
+     "cells": {
+      "All": {
+       "n": 14,
+       "of": 127,
+       "papers": 6,
+       "percent": 11.0
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "n": 12,
+       "of": 15,
+       "papers": 1,
+       "percent": 80.0
+      },
+      "English": {
+       "n": 2,
+       "of": 90,
+       "papers": 4,
+       "percent": 2.2
+      },
+      "Portuguese": {
+       "n": 0,
+       "of": 22,
+       "papers": 1,
+       "percent": 0.0
+      }
+     }
+    },
+    {
+     "row": "Title of the paper itself right, C1: without bookmarks, links and labels",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "... given but not the printed one",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "DOI of the paper itself right, C1: without bookmarks, links and labels",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "... given but not the printed one",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Authors of the paper itself right, C1: without bookmarks, links and labels",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "... given but not printed so",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "... in the printed order",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Affiliations found, C1: without bookmarks, links and labels",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Shown but no affiliation of an author, C1: without bookmarks, links and labels",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "... text right, of the affiliations found",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "... mark right, of the affiliations found",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "... page right, of the affiliations found",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Authors joined to their affiliations, C1: without bookmarks, links and labels",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Authors joined to a wrong affiliation, C1: without bookmarks, links and labels",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "... left out, author or affiliation not read",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Corresponding authors right, C1: without bookmarks, links and labels",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "... given but not the printed one",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Affiliation parts, institutions right, C1: without bookmarks, links and labels",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Affiliation parts, departments right, C1: without bookmarks, links and labels",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Affiliation parts, city right, C1: without bookmarks, links and labels",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Affiliation parts, country right, C1: without bookmarks, links and labels",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Affiliation parts given but not printed, C1: without bookmarks, links and labels",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Headings found, C1: without bookmarks, links and labels",
+     "cells": {
+      "All": {
+       "state": "run C1 not given"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "run C1 not given"
+      },
+      "English": {
+       "state": "run C1 not given"
+      },
+      "Portuguese": {
+       "state": "run C1 not given"
+      }
+     }
+    },
+    {
+     "row": "Shown but no heading, C1: without bookmarks, links and labels",
+     "cells": {
+      "All": {
+       "state": "run C1 not given"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "run C1 not given"
+      },
+      "English": {
+       "state": "run C1 not given"
+      },
+      "Portuguese": {
+       "state": "run C1 not given"
+      }
+     }
+    },
+    {
+     "row": "... page right, of those found",
+     "cells": {
+      "All": {
+       "state": "run C1 not given"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "run C1 not given"
+      },
+      "English": {
+       "state": "run C1 not given"
+      },
+      "Portuguese": {
+       "state": "run C1 not given"
+      }
+     }
+    },
+    {
+     "row": "... level right",
+     "cells": {
+      "All": {
+       "state": "run C1 not given"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "run C1 not given"
+      },
+      "English": {
+       "state": "run C1 not given"
+      },
+      "Portuguese": {
+       "state": "run C1 not given"
+      }
+     }
+    },
+    {
+     "row": "... parent right",
+     "cells": {
+      "All": {
+       "state": "run C1 not given"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "run C1 not given"
+      },
+      "English": {
+       "state": "run C1 not given"
+      },
+      "Portuguese": {
+       "state": "run C1 not given"
+      }
+     }
+    },
+    {
+     "row": "Notes found, C1: without bookmarks, links and labels",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Shown but no note, C1: without bookmarks, links and labels",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "... mark right, of the notes found",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "... page right, of the notes found",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "... place of the mark in the text right, of the notes found",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Page labels right, C1: without bookmarks, links and labels",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Figures found, C1: without bookmarks, links and labels",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Shown but no figure, C1: without bookmarks, links and labels",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "... frame at least three quarters the same, of those found",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "... number right, of those found",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Captions with number, page and text right, C1: without bookmarks, links and labels",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Shown but no caption, C1: without bookmarks, links and labels",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Links to figures, schemes and tables right, C1: without bookmarks, links and labels",
+     "cells": {
+      "All": {
+       "state": "run C1 not given"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "run C1 not given"
+      },
+      "English": {
+       "state": "run C1 not given"
+      },
+      "Portuguese": {
+       "state": "run C1 not given"
+      }
+     }
+    },
+    {
+     "row": "Links to figures, schemes and tables wrong, C1: without bookmarks, links and labels",
+     "cells": {
+      "All": {
+       "state": "run C1 not given"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "run C1 not given"
+      },
+      "English": {
+       "state": "run C1 not given"
+      },
+      "Portuguese": {
+       "state": "run C1 not given"
+      }
+     }
+    },
+    {
+     "row": "Links left out, caption not read, C1: without bookmarks, links and labels",
+     "cells": {
+      "All": {
+       "state": "run C1 not given"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "run C1 not given"
+      },
+      "English": {
+       "state": "run C1 not given"
+      },
+      "Portuguese": {
+       "state": "run C1 not given"
+      }
+     }
+    },
+    {
+     "row": "Tables found, C1: without bookmarks, links and labels",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Shown but no table, C1: without bookmarks, links and labels",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "... place on the page right, where given",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Neighbouring cells right, in tables found, C1: without bookmarks, links and labels",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Neighbouring cells wrong, in tables found, C1: without bookmarks, links and labels",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Numbered equations found, C1: without bookmarks, links and labels",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Shown but not among the numbered equations, C1: without bookmarks, links and labels",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "... place on the page right, where given",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Links to equations and sections right, C1: without bookmarks, links and labels",
+     "cells": {
+      "All": {
+       "state": "run C1 not given"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "run C1 not given"
+      },
+      "English": {
+       "state": "run C1 not given"
+      },
+      "Portuguese": {
+       "state": "run C1 not given"
+      }
+     }
+    },
+    {
+     "row": "Links to equations and sections wrong, C1: without bookmarks, links and labels",
+     "cells": {
+      "All": {
+       "state": "run C1 not given"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "run C1 not given"
+      },
+      "English": {
+       "state": "run C1 not given"
+      },
+      "Portuguese": {
+       "state": "run C1 not given"
+      }
+     }
+    },
+    {
+     "row": "References read correctly, C1: without bookmarks, links and labels",
+     "cells": {
+      "All": {
+       "state": "run C1 not given"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "run C1 not given"
+      },
+      "English": {
+       "state": "run C1 not given"
+      },
+      "Portuguese": {
+       "state": "run C1 not given"
+      }
+     }
+    },
+    {
+     "row": "... at similarity 0.70",
+     "cells": {
+      "All": {
+       "state": "run C1 not given"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "run C1 not given"
+      },
+      "English": {
+       "state": "run C1 not given"
+      },
+      "Portuguese": {
+       "state": "run C1 not given"
+      }
+     }
+    },
+    {
+     "row": "... at similarity 0.90",
+     "cells": {
+      "All": {
+       "state": "run C1 not given"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "run C1 not given"
+      },
+      "English": {
+       "state": "run C1 not given"
+      },
+      "Portuguese": {
+       "state": "run C1 not given"
+      }
+     }
+    },
+    {
+     "row": "Shown but not a correct reference, C1: without bookmarks, links and labels",
+     "cells": {
+      "All": {
+       "state": "run C1 not given"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "run C1 not given"
+      },
+      "English": {
+       "state": "run C1 not given"
+      },
+      "Portuguese": {
+       "state": "run C1 not given"
+      }
+     }
+    },
+    {
+     "row": "Printed DOIs right, on entries read, C1: without bookmarks, links and labels",
+     "cells": {
+      "All": {
+       "state": "run C1 not given"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "run C1 not given"
+      },
+      "English": {
+       "state": "run C1 not given"
+      },
+      "Portuguese": {
+       "state": "run C1 not given"
+      }
+     }
+    },
+    {
+     "row": "DOIs given that are not the printed ones, C1: without bookmarks, links and labels",
+     "cells": {
+      "All": {
+       "state": "run C1 not given"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "run C1 not given"
+      },
+      "English": {
+       "state": "run C1 not given"
+      },
+      "Portuguese": {
+       "state": "run C1 not given"
+      }
+     }
+    },
+    {
+     "row": "Printed addresses right, on entries read, C1: without bookmarks, links and labels",
+     "cells": {
+      "All": {
+       "state": "run C1 not given"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "run C1 not given"
+      },
+      "English": {
+       "state": "run C1 not given"
+      },
+      "Portuguese": {
+       "state": "run C1 not given"
+      }
+     }
+    },
+    {
+     "row": "Addresses given that are not the printed ones, C1: without bookmarks, links and labels",
+     "cells": {
+      "All": {
+       "state": "run C1 not given"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "run C1 not given"
+      },
+      "English": {
+       "state": "run C1 not given"
+      },
+      "Portuguese": {
+       "state": "run C1 not given"
+      }
+     }
+    },
+    {
+     "row": "Printed numbers of the entries right, on entries read, C1: without bookmarks, links and labels",
+     "cells": {
+      "All": {
+       "state": "run C1 not given"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "run C1 not given"
+      },
+      "English": {
+       "state": "run C1 not given"
+      },
+      "Portuguese": {
+       "state": "run C1 not given"
+      }
+     }
+    },
+    {
+     "row": "... given but not the printed one",
+     "cells": {
+      "All": {
+       "state": "run C1 not given"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "run C1 not given"
+      },
+      "English": {
+       "state": "run C1 not given"
+      },
+      "Portuguese": {
+       "state": "run C1 not given"
+      }
+     }
+    },
+    {
+     "row": "Reference fields, authors right, on entries read, C1: without bookmarks, links and labels",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Reference fields, title right, on entries read, C1: without bookmarks, links and labels",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Reference fields, year right, on entries read, C1: without bookmarks, links and labels",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Reference fields, journal or book right, on entries read, C1: without bookmarks, links and labels",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Reference fields, volume right, on entries read, C1: without bookmarks, links and labels",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Reference fields, issue right, on entries read, C1: without bookmarks, links and labels",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Reference fields, first page right, on entries read, C1: without bookmarks, links and labels",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Reference fields, last page right, on entries read, C1: without bookmarks, links and labels",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Reference fields, publisher right, on entries read, C1: without bookmarks, links and labels",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Reference fields given that are not the printed ones, C1: without bookmarks, links and labels",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Citation targets right, C1: without bookmarks, links and labels",
+     "cells": {
+      "All": {
+       "state": "run C1 not given"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "run C1 not given"
+      },
+      "English": {
+       "state": "run C1 not given"
+      },
+      "Portuguese": {
+       "state": "run C1 not given"
+      }
+     }
+    },
+    {
+     "row": "Citation targets wrong, C1: without bookmarks, links and labels",
+     "cells": {
+      "All": {
+       "state": "run C1 not given"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "run C1 not given"
+      },
+      "English": {
+       "state": "run C1 not given"
+      },
+      "Portuguese": {
+       "state": "run C1 not given"
+      }
+     }
+    },
+    {
+     "row": "Citation targets left out, entry not read, C1: without bookmarks, links and labels",
+     "cells": {
+      "All": {
+       "state": "run C1 not given"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "run C1 not given"
+      },
+      "English": {
+       "state": "run C1 not given"
+      },
+      "Portuguese": {
+       "state": "run C1 not given"
+      }
+     }
+    },
+    {
+     "row": "Title of the paper itself right, C2: also without tags",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "... given but not the printed one",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "DOI of the paper itself right, C2: also without tags",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "... given but not the printed one",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Authors of the paper itself right, C2: also without tags",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "... given but not printed so",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "... in the printed order",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Affiliations found, C2: also without tags",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Shown but no affiliation of an author, C2: also without tags",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "... text right, of the affiliations found",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "... mark right, of the affiliations found",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "... page right, of the affiliations found",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Authors joined to their affiliations, C2: also without tags",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Authors joined to a wrong affiliation, C2: also without tags",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "... left out, author or affiliation not read",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Corresponding authors right, C2: also without tags",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "... given but not the printed one",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Affiliation parts, institutions right, C2: also without tags",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Affiliation parts, departments right, C2: also without tags",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Affiliation parts, city right, C2: also without tags",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Affiliation parts, country right, C2: also without tags",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Affiliation parts given but not printed, C2: also without tags",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Headings found, C2: also without tags",
+     "cells": {
+      "All": {
+       "state": "run C2 not given"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "run C2 not given"
+      },
+      "English": {
+       "state": "run C2 not given"
+      },
+      "Portuguese": {
+       "state": "run C2 not given"
+      }
+     }
+    },
+    {
+     "row": "Shown but no heading, C2: also without tags",
+     "cells": {
+      "All": {
+       "state": "run C2 not given"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "run C2 not given"
+      },
+      "English": {
+       "state": "run C2 not given"
+      },
+      "Portuguese": {
+       "state": "run C2 not given"
+      }
+     }
+    },
+    {
+     "row": "... page right, of those found",
+     "cells": {
+      "All": {
+       "state": "run C2 not given"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "run C2 not given"
+      },
+      "English": {
+       "state": "run C2 not given"
+      },
+      "Portuguese": {
+       "state": "run C2 not given"
+      }
+     }
+    },
+    {
+     "row": "... level right",
+     "cells": {
+      "All": {
+       "state": "run C2 not given"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "run C2 not given"
+      },
+      "English": {
+       "state": "run C2 not given"
+      },
+      "Portuguese": {
+       "state": "run C2 not given"
+      }
+     }
+    },
+    {
+     "row": "... parent right",
+     "cells": {
+      "All": {
+       "state": "run C2 not given"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "run C2 not given"
+      },
+      "English": {
+       "state": "run C2 not given"
+      },
+      "Portuguese": {
+       "state": "run C2 not given"
+      }
+     }
+    },
+    {
+     "row": "Notes found, C2: also without tags",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Shown but no note, C2: also without tags",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "... mark right, of the notes found",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "... page right, of the notes found",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "... place of the mark in the text right, of the notes found",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Page labels right, C2: also without tags",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Figures found, C2: also without tags",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Shown but no figure, C2: also without tags",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "... frame at least three quarters the same, of those found",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "... number right, of those found",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Captions with number, page and text right, C2: also without tags",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Shown but no caption, C2: also without tags",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Links to figures, schemes and tables right, C2: also without tags",
+     "cells": {
+      "All": {
+       "state": "run C2 not given"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "run C2 not given"
+      },
+      "English": {
+       "state": "run C2 not given"
+      },
+      "Portuguese": {
+       "state": "run C2 not given"
+      }
+     }
+    },
+    {
+     "row": "Links to figures, schemes and tables wrong, C2: also without tags",
+     "cells": {
+      "All": {
+       "state": "run C2 not given"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "run C2 not given"
+      },
+      "English": {
+       "state": "run C2 not given"
+      },
+      "Portuguese": {
+       "state": "run C2 not given"
+      }
+     }
+    },
+    {
+     "row": "Links left out, caption not read, C2: also without tags",
+     "cells": {
+      "All": {
+       "state": "run C2 not given"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "run C2 not given"
+      },
+      "English": {
+       "state": "run C2 not given"
+      },
+      "Portuguese": {
+       "state": "run C2 not given"
+      }
+     }
+    },
+    {
+     "row": "Tables found, C2: also without tags",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Shown but no table, C2: also without tags",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "... place on the page right, where given",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Neighbouring cells right, in tables found, C2: also without tags",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Neighbouring cells wrong, in tables found, C2: also without tags",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Numbered equations found, C2: also without tags",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Shown but not among the numbered equations, C2: also without tags",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "... place on the page right, where given",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Links to equations and sections right, C2: also without tags",
+     "cells": {
+      "All": {
+       "state": "run C2 not given"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "run C2 not given"
+      },
+      "English": {
+       "state": "run C2 not given"
+      },
+      "Portuguese": {
+       "state": "run C2 not given"
+      }
+     }
+    },
+    {
+     "row": "Links to equations and sections wrong, C2: also without tags",
+     "cells": {
+      "All": {
+       "state": "run C2 not given"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "run C2 not given"
+      },
+      "English": {
+       "state": "run C2 not given"
+      },
+      "Portuguese": {
+       "state": "run C2 not given"
+      }
+     }
+    },
+    {
+     "row": "References read correctly, C2: also without tags",
+     "cells": {
+      "All": {
+       "state": "run C2 not given"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "run C2 not given"
+      },
+      "English": {
+       "state": "run C2 not given"
+      },
+      "Portuguese": {
+       "state": "run C2 not given"
+      }
+     }
+    },
+    {
+     "row": "... at similarity 0.70",
+     "cells": {
+      "All": {
+       "state": "run C2 not given"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "run C2 not given"
+      },
+      "English": {
+       "state": "run C2 not given"
+      },
+      "Portuguese": {
+       "state": "run C2 not given"
+      }
+     }
+    },
+    {
+     "row": "... at similarity 0.90",
+     "cells": {
+      "All": {
+       "state": "run C2 not given"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "run C2 not given"
+      },
+      "English": {
+       "state": "run C2 not given"
+      },
+      "Portuguese": {
+       "state": "run C2 not given"
+      }
+     }
+    },
+    {
+     "row": "Shown but not a correct reference, C2: also without tags",
+     "cells": {
+      "All": {
+       "state": "run C2 not given"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "run C2 not given"
+      },
+      "English": {
+       "state": "run C2 not given"
+      },
+      "Portuguese": {
+       "state": "run C2 not given"
+      }
+     }
+    },
+    {
+     "row": "Printed DOIs right, on entries read, C2: also without tags",
+     "cells": {
+      "All": {
+       "state": "run C2 not given"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "run C2 not given"
+      },
+      "English": {
+       "state": "run C2 not given"
+      },
+      "Portuguese": {
+       "state": "run C2 not given"
+      }
+     }
+    },
+    {
+     "row": "DOIs given that are not the printed ones, C2: also without tags",
+     "cells": {
+      "All": {
+       "state": "run C2 not given"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "run C2 not given"
+      },
+      "English": {
+       "state": "run C2 not given"
+      },
+      "Portuguese": {
+       "state": "run C2 not given"
+      }
+     }
+    },
+    {
+     "row": "Printed addresses right, on entries read, C2: also without tags",
+     "cells": {
+      "All": {
+       "state": "run C2 not given"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "run C2 not given"
+      },
+      "English": {
+       "state": "run C2 not given"
+      },
+      "Portuguese": {
+       "state": "run C2 not given"
+      }
+     }
+    },
+    {
+     "row": "Addresses given that are not the printed ones, C2: also without tags",
+     "cells": {
+      "All": {
+       "state": "run C2 not given"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "run C2 not given"
+      },
+      "English": {
+       "state": "run C2 not given"
+      },
+      "Portuguese": {
+       "state": "run C2 not given"
+      }
+     }
+    },
+    {
+     "row": "Printed numbers of the entries right, on entries read, C2: also without tags",
+     "cells": {
+      "All": {
+       "state": "run C2 not given"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "run C2 not given"
+      },
+      "English": {
+       "state": "run C2 not given"
+      },
+      "Portuguese": {
+       "state": "run C2 not given"
+      }
+     }
+    },
+    {
+     "row": "... given but not the printed one",
+     "cells": {
+      "All": {
+       "state": "run C2 not given"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "run C2 not given"
+      },
+      "English": {
+       "state": "run C2 not given"
+      },
+      "Portuguese": {
+       "state": "run C2 not given"
+      }
+     }
+    },
+    {
+     "row": "Reference fields, authors right, on entries read, C2: also without tags",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Reference fields, title right, on entries read, C2: also without tags",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Reference fields, year right, on entries read, C2: also without tags",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Reference fields, journal or book right, on entries read, C2: also without tags",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Reference fields, volume right, on entries read, C2: also without tags",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Reference fields, issue right, on entries read, C2: also without tags",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Reference fields, first page right, on entries read, C2: also without tags",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Reference fields, last page right, on entries read, C2: also without tags",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Reference fields, publisher right, on entries read, C2: also without tags",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Reference fields given that are not the printed ones, C2: also without tags",
+     "cells": {
+      "All": {
+       "state": "no such feature"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "no such feature"
+      },
+      "English": {
+       "state": "no such feature"
+      },
+      "Portuguese": {
+       "state": "no such feature"
+      }
+     }
+    },
+    {
+     "row": "Citation targets right, C2: also without tags",
+     "cells": {
+      "All": {
+       "state": "run C2 not given"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "run C2 not given"
+      },
+      "English": {
+       "state": "run C2 not given"
+      },
+      "Portuguese": {
+       "state": "run C2 not given"
+      }
+     }
+    },
+    {
+     "row": "Citation targets wrong, C2: also without tags",
+     "cells": {
+      "All": {
+       "state": "run C2 not given"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "run C2 not given"
+      },
+      "English": {
+       "state": "run C2 not given"
+      },
+      "Portuguese": {
+       "state": "run C2 not given"
+      }
+     }
+    },
+    {
+     "row": "Citation targets left out, entry not read, C2: also without tags",
+     "cells": {
+      "All": {
+       "state": "run C2 not given"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "run C2 not given"
+      },
+      "English": {
+       "state": "run C2 not given"
+      },
+      "Portuguese": {
+       "state": "run C2 not given"
+      }
+     }
+    },
+    {
+     "row": "Works found when present, exact work",
+     "cells": {
+      "All": {
+       "state": "exists, not run"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "exists, not run"
+      },
+      "English": {
+       "state": "exists, not run"
+      },
+      "Portuguese": {
+       "state": "exists, not run"
+      }
+     }
+    },
+    {
+     "row": "Wrong record when present, exact work",
+     "cells": {
+      "All": {
+       "state": "exists, not run"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "exists, not run"
+      },
+      "English": {
+       "state": "exists, not run"
+      },
+      "Portuguese": {
+       "state": "exists, not run"
+      }
+     }
+    },
+    {
+     "row": "False marks when absent, exact work",
+     "cells": {
+      "All": {
+       "state": "exists, not run"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "exists, not run"
+      },
+      "English": {
+       "state": "exists, not run"
+      },
+      "Portuguese": {
+       "state": "exists, not run"
+      }
+     }
+    },
+    {
+     "row": "Look-alikes found when present, exact work",
+     "cells": {
+      "All": {
+       "state": "exists, not run"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "exists, not run"
+      },
+      "English": {
+       "state": "exists, not run"
+      },
+      "Portuguese": {
+       "state": "exists, not run"
+      }
+     }
+    },
+    {
+     "row": "Wrong record for a present look-alike, exact work",
+     "cells": {
+      "All": {
+       "state": "exists, not run"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "exists, not run"
+      },
+      "English": {
+       "state": "exists, not run"
+      },
+      "Portuguese": {
+       "state": "exists, not run"
+      }
+     }
+    },
+    {
+     "row": "False marks on absent look-alikes, exact work",
+     "cells": {
+      "All": {
+       "state": "exists, not run"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "exists, not run"
+      },
+      "English": {
+       "state": "exists, not run"
+      },
+      "Portuguese": {
+       "state": "exists, not run"
+      }
+     }
+    },
+    {
+     "row": "Damaged records found, exact work",
+     "cells": {
+      "All": {
+       "state": "exists, not run"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "exists, not run"
+      },
+      "English": {
+       "state": "exists, not run"
+      },
+      "Portuguese": {
+       "state": "exists, not run"
+      }
+     }
+    },
+    {
+     "row": "Wrong record where a damaged one is right, exact work",
+     "cells": {
+      "All": {
+       "state": "exists, not run"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "exists, not run"
+      },
+      "English": {
+       "state": "exists, not run"
+      },
+      "Portuguese": {
+       "state": "exists, not run"
+      }
+     }
+    },
+    {
+     "row": "False marks on absent works of this kind, exact work",
+     "cells": {
+      "All": {
+       "state": "exists, not run"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "exists, not run"
+      },
+      "English": {
+       "state": "exists, not run"
+      },
+      "Portuguese": {
+       "state": "exists, not run"
+      }
+     }
+    },
+    {
+     "row": "False marks on other absent works, exact work",
+     "cells": {
+      "All": {
+       "state": "exists, not run"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "exists, not run"
+      },
+      "English": {
+       "state": "exists, not run"
+      },
+      "Portuguese": {
+       "state": "exists, not run"
+      }
+     }
+    },
+    {
+     "row": "Works found when present, any version, or the book",
+     "cells": {
+      "All": {
+       "state": "exists, not run"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "exists, not run"
+      },
+      "English": {
+       "state": "exists, not run"
+      },
+      "Portuguese": {
+       "state": "exists, not run"
+      }
+     }
+    },
+    {
+     "row": "Wrong record when present, any version, or the book",
+     "cells": {
+      "All": {
+       "state": "exists, not run"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "exists, not run"
+      },
+      "English": {
+       "state": "exists, not run"
+      },
+      "Portuguese": {
+       "state": "exists, not run"
+      }
+     }
+    },
+    {
+     "row": "False marks when absent, any version, or the book",
+     "cells": {
+      "All": {
+       "state": "exists, not run"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "exists, not run"
+      },
+      "English": {
+       "state": "exists, not run"
+      },
+      "Portuguese": {
+       "state": "exists, not run"
+      }
+     }
+    },
+    {
+     "row": "Look-alikes found when present, any version, or the book",
+     "cells": {
+      "All": {
+       "state": "exists, not run"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "exists, not run"
+      },
+      "English": {
+       "state": "exists, not run"
+      },
+      "Portuguese": {
+       "state": "exists, not run"
+      }
+     }
+    },
+    {
+     "row": "Wrong record for a present look-alike, any version, or the book",
+     "cells": {
+      "All": {
+       "state": "exists, not run"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "exists, not run"
+      },
+      "English": {
+       "state": "exists, not run"
+      },
+      "Portuguese": {
+       "state": "exists, not run"
+      }
+     }
+    },
+    {
+     "row": "False marks on absent look-alikes, any version, or the book",
+     "cells": {
+      "All": {
+       "state": "exists, not run"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "exists, not run"
+      },
+      "English": {
+       "state": "exists, not run"
+      },
+      "Portuguese": {
+       "state": "exists, not run"
+      }
+     }
+    },
+    {
+     "row": "Damaged records found, any version, or the book",
+     "cells": {
+      "All": {
+       "state": "exists, not run"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "exists, not run"
+      },
+      "English": {
+       "state": "exists, not run"
+      },
+      "Portuguese": {
+       "state": "exists, not run"
+      }
+     }
+    },
+    {
+     "row": "Wrong record where a damaged one is right, any version, or the book",
+     "cells": {
+      "All": {
+       "state": "exists, not run"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "exists, not run"
+      },
+      "English": {
+       "state": "exists, not run"
+      },
+      "Portuguese": {
+       "state": "exists, not run"
+      }
+     }
+    },
+    {
+     "row": "False marks on absent works of this kind, any version, or the book",
+     "cells": {
+      "All": {
+       "state": "exists, not run"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "exists, not run"
+      },
+      "English": {
+       "state": "exists, not run"
+      },
+      "Portuguese": {
+       "state": "exists, not run"
+      }
+     }
+    },
+    {
+     "row": "False marks on other absent works, any version, or the book",
+     "cells": {
+      "All": {
+       "state": "exists, not run"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "exists, not run"
+      },
+      "English": {
+       "state": "exists, not run"
+      },
+      "Portuguese": {
+       "state": "exists, not run"
+      }
+     }
+    },
+    {
+     "row": "Marks on another version or a book not labelled as such",
+     "cells": {
+      "All": {
+       "state": "exists, not run"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "exists, not run"
+      },
+      "English": {
+       "state": "exists, not run"
+      },
+      "Portuguese": {
+       "state": "exists, not run"
+      }
+     }
+    },
+    {
+     "row": "Marks on text that is no reference, of all marks",
+     "cells": {
+      "All": {
+       "state": "exists, not run"
+      }
+     },
+     "languages": {
+      "Chinese": {
+       "state": "exists, not run"
+      },
+      "English": {
+       "state": "exists, not run"
+      },
+      "Portuguese": {
+       "state": "exists, not run"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "challenge": {
+  "all": {
+   "percent": 80.0,
+   "givers": 1,
+   "solved": 4,
+   "of": 5
+  },
+  "given_by_others": {
+   "percent": null,
+   "givers": 0,
+   "solved": 0,
+   "of": 0
+  },
+  "left_out": {},
+  "cases": [
+   {
+    "case": "con001-cas-0001",
+    "given_by_this_program": true,
+    "status": "waiting",
+    "outcome": "solved"
+   },
+   {
+    "case": "con001-cas-0002",
+    "given_by_this_program": true,
+    "status": "waiting",
+    "outcome": "solved"
+   },
+   {
+    "case": "con001-cas-0003",
+    "given_by_this_program": true,
+    "status": "waiting",
+    "outcome": "solved"
+   },
+   {
+    "case": "con001-cas-0004",
+    "given_by_this_program": true,
+    "status": "waiting",
+    "outcome": "solved"
+   },
+   {
+    "case": "con001-cas-0005",
+    "given_by_this_program": true,
+    "status": "waiting",
+    "outcome": "not solved"
+   }
+  ]
+ },
+ "fingerprints": {
+  "answers": "39c22fc3c0a74d2168172a9ca41ac1db5347075847c30ba76f18a78c1b2fd9f0",
+  "output A": "a80c483dbb8dc78de01877e4d7d1a7e3869a0aa75c00ff33f547f7cee90132e8"
+ }
+}

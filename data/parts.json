@@ -2,28 +2,49 @@
  "about": "The parts of a paper, in two levels: one list for the whole website. feature: the name in `features` of a program's output (docs/format.md); two parts may share one. null: the scorer does not know it yet.",
  "groups": [
   {
-   "id": "references",
-   "name": "References",
+   "id": "paper",
+   "name": "About the paper",
    "parts": [
     {
-     "id": "reference_list",
-     "name": "the list of references",
-     "feature": "references"
+     "id": "metadata",
+     "name": "title and metadata",
+     "feature": "metadata"
     },
     {
-     "id": "fields",
-     "name": "fields of each reference (authors, title, year)",
-     "feature": "fields"
+     "id": "authors",
+     "name": "authors",
+     "feature": "metadata"
     },
     {
-     "id": "citations",
-     "name": "citations in the text",
-     "feature": "citations"
+     "id": "affiliations",
+     "name": "affiliations",
+     "feature": "affiliations"
+    }
+   ]
+  },
+  {
+   "id": "structure",
+   "name": "Structure",
+   "parts": [
+    {
+     "id": "outline",
+     "name": "headings",
+     "feature": "outline"
     },
     {
-     "id": "matching",
-     "name": "matching to a library",
-     "feature": "matching"
+     "id": "section_links",
+     "name": "links to sections",
+     "feature": "part_links"
+    },
+    {
+     "id": "notes",
+     "name": "notes",
+     "feature": "notes"
+    },
+    {
+     "id": "page_labels",
+     "name": "page numbers",
+     "feature": "page_labels"
     }
    ]
   },
@@ -91,49 +112,28 @@
    ]
   },
   {
-   "id": "structure",
-   "name": "Structure",
+   "id": "references",
+   "name": "References",
    "parts": [
     {
-     "id": "outline",
-     "name": "headings",
-     "feature": "outline"
+     "id": "reference_list",
+     "name": "the list of references",
+     "feature": "references"
     },
     {
-     "id": "section_links",
-     "name": "links to sections",
-     "feature": "part_links"
+     "id": "fields",
+     "name": "fields of each reference (authors, title, year)",
+     "feature": "fields"
     },
     {
-     "id": "notes",
-     "name": "notes",
-     "feature": "notes"
+     "id": "citations",
+     "name": "citations in the text",
+     "feature": "citations"
     },
     {
-     "id": "page_labels",
-     "name": "page numbers",
-     "feature": "page_labels"
-    }
-   ]
-  },
-  {
-   "id": "paper",
-   "name": "About the paper",
-   "parts": [
-    {
-     "id": "metadata",
-     "name": "title and metadata",
-     "feature": "metadata"
-    },
-    {
-     "id": "authors",
-     "name": "authors",
-     "feature": "metadata"
-    },
-    {
-     "id": "affiliations",
-     "name": "affiliations",
-     "feature": "affiliations"
+     "id": "matching",
+     "name": "matching to a library",
+     "feature": "matching"
     }
    ]
   }

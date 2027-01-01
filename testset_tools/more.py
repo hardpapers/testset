@@ -58,7 +58,7 @@ class MoreKinds:
                 self.c["equations.aside"] += 1
             elif t is None or t["verdict"] == "none":
                 self.c["equations.wrong"] += 1
-                self.fault("equations", "no numbered equation", "", (s["page"], s.get("label", "")))
+                self.fault("equations", "no numbered equation", "", (s["page"], s.get("label", "")), s)
 
     def notes(self):
         """Right: the text of the note. Its mark, its page and the page where the mark stands in the text are looked at apart."""
@@ -97,7 +97,7 @@ class MoreKinds:
                 self.c["notes.aside"] += 1
             elif t is None or t["verdict"] == "none":
                 self.c["notes.wrong"] += 1
-                self.fault("notes", "no note", "", s["text"])
+                self.fault("notes", "no note", "", s["text"], s)
 
     def metadata(self):
         """Title, authors and DOI printed in the paper about itself."""
@@ -244,7 +244,7 @@ class MoreKinds:
                 self.c["affiliations.aside"] += 1
             elif t is None or t["verdict"] == "none":
                 self.c["affiliations.wrong"] += 1
-                self.fault("affiliations", "no affiliation of an author", "", s["text"])
+                self.fault("affiliations", "no affiliation of an author", "", s["text"], s)
         self.joined({s: {truth[k]["id"] for k in twins.get(i, {i})} for s, i in means.items()}, {truth[i]["id"] for i in pairs})
 
     def address_parts(self, item, printed, given, unsure):
@@ -366,7 +366,7 @@ class MoreKinds:
             self.c["figures.right"] += good
             self.tick("figure", t["id"], good)
             if not good:
-                self.fault("figures", "missed" if j is None else "frame not right", t["id"], "" if j is None else _where(shown[j], named[j]))
+                self.fault("figures", "missed" if j is None else "frame not right", t["id"], "" if j is None else _where(shown[j], named[j]), None if j is None else shown[j])
                 continue
             self.c["figures.close"] += common[i, j] >= 0.75
             if t.get("label"):
@@ -375,7 +375,7 @@ class MoreKinds:
                 self.c["figures.number"] += number
                 self.tick("figure number", t["id"], number)
                 if not number:
-                    self.fault("figures", "number not right", t["id"], _where(shown[j], named[j]))
+                    self.fault("figures", "number not right", t["id"], _where(shown[j], named[j]), shown[j])
         for j, s in enumerate(shown):
             self.c["figures.shown"] += 1
             t = truth[partner[j]] if j in partner else None
@@ -383,7 +383,7 @@ class MoreKinds:
                 self.c["figures.aside"] += 1
             elif t is None or t["verdict"] == "none":
                 self.c["figures.wrong"] += 1
-                self.fault("figures", "no figure", "", _where(s, named[j]))
+                self.fault("figures", "no figure", "", _where(s, named[j]), s)
 
     def goes_on(self, truth, pairs, s):
         """The second page of a thing that was found on its first."""
@@ -425,7 +425,7 @@ class MoreKinds:
                 self.c["tables.place"] += place >= 0.5
                 self.tick("table place", t["id"], place >= 0.5)
                 if place < 0.5:
-                    self.fault("tables", "place not right", t["id"], _where(shown[pairs[i]]))
+                    self.fault("tables", "place not right", t["id"], _where(shown[pairs[i]]), shown[pairs[i]])
             if i not in pairs:
                 self.fault("tables", "missed", t["id"])
             if "table_cells" not in self.features or t["status"] not in self.accept:
@@ -447,7 +447,7 @@ class MoreKinds:
                 self.c["tables.aside"] += 1
             elif t is None or t["verdict"] == "none":
                 self.c["tables.wrong"] += 1
-                self.fault("tables", "no table", "", (s["page"], s.get("label", "")))
+                self.fault("tables", "no table", "", (s["page"], s.get("label", "")), s)
 
 
 def overlap(t, s):

@@ -137,7 +137,7 @@ class Costs(unittest.TestCase):
         self.paper()["marks"] = [m for m in self.paper()["marks"] if m["ref"] != whole["id"]] + [{"ref": "a", "items": ["FILM2001"]}]
         for link in self.paper()["links"]:
             link["to"] = ["a" if t == whole["id"] else t for t in link["to"]]
-        self.assertMoved(refs__shown=1)
+        self.assertMoved(refs__shown=1, refs__number__right=-1)  # the parts came without the number
         self.paper()["refs"].remove(b)
         got = self.moved()
         self.assertEqual(got["refs.right"], -1)

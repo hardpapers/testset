@@ -10,6 +10,7 @@
 :root { color-scheme: light dark; --page: #f6f5f1; --card: #fff; --ink: #22252a; --soft: #5c636d; --line: #d5d3cb; --main: #1f5f8b; --warn: #8a1c1c; --good: #2c6e3f; --desk: #e4e2da; --on: #e8f1f8; }
 @media (prefers-color-scheme: dark) { :root { --page: #17191c; --card: #212428; --ink: #eceae4; --soft: #a9afb8; --line: #3a3f46; --main: #8cc3ea; --warn: #f0a0a0; --good: #92d3a4; --desk: #101113; --on: #26333d; } }
 * { box-sizing: border-box; }
+html.working { overflow: hidden; } html.working body { position: fixed; inset: 0; display: flex; flex-direction: column; overflow: clip; } html.working body > * { flex: none; } html.working #work { flex: 1 1 0; min-height: 0; }
 body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.5 system-ui, sans-serif; }
 [hidden] { display: none !important; }
 #bar { display: flex; flex-wrap: wrap; gap: .3rem 1rem; align-items: center; padding: .4rem 1rem; border-bottom: 1px solid var(--line); background: var(--card); }
@@ -22,16 +23,16 @@ body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.5 sys
 .public { --on: #e1f1e9; } @media (prefers-color-scheme: dark) { .public { --on: #16342a; } }
 .public #bar { flex-wrap: nowrap; border-bottom: 0; padding: .45rem 1.1rem .1rem; } .public #bar strong { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 1.05rem; } .public #kept { white-space: nowrap; } @media (min-width: 1201px) { .version { display: none; } } @media (max-width: 820px) { .version { display: none; } } .version { font-size: .84rem; margin-left: .5rem; }
 #stop b { margin-left: .4rem; padding: 0 .45rem; border-radius: .6rem; background: var(--card); color: var(--main); font-size: .85rem; } #stop b:empty { display: none; }
-#tabs { display: flex; padding: 0 .6rem; background: var(--card); border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
-#tabs button { flex: 1 1 0; display: flex; align-items: center; gap: .6rem; padding: .3rem .6rem .25rem; border: 0; border-bottom: 3px solid transparent; border-radius: 0; background: none; color: var(--ink); font-weight: 500; text-align: left; line-height: 1.25; }
-#tabs button:hover { background: var(--on); } #tabs [aria-current] { color: var(--main); border-bottom-color: var(--main); font-weight: 600; } #tabs button:focus-visible { outline-offset: -3px; }
+#tabs { display: flex; gap: .4rem; padding: 0 .6rem; background: var(--card); border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
+#tabs button { flex: 1 1 0; display: flex; align-items: center; gap: .6rem; padding: .3rem .6rem .25rem; position: relative; border: 0; border-bottom: 3px solid var(--line); border-radius: 6px 6px 0 0; background: none; color: var(--ink); font-weight: 500; text-align: left; line-height: 1.25; }
+#tabs button:hover { background: var(--on); } #tabs [aria-current] { color: var(--main); background: var(--on); font-weight: 600; } #tabs button:focus-visible { outline-offset: -3px; }
 #tabs small, .kinds small { font-size: .82rem; font-weight: 400; color: var(--soft); } #tabs small { display: block; } #tabs span { white-space: nowrap; }
 .ic { display: inline-flex; align-items: center; justify-content: center; position: relative; flex: none; width: 2.25rem; height: 2.25rem; min-width: 0; padding: 0; border: 0; border-radius: 6px; background: none; color: var(--ink); } .ic:hover:not(:disabled) { background: var(--on); color: var(--main); } .ic .icon { width: 1.5rem; height: 1.5rem; stroke-width: 1.9; } .head .ic .icon { width: 1.7rem; height: 1.7rem; stroke-width: 2.5; } .ic:disabled { opacity: .45; } .withicon { display: inline-flex; align-items: center; gap: .4rem; } .withicon .icon { width: 1.2rem; height: 1.2rem; }
 /* the words of an icon: after a short wait, at once for the keyboard */
 body:not(.sited) [data-tip]::after { content: attr(data-tip); position: absolute; z-index: 20; top: calc(100% + 5px); left: 0; padding: .2rem .55rem; border-radius: 5px; background: var(--ink); color: var(--card); font: 500 .84rem/1.35 system-ui, sans-serif; white-space: nowrap; opacity: 0; visibility: hidden; pointer-events: none; }
 body:not(.sited) .head [data-tip]::after { left: auto; right: 0; } body:not(.sited) [data-tip]:hover::after { opacity: 1; visibility: visible; transition: visibility 0s .5s, opacity .1s .5s; } body:not(.sited) [data-tip]:focus-visible::after { opacity: 1; visibility: visible; }
 .icon { width: 1.6rem; height: 1.6rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.ring { width: 1.75rem; height: 1.75rem; flex: none; fill: none; stroke: var(--line); stroke-width: 4; stroke-linecap: butt; } .ring .d { stroke: var(--main); } .ring path { stroke: var(--main); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+#tabs .fill { position: absolute; left: 0; bottom: -3px; height: 3px; background: var(--main); } #tabs .tick { width: 1.1rem; height: 1.1rem; margin-left: .35rem; vertical-align: -.15rem; stroke-width: 3; color: var(--main); }
 .kinds { flex: none; display: flex; flex-wrap: wrap; gap: .35rem; padding: .2rem 0 .35rem; } .kinds button { padding: .1rem .7rem; border: 1px solid var(--line); border-radius: 1rem; background: none; color: var(--ink); font-size: .9rem; font-weight: 400; } .kinds [aria-current] { border-color: var(--main); background: var(--on); color: var(--main); font-weight: 600; } .kinds small { margin-left: .3rem; }
 #thumbs { overflow-y: auto; scrollbar-width: thin; padding: .5rem .5rem .5rem .7rem; border-right: 1px solid var(--line); min-height: 0; }
 #thumbs button { position: relative; display: block; width: 100%; padding: 0; margin: 0 0 .55rem; border: 1px solid var(--line); border-radius: 4px; background: #fff; overflow: hidden; } #thumbs button[aria-current] { outline: 3px solid var(--main); outline-offset: 0; } #thumbs button:focus-visible { outline: 3px dashed var(--main); }
@@ -45,7 +46,7 @@ h2 { font-size: 1.05rem; margin: 1rem 0 .3rem; }
 p { margin: .4rem 0; }
 .narrow { max-width: 52rem; margin: 0 auto; padding: 1rem; }
 section.card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 1rem; margin: 1rem 0; }
-#work { display: grid; grid-template-columns: 6rem minmax(320px, calc((100% - 6rem - 10px) * var(--split, .55))) 10px minmax(320px, 1fr); height: calc(100vh - var(--above, 3rem)); height: calc(100dvh - var(--above, 3rem)); }
+#work { display: grid; grid-template-columns: 6rem minmax(320px, calc((100% - 6rem - 10px) * var(--split, .55))) 10px minmax(320px, 1fr); }
 #left { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
 #tools { display: flex; flex-wrap: wrap; gap: .4rem .6rem; align-items: center; padding: .35rem .7rem; font-size: .9rem; border-bottom: 1px solid var(--line); }
 #tools { gap: .15rem; } @media (min-width: 821px) { #pages { display: none; } }
@@ -165,7 +166,7 @@ table.cells td, table.cells th { border: 1px solid var(--line); padding: .1rem .
 @media (pointer: coarse) { button, button.small { min-height: 2.75rem; min-width: 2.75rem; } .ic { width: 2.75rem; height: 2.75rem; } body:not(.sited) [data-tip]:hover::after { visibility: hidden; } input[type=text], input[type=number], select, textarea { font-size: 16px; } }
 @media (max-width: 820px) {
   #thumbs:not(.open) { display: none; } #thumbs { position: absolute; z-index: 6; left: 0; right: 0; top: 3rem; background: var(--page); display: flex; gap: .4rem; overflow: auto hidden; padding: .3rem .5rem; border-right: 0; border-bottom: 1px solid var(--line); } #thumbs button { flex: 0 0 2.75rem; min-width: 0; margin: 0; }
-  #tabs { padding: 0 .2rem; } #tabs button { flex: none; gap: .45rem; padding: .3rem .5rem .25rem; } #tabs .icon { width: 1.35rem; } .ring { width: 1.5rem; height: 1.5rem; }
+  #tabs { padding: 0 .2rem; } #tabs button { flex: none; gap: .45rem; padding: .3rem .5rem .25rem; } #tabs .icon { width: 1.35rem; }
   .public #bar { flex-wrap: wrap; padding: .3rem .7rem .2rem; } .public #kept { flex: 1 0 100%; order: 5; font-size: .84rem; }  .public #bar strong { flex: 1 0 100%; max-width: none; font-size: .95rem; } .public .mode { margin-right: auto; }
   #work { display: flex; flex-direction: column; } #work { position: relative; } #left { flex: 0 0 calc(100% * var(--splitv, .32)); position: relative; }
   #right { display: grid; grid-template: "k h" auto "a a" auto "l l" minmax(0, 1fr) "f f" auto / minmax(0, 1fr) auto; } .kinds { grid-area: k; padding: .1rem 0 .2rem; } .kinds small { display: none; } .head { grid-area: h; } .kinds ~ .head h1 { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; } .head:first-child { grid-area: 1 / 1 / 2 / 3; } .about { grid-area: a; } .lines { grid-area: l; align-self: start; max-height: 100%; } .foot { grid-area: f; } .foot .row { margin: .25rem 0; } .top .tabs { display: none !important; } .head h1 { font-size: 1rem; }
@@ -293,7 +294,7 @@ const KINDS = {
 };
 
 /* Six groups on the surface, as on the site (data/parts.json). Captions and links stand under Figures: they are not told apart here. */
-const GROUPS = [["References", ["ref", "fields", "citation"]], ["Figures", ["figure", "caption", "link"]], ["Tables", ["table-place", "table"]], ["Equations", ["equation"]], ["Structure", ["heading", "note", "pagelabel"]], ["About the paper", ["metadata", "author", "affiliation"]]];
+const GROUPS = [["About the paper", ["metadata", "author", "affiliation"], "paper"], ["Structure", ["heading", "note", "pagelabel"], "structure"], ["Figures", ["figure", "caption", "link"], "figures"], ["Tables", ["table-place", "table"], "tables"], ["Equations", ["equation"], "equations"], ["References", ["ref", "fields", "citation"], "references"]];
 const shownName = type => { const n = KINDS[type].shown || KINDS[type].many; return n[0].toUpperCase() + n.slice(1); };
 
 const ICONS = {
@@ -771,19 +772,16 @@ function iconButton(d, tip, go, off = false) { const g = svgEl("svg", { class: "
 /* ---------- where one is: groups, parts, pages ---------- */
 function count(p, kinds) { let done = 0, all = 0; for (const k of kinds) for (const r of rowsOf(p, k)) { all++; if (r.state !== "open") done++; } return [done, all, kinds.some(k => blindNow(p, k) || k.way === "blind" && eachCount(p, k) == null && !k.blind_first)]; }
 const said2 = ([done, all, blind]) => blind ? `${done} so far` : `${done} of ${all}`;
-function ring([done, all], over) {
-  const c = 2 * Math.PI * 11, g = svgEl("svg", { class: "ring", viewBox: "0 0 28 28", "aria-hidden": "true" }); g.append(svgEl("circle", { cx: 14, cy: 14, r: 11 }));
-  if (done) g.append(svgEl("circle", { class: "d", cx: 14, cy: 14, r: 11, "stroke-dasharray": `${over ? c : Math.min(.97, done / all) * c} ${c}`, transform: "rotate(-90 14 14)" }));
-  if (over) g.append(svgEl("path", { d: "M9 14.500l3.500 3.500 7-7.500" }));
-  return g;
-}
-const groupsIn = p => GROUPS.map(([name, types]) => [name, types.flatMap(t => p.kinds.filter(k => k.type === t))]).filter(g => g[1].length);
+const groupsIn = p => GROUPS.map(([name, types, key]) => [name, types.flatMap(t => p.kinds.filter(k => k.type === t)), key]).filter(g => g[1].length);
 const openPart = (p, kinds) => openKind(p, kinds.find(k => !finished(p, k)) || kinds[0]);
+const allDone = () => { const g = svgEl("svg", { class: "icon tick", viewBox: "0 0 24 24", role: "img", "aria-label": "All done" }); g.append(svgEl("path", { d: "M4.500 12.500l5 5L19.500 7" })); return g; };
+/* Answers given on an earlier version whose text changed since: the tab says so, whichever part is open. */
+const again = kinds => kinds.reduce((n, k) => n + k.items.filter(it => S.before[it.id] && !S.done[it.id]).length, 0);
 function tabs() {
   const p = P || (PACK.papers.length === 1 ? PACK.papers[0] : null), box = $("tabs"); box.hidden = !p; if (!p) return;
   const at = document.activeElement && box.contains(document.activeElement) ? [...box.children].indexOf(document.activeElement) : -1, x = box.scrollLeft;
   box.replaceChildren(...groupsIn(p).map(([name, kinds]) => { const n = count(p, kinds), over = kinds.every(k => finished(p, k)), icon = svgEl("svg", { class: "icon", viewBox: "0 0 24 24", "aria-hidden": "true" }); icon.append(svgEl("path", { d: ICONS[name] }));
-    return el("button", { type: "button", "aria-current": P && kinds.includes(K) ? "true" : null, title: kinds.map(k => shownName(k.type)).join(", "), onclick: () => openPart(p, kinds) }, icon, el("span", {}, name, el("small", {}, over ? `${said2(n)}, done` : said2(n))), ring(n, over)); }));
+    return el("button", { type: "button", "aria-current": P && kinds.includes(K) ? "true" : null, title: kinds.map(k => shownName(k.type)).join(", "), onclick: () => openPart(p, kinds) }, icon, el("span", {}, name, over ? allDone() : null, el("small", {}, again(kinds) ? `${said2(n)} · ${again(kinds)} to look again` : n[2] ? said2(n) : `${said2(n)} checked`)), el("i", { class: "fill", style: `width:${over ? 100 : n[0] ? Math.max(2, Math.min(97, 100 * n[0] / n[1])) : 0}%` })); }));
   box.scrollLeft = x; if (at >= 0 && box.children[at]) box.children[at].focus({ preventScroll: true });
   const on = box.querySelector("[aria-current]"); if (on && (on.offsetLeft < box.scrollLeft || on.offsetLeft + on.offsetWidth > box.scrollLeft + box.clientWidth)) box.scrollLeft = on.offsetLeft - 8;
   if (PUBLIC) $("stop").replaceChildren("Send", el("b", {}, waiting() ? String(waiting()) : ""));
@@ -825,6 +823,7 @@ const keyOf = r => r.how === "draft" ? r.item.id : `${r.how}:${r.i}`;
 const SIGN = { ok: "✓", fixed: "✎", mine: "✓", unsure: "?", none: "✕" };
 const STATE = { open: "not looked at yet", ok: "right", fixed: "corrected", mine: "yours", unsure: "cannot tell", none: "taken away" };
 function draw(focus) {
+  follow();
   const kd = KINDS[K.type]; groups = groupsOf(); G = Math.max(0, Math.min(G, groups.length - 1));
   const g = groups[G], open = g.rows.filter(r => r.state === "open"), right = $("right"), blind = g.blind;
   $("where").textContent = (PUBLIC ? "" : `${P.practice ? "Practice" : P.place || P.id} · `) + short(P.title, PUBLIC ? 200 : 60);
@@ -1099,7 +1098,7 @@ function openKind(p, k) {
   const sit = S.sittings.at(-1); if (!sit || sit.end || sit.live !== me) sitDown();
   const other = P !== p; if (card) shut(); card = null; hot = null; P = p; K = k;
   $("home").hidden = true; $("work").hidden = false; $("overview").hidden = $("stop").hidden = false; $("overview").hidden = PACK.papers.length === 1;
-  tabs(); helpLine(); fit();
+  tabs(); helpLine();
   if (other || !$("sheets").firstChild) { zoom = innerWidth < 600 ? 1.9 : 1; drawSheets(); } // on a phone the words must be big enough for a finger
   const half = S.open && S.open.kind === listKey() ? S.open : null;
   groups = groupsOf(); let to = groups.findIndex(g => !groupDone(g));
@@ -1237,7 +1236,7 @@ function thanks(changed) {
   return { read, node: el("div", {}, el("label", { class: "choice" }, box, el("span", {}, "Thank me publicly as:")), more, fault) };
 }
 function finish() {
-  shut(); P = null; K = null; $("work").hidden = true; $("sheets").replaceChildren(); $("overview").hidden = true; $("stop").hidden = true; $("home").hidden = false; $("where").textContent = short(PACK.papers[0].title, 200); helpLine(); tabs(); scrollTo(0, 0);
+  shut(); P = null; K = null; $("work").hidden = true; $("sheets").replaceChildren(); $("overview").hidden = true; $("stop").hidden = true; $("home").hidden = false; $("where").textContent = short(PACK.papers[0].title, 200); helpLine(); tabs(); scrollTo(0, 0); follow("#send");
   const s = S.sittings.at(-1), n = waiting();
   const on = () => resume(), back = el("button", { type: "button", class: "quiet", onclick: on }, "Go on reading"), told = el("div", { role: "status" }), file = opener();
   if (!n) return $("home").replaceChildren(el("h1", {}, anyAnswer() ? "Everything is sent. Thank you." : "No answer yet"), el("p", {}, anyAnswer() ? "You can go on at any time and send what is new." : "Confirm or correct at least one line, then come back here."), el("div", { class: "row" }, back, file.button, file.open), file.note);
@@ -1256,14 +1255,12 @@ function finish() {
 }
 /* One line of help above the paper, until the first answer. */
 function helpLine() {
-  const h = $("help"), was = h.hidden; h.hidden = !(PUBLIC || PRACTICE) || $("work").hidden || anyAnswer();
+  document.documentElement.classList.toggle("working", !$("work").hidden); const h = $("help"); h.hidden = !(PUBLIC || PRACTICE) || $("work").hidden || anyAnswer();
   h.textContent = PRACTICE ? "Practice with invented papers: some lines are wrong on purpose, and here the page tells you at once which. Nothing is counted or sent." : "Nobody has checked these answers yet. One corrected line already helps. Nothing is sent until you press Send.";
-  if (h.hidden !== was) fit();
 }
-const fit = () => document.documentElement.style.setProperty("--above", $("work").getBoundingClientRect().top + scrollY + "px");
 document.body.classList.toggle("public", !!PUBLIC); document.body.classList.toggle("sited", !!document.querySelector(".top")); // on the site its own script shows the tooltips
 { const n = document.querySelector(".top .numbers"); if (n) { const c = n.cloneNode(true); c.className = "version soft"; document.querySelector("#tools .push").before(c); } } // where the bar has no room for the numbers, they stand here
-if (PACK.look) { $("mode").append(el("a", { href: PACK.look }, "Look"), el("span", { "aria-current": "page" }, "Check")); $("mode").hidden = false; }
+if (PACK.look) { $("mode").append(el("a", { href: PACK.look, onclick: e => { const h = here(); e.currentTarget.href = PACK.look + (/^#part/.test(h) ? "" : h.replace(PLACE, "")); } }, "Look"), el("span", { "aria-current": "page" }, "Check")); $("mode").hidden = false; }
 if (PUBLIC) $("stop").textContent = "Send";
 divider($("work"), $("left"), $("right"), "hardpapers-split", { stacked: true, scroller: $("sheets"), after: () => { if (P && K) paint(); } });
 $("pages").addEventListener("click", () => $("pages").setAttribute("aria-expanded", $("thumbs").classList.toggle("open")));
@@ -1279,14 +1276,25 @@ addEventListener("keydown", e => {
   if (key === "arrowdown" || key === "arrowup") { if (!all.length) return; e.preventDefault(); all[Math.max(0, Math.min(all.length - 1, i < 0 ? 0 : i + (key === "arrowdown" ? 1 : -1)))].focus(); }
   else if (key === "a" && !e.repeat) { const b = $("all"); if (b) { e.preventDefault(); b.click(); } }
 });
-addEventListener("resize", fit);
 if (PACK.back && !PACK.look) { const a = $("back"), g = svgEl("svg", { class: "icon", viewBox: "0 0 24 24", "aria-hidden": "true" }); g.append(svgEl("path", { d: "M20 12H4.500M11 5.500L4.500 12l6.500 6.500" })); a.href = PACK.back.href; a.className = "ic"; a.dataset.tip = PACK.back.text || "Back"; a.setAttribute("aria-label", a.dataset.tip); a.append(g); a.hidden = false; }
-/* #exa001-ref-0003 opens that answer, #send the sending. */
+/* The address says where one is: #exa001-ref-0003 the open answer, #part=figures&page=7 a tab and its page, #send the sending. It follows from the first click on. */
+let walked = false; for (const e of ["pointerdown", "keydown"]) addEventListener(e, () => { walked = true; }, { capture: true });
+function here() {
+  if (!P || !K) return ""; if (card && card.row.item) return "#" + card.row.item.id;
+  const g = groups[G] || {}, page = g.page || (g.pages || [])[0] || (g.rows && g.rows[0] && pageOf(g.rows[0])); return "#part=" + groupsIn(P).find(x => x[1].includes(K))[2] + (page ? "&page=" + page : "");
+}
+function follow(hash = here()) { if (walked && PACK.papers.length === 1 && location.hash !== hash) try { history.replaceState(null, "", hash || location.pathname + location.search); } catch { /* the address stays as it is */ } }
+function openAddress(h) {
+  if (h === "send") return finish();
+  const m = /^part=([a-z]+)(?:&page=(\d+))?$/.exec(h); if (!m) return openAt(h);
+  const p = P || PACK.papers[0], g = groupsIn(p).find(x => x[2] === m[1]); if (g) openPart(p, g[1]); if (m[2] && P && P.pictures.some(x => x.page === Number(m[2]))) toPage(Number(m[2]));
+}
+addEventListener("hashchange", () => { if (location.hash.length > 1 && location.hash !== here() && !(card && card.changed())) openAddress(decodeURIComponent(location.hash.slice(1))); });
 function openAt(id) {
   for (const p of PACK.papers) for (const k of p.kinds) if (k.items.some(i => i.id === id)) { openKind(p, k); const n = groups.findIndex(g => g.rows.some(r => r.item && r.item.id === id)); if (n < 0) return; if (card) shut(); turn(n); const r = groups[n].rows.find(r => r.item && r.item.id === id); hot = r; draw(id); return openCard(r); }
 }
 reconcile();
-if (!canKeep || location.hash.length < 2 || !OPEN) home(); else { const h = decodeURIComponent(location.hash.slice(1)); home(); if (h === "send") finish(); else openAt(h); }
+if (!canKeep || location.hash.length < 2 || !OPEN) home(); else { const h = decodeURIComponent(location.hash.slice(1)); home(); openAddress(h); }
 { const c = $("coming"); if (c) c.remove(); } try { sessionStorage.removeItem("hardpapers-again"); } catch { /* this browser keeps nothing */ }
 </script>
 </body>

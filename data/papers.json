@@ -27,11 +27,11 @@
    "difficulties": [
     {
      "id": "unnumbered-list",
-     "name": "list without numbers"
+     "name": "List without numbers"
     },
     {
      "id": "very-short",
-     "name": "very short paper"
+     "name": "Very short paper"
     }
    ],
    "hardest": {
@@ -61,21 +61,21 @@
     }
    },
    "parts": {
-    "reference_list": 10,
-    "citations": 10,
-    "pictures": 1,
-    "figure_captions": 1,
-    "figure_links": 1,
-    "outline": 8,
-    "notes": 2,
-    "page_labels": 2,
     "metadata": 1,
     "authors": 5,
     "affiliations": 3,
-    "group references": 20,
-    "group figures": 3,
+    "outline": 8,
+    "notes": 2,
+    "page_labels": 2,
+    "pictures": 1,
+    "figure_captions": 1,
+    "figure_links": 1,
+    "reference_list": 10,
+    "citations": 10,
+    "group paper": 9,
     "group structure": 12,
-    "group paper": 9
+    "group figures": 3,
+    "group references": 20
    },
    "cases": 0,
    "giver": null,
@@ -111,15 +111,15 @@
    "difficulties": [
     {
      "id": "numbered-equations",
-     "name": "numbered equations"
+     "name": "Numbered equations"
     },
     {
      "id": "split-list",
-     "name": "list over several pages"
+     "name": "List over several pages"
     },
     {
      "id": "stop-inside-title",
-     "name": "full stop in a title"
+     "name": "Full stop in a title"
     }
    ],
    "hardest": {
@@ -150,25 +150,25 @@
     }
    },
    "parts": {
-    "reference_list": 17,
-    "citations": 21,
+    "metadata": 1,
+    "authors": 3,
+    "affiliations": 2,
+    "outline": 14,
+    "section_links": 1,
+    "notes": 3,
+    "page_labels": 6,
     "pictures": 2,
     "figure_captions": 2,
     "figure_links": 3,
     "numbered_equations": 9,
     "equation_links": 19,
-    "outline": 14,
-    "section_links": 1,
-    "notes": 3,
-    "page_labels": 6,
-    "metadata": 1,
-    "authors": 3,
-    "affiliations": 2,
-    "group references": 38,
+    "reference_list": 17,
+    "citations": 21,
+    "group paper": 6,
+    "group structure": 24,
     "group figures": 7,
     "group equations": 28,
-    "group structure": 24,
-    "group paper": 6
+    "group references": 38
    },
    "cases": 0,
    "giver": null,
@@ -204,11 +204,11 @@
    "difficulties": [
     {
      "id": "heading-not-english",
-     "name": "heading not in English"
+     "name": "Heading not in English"
     },
     {
      "id": "very-short",
-     "name": "very short paper"
+     "name": "Very short paper"
     }
    ],
    "hardest": {
@@ -235,17 +235,17 @@
     }
    },
    "parts": {
-    "reference_list": 15,
-    "citations": 17,
-    "outline": 3,
-    "notes": 2,
-    "page_labels": 2,
     "metadata": 1,
     "authors": 3,
     "affiliations": 2,
-    "group references": 32,
+    "outline": 3,
+    "notes": 2,
+    "page_labels": 2,
+    "reference_list": 15,
+    "citations": 17,
+    "group paper": 6,
     "group structure": 7,
-    "group paper": 6
+    "group references": 32
    },
    "cases": 0,
    "giver": null,
@@ -285,19 +285,19 @@
    "difficulties": [
     {
      "id": "several-works-in-one-entry",
-     "name": "several works under one number"
+     "name": "Several works under one number"
     },
     {
      "id": "no-title",
-     "name": "references without titles"
+     "name": "References without titles"
     },
     {
      "id": "split-entry",
-     "name": "split reference"
+     "name": "Split reference"
     },
     {
      "id": "remarks-in-the-list",
-     "name": "remarks in the list"
+     "name": "Remarks in the list"
     }
    ],
    "hardest": {
@@ -328,8 +328,12 @@
     }
    },
    "parts": {
-    "reference_list": 21,
-    "citations": 33,
+    "metadata": 1,
+    "authors": 7,
+    "affiliations": 3,
+    "outline": 9,
+    "notes": 15,
+    "page_labels": 7,
     "pictures": 10,
     "figure_captions": 10,
     "figure_links": 19,
@@ -337,17 +341,13 @@
     "table_captions": 1,
     "table_links": 6,
     "table_cells": 1,
-    "outline": 9,
-    "notes": 15,
-    "page_labels": 7,
-    "metadata": 1,
-    "authors": 7,
-    "affiliations": 3,
-    "group references": 54,
+    "reference_list": 21,
+    "citations": 33,
+    "group paper": 11,
+    "group structure": 31,
     "group figures": 39,
     "group tables": 8,
-    "group structure": 31,
-    "group paper": 11
+    "group references": 54
    },
    "cases": 0,
    "giver": null,
@@ -387,23 +387,23 @@
    "difficulties": [
     {
      "id": "heading-not-english",
-     "name": "heading not in English"
+     "name": "Heading not in English"
     },
     {
      "id": "script-chinese",
-     "name": "in Chinese"
+     "name": "In Chinese"
     },
     {
      "id": "two-scripts-in-entry",
-     "name": "two scripts in one reference"
+     "name": "Two scripts in one reference"
     },
     {
      "id": "split-entry",
-     "name": "split reference"
+     "name": "Split reference"
     },
     {
      "id": "split-list",
-     "name": "list over several pages"
+     "name": "List over several pages"
     }
    ],
    "hardest": {
@@ -435,8 +435,12 @@
     }
    },
    "parts": {
-    "reference_list": 15,
-    "citations": 11,
+    "metadata": 1,
+    "authors": 7,
+    "affiliations": 2,
+    "outline": 20,
+    "notes": 3,
+    "page_labels": 8,
     "pictures": 7,
     "figure_captions": 7,
     "figure_links": 11,
@@ -445,18 +449,14 @@
     "table_links": 2,
     "table_cells": 2,
     "numbered_equations": 8,
-    "outline": 20,
-    "notes": 3,
-    "page_labels": 8,
-    "metadata": 1,
-    "authors": 7,
-    "affiliations": 2,
-    "group references": 26,
+    "reference_list": 15,
+    "citations": 11,
+    "group paper": 10,
+    "group structure": 31,
     "group figures": 25,
     "group tables": 6,
     "group equations": 8,
-    "group structure": 31,
-    "group paper": 10
+    "group references": 26
    },
    "cases": 0,
    "giver": null,
@@ -499,15 +499,15 @@
    "difficulties": [
     {
      "id": "several-works-in-one-entry",
-     "name": "several works under one number"
+     "name": "Several works under one number"
     },
     {
      "id": "split-entry",
-     "name": "split reference"
+     "name": "Split reference"
     },
     {
      "id": "range-mention",
-     "name": "citation range such as [2–5]"
+     "name": "Citation range such as [2–5]"
     }
    ],
    "hardest": {
@@ -538,8 +538,12 @@
     }
    },
    "parts": {
-    "reference_list": 13,
-    "citations": 14,
+    "metadata": 1,
+    "authors": 10,
+    "affiliations": 3,
+    "outline": 13,
+    "notes": 8,
+    "page_labels": 6,
     "pictures": 5,
     "figure_captions": 5,
     "figure_links": 19,
@@ -547,17 +551,13 @@
     "table_captions": 1,
     "table_links": 7,
     "table_cells": 1,
-    "outline": 13,
-    "notes": 8,
-    "page_labels": 6,
-    "metadata": 1,
-    "authors": 10,
-    "affiliations": 3,
-    "group references": 27,
+    "reference_list": 13,
+    "citations": 14,
+    "group paper": 14,
+    "group structure": 27,
     "group figures": 29,
     "group tables": 9,
-    "group structure": 27,
-    "group paper": 14
+    "group references": 27
    },
    "cases": 5,
    "giver": "Test of the AI instructions",
@@ -571,284 +571,305 @@
  ],
  "difficulties": {
   "split-entry": {
-   "label": "split reference",
-   "name": "a reference that goes on in the next column or page",
+   "label": "Split reference",
+   "name": "A reference that goes on in the next column or page",
    "form": true
   },
   "list-starts-low": {
-   "label": "list starts at the foot of a page",
-   "name": "a list of references that begins low on a page, below article text"
+   "label": "List starts at the foot of a page",
+   "name": "A list of references that begins low on a page, below article text"
   },
   "split-list": {
-   "label": "list over several pages",
-   "name": "a list of references that goes on over two or more pages"
+   "label": "List over several pages",
+   "name": "A list of references that goes on over two or more pages"
   },
   "heading-not-english": {
-   "label": "heading not in English",
-   "name": "the heading of the list is in another language, such as Referências"
+   "label": "Heading not in English",
+   "name": "The heading of the list is in another language, such as Referências"
   },
   "heading-unusual": {
-   "label": "unusual heading of the list",
-   "name": "the list has another heading than References, such as “Notes and references”"
+   "label": "Unusual heading of the list",
+   "name": "The list has another heading than References, such as “Notes and references”"
   },
   "list-without-heading": {
-   "label": "list without a heading",
-   "name": "the list of references has no heading at all"
+   "label": "List without a heading",
+   "name": "The list of references has no heading at all"
   },
   "several-lists": {
-   "label": "several lists of references",
-   "name": "more than one list, for example one for each chapter"
+   "label": "Several lists of references",
+   "name": "More than one list, for example one for each chapter"
   },
   "numbers-start-again": {
-   "label": "numbers start again at 1",
-   "name": "the numbers of the references begin again at 1"
+   "label": "Numbers start again at 1",
+   "name": "The numbers of the references begin again at 1"
   },
   "list-in-two-languages": {
-   "label": "one list in two languages",
-   "name": "the same list printed twice, in two languages"
+   "label": "One list in two languages",
+   "name": "The same list printed twice, in two languages"
   },
   "unnumbered-list": {
-   "label": "list without numbers",
-   "name": "only an indent or a gap separates the references",
+   "label": "List without numbers",
+   "name": "Only an indent or a gap separates the references",
    "form": true
   },
   "same-author-year": {
-   "label": "same author and year (2004a, 2004b)",
-   "name": "several references of one author and one year, told apart by a letter"
+   "label": "Same author and year (2004a, 2004b)",
+   "name": "Several references of one author and one year, told apart by a letter"
   },
   "dash-for-author": {
-   "label": "dash for the same author",
-   "name": "a dash stands for the author of the reference above"
+   "label": "Dash for the same author",
+   "name": "A dash stands for the author of the reference above"
   },
   "several-works-in-one-entry": {
-   "label": "several works under one number",
-   "name": "one number holds several works: (a) …; (b) …",
+   "label": "Several works under one number",
+   "name": "One number holds several works: (a) …; (b) …",
    "form": true
   },
   "no-title": {
-   "label": "references without titles",
-   "name": "only journal, volume and page are printed",
+   "label": "References without titles",
+   "name": "Only journal, volume and page are printed",
    "form": true
   },
   "stop-inside-title": {
-   "label": "full stop in a title",
-   "name": "a title that seems to end before it ends"
+   "label": "Full stop in a title",
+   "name": "A title that seems to end before it ends"
   },
   "year-after-authors-bare": {
-   "label": "year after the authors, without brackets",
-   "name": "the year stands bare after the names: “Vale, M. 2004 Slow drops”"
+   "label": "Year after the authors, without brackets",
+   "name": "The year stands bare after the names: “Vale, M. 2004 Slow drops”"
   },
   "year-after-journal": {
-   "label": "year after the journal",
-   "name": "the year stands after the name of the journal"
+   "label": "Year after the journal",
+   "name": "The year stands after the name of the journal"
   },
   "broken-doi": {
    "label": "DOI or web address cut by a line end",
-   "name": "a DOI or a web address that goes on in the next line",
+   "name": "A DOI or a web address that goes on in the next line",
    "form": true
   },
   "own-doi-in-footer": {
-   "label": "the paper’s own DOI near the list",
-   "name": "the paper’s own DOI stands at the edge of a page of the list"
+   "label": "The paper’s own DOI near the list",
+   "name": "The paper’s own DOI stands at the edge of a page of the list"
   },
   "report-thesis-web": {
-   "label": "reports, theses, web pages",
-   "name": "references to reports, theses or web pages"
+   "label": "Reports, theses, web pages",
+   "name": "References to reports, theses or web pages"
   },
   "institution-as-author": {
-   "label": "institution as author",
-   "name": "an institution stands in the place of the author"
+   "label": "Institution as author",
+   "name": "An institution stands in the place of the author"
   },
   "long-author-list": {
-   "label": "very long list of authors",
-   "name": "a reference with very many authors"
+   "label": "Very long list of authors",
+   "name": "A reference with very many authors"
   },
   "two-scripts-in-entry": {
-   "label": "two scripts in one reference",
+   "label": "Two scripts in one reference",
    "name": "Latin and another script in one reference"
   },
   "refs-in-notes": {
-   "label": "references only in footnotes",
-   "name": "the references stand at the foot of the pages; there is no list",
+   "label": "References only in footnotes",
+   "name": "The references stand at the foot of the pages; there is no list",
    "form": true
   },
   "refs-in-notes-and-list": {
-   "label": "references in footnotes and in a list",
-   "name": "both footnotes and a list hold references"
+   "label": "References in footnotes and in a list",
+   "name": "Both footnotes and a list hold references"
   },
   "several-works-in-one-note": {
-   "label": "several works in one footnote",
-   "name": "one footnote holds several works"
+   "label": "Several works in one footnote",
+   "name": "One footnote holds several works"
   },
   "ibid": {
    "label": "“ibid.” in footnotes",
-   "name": "a footnote points back with “ibid.” or a short form"
+   "name": "A footnote points back with “ibid.” or a short form"
   },
   "how-to-cite-box": {
-   "label": "looks like a reference and is none",
-   "name": "for example a box “How to cite this article”",
+   "label": "Looks like a reference and is none",
+   "name": "For example a box “How to cite this article”",
    "form": true
   },
   "remarks-in-the-list": {
-   "label": "remarks in the list",
-   "name": "remarks that stand in the list and are no references"
+   "label": "Remarks in the list",
+   "name": "Remarks that stand in the list and are no references"
   },
   "headings-without-numbers": {
-   "label": "headings without numbers",
-   "name": "the headings of the paper carry no numbers"
+   "label": "Headings without numbers",
+   "name": "The headings of the paper carry no numbers"
   },
   "heading-of-two-lines": {
-   "label": "heading over two lines",
-   "name": "a heading that goes on in a second line",
+   "label": "Heading over two lines",
+   "name": "A heading that goes on in a second line",
    "form": true
   },
   "run-in-heading": {
-   "label": "heading inside a paragraph",
-   "name": "a heading at the start of a paragraph, in the same line as the text"
+   "label": "Heading inside a paragraph",
+   "name": "A heading at the start of a paragraph, in the same line as the text"
   },
   "range-mention": {
-   "label": "citation range such as [2–5]",
-   "name": "one mention that means several: “[2–5]”, “Figs. 2 and 3”",
+   "label": "Citation range such as [2–5]",
+   "name": "One mention that means several: “[2–5]”, “Figs. 2 and 3”",
    "form": true
   },
   "figure-of-another-paper": {
-   "label": "figure of another paper",
+   "label": "Figure of another paper",
    "name": "“Fig. 3 of Vale (1998)” is not a figure of this paper"
   },
   "numbered-equations": {
-   "label": "numbered equations",
-   "name": "equations with a number at the end of the line"
+   "label": "Numbered equations",
+   "name": "Equations with a number at the end of the line"
   },
   "footnotes": {
-   "label": "footnotes",
-   "name": "small print with marks at the foot of the pages"
+   "label": "Footnotes",
+   "name": "Small print with marks at the foot of the pages"
   },
   "scan": {
-   "label": "old scan",
-   "name": "the pages are pictures, with faulty hidden text or none",
+   "label": "Old scan",
+   "name": "The pages are pictures, with faulty hidden text or none",
    "form": true
   },
   "script": {
-   "label": "another language or script",
-   "name": "a paper in another language or script than English",
+   "label": "Another language or script",
+   "name": "A paper in another language or script than English",
    "group": "script-",
    "form": true
   },
   "script-russian": {
-   "label": "in Russian",
-   "name": "the text is in Russian"
+   "label": "In Russian",
+   "name": "The text is in Russian"
   },
   "script-ukrainian": {
-   "label": "in Ukrainian",
-   "name": "the text is in Ukrainian"
+   "label": "In Ukrainian",
+   "name": "The text is in Ukrainian"
   },
   "script-chinese": {
-   "label": "in Chinese",
-   "name": "the text is in Chinese"
+   "label": "In Chinese",
+   "name": "The text is in Chinese"
   },
   "script-japanese": {
-   "label": "in Japanese",
-   "name": "the text is in Japanese"
+   "label": "In Japanese",
+   "name": "The text is in Japanese"
   },
   "script-korean": {
-   "label": "in Korean",
-   "name": "the text is in Korean"
+   "label": "In Korean",
+   "name": "The text is in Korean"
   },
   "script-arabic": {
-   "label": "in Arabic script",
-   "name": "the text is in Arabic script"
+   "label": "In Arabic script",
+   "name": "The text is in Arabic script"
   },
   "long-document": {
-   "label": "very long document",
+   "label": "Very long document",
    "name": "100 references or more, or a book with several lists"
   },
   "very-short": {
-   "label": "very short paper",
-   "name": "at most two pages"
+   "label": "Very short paper",
+   "name": "At most two pages"
   },
   "affiliations": {
-   "label": "authors and their addresses",
-   "name": "it is hard to see which address belongs to which author",
+   "label": "Authors and their addresses",
+   "name": "It is hard to see which address belongs to which author",
    "group": "aff-",
    "form": true
   },
   "aff-marks-numbers": {
-   "label": "addresses marked with numbers",
-   "name": "numbers join the authors to their addresses"
+   "label": "Addresses marked with numbers",
+   "name": "Numbers join the authors to their addresses"
   },
   "aff-marks-letters": {
-   "label": "addresses marked with letters",
-   "name": "letters join the authors to their addresses"
+   "label": "Addresses marked with letters",
+   "name": "Letters join the authors to their addresses"
   },
   "aff-marks-signs": {
-   "label": "addresses marked with signs",
-   "name": "signs such as * and † join the authors to their addresses"
+   "label": "Addresses marked with signs",
+   "name": "Signs such as * and † join the authors to their addresses"
   },
   "aff-marks-not-raised": {
-   "label": "address marks in normal size",
-   "name": "the marks of the addresses are not raised, so they look like text"
+   "label": "Address marks in normal size",
+   "name": "The marks of the addresses are not raised, so they look like text"
   },
   "aff-no-marks": {
-   "label": "addresses without marks",
-   "name": "no marks: one address for all, or one under each author"
+   "label": "Addresses without marks",
+   "name": "No marks: one address for all, or one under each author"
   },
   "aff-under-each-author": {
-   "label": "an address under each author",
-   "name": "each author is followed by the address"
+   "label": "An address under each author",
+   "name": "Each author is followed by the address"
   },
   "aff-several-marks": {
-   "label": "author with several addresses",
-   "name": "one author has two marks or more"
+   "label": "Author with several addresses",
+   "name": "One author has two marks or more"
   },
   "aff-in-footnote": {
-   "label": "addresses in a footnote",
-   "name": "the addresses of the authors stand in a footnote"
+   "label": "Addresses in a footnote",
+   "name": "The addresses of the authors stand in a footnote"
   },
   "aff-at-end": {
-   "label": "addresses at the end of the paper",
-   "name": "the addresses of the authors stand at the end"
+   "label": "Addresses at the end of the paper",
+   "name": "The addresses of the authors stand at the end"
   },
   "aff-on-later-page": {
-   "label": "addresses after a cover page",
-   "name": "the addresses of the authors stand on a later page"
+   "label": "Addresses after a cover page",
+   "name": "The addresses of the authors stand on a later page"
   },
   "aff-joint-unit": {
-   "label": "two institutions in one address",
-   "name": "one address names two institutions"
+   "label": "Two institutions in one address",
+   "name": "One address names two institutions"
   },
   "aff-collaboration": {
-   "label": "very many addresses",
-   "name": "a collaboration with 15 addresses or more"
+   "label": "Very many addresses",
+   "name": "A collaboration with 15 addresses or more"
   },
   "aff-broken-lines": {
-   "label": "address broken over lines",
-   "name": "an address that is cut by line ends"
+   "label": "Address broken over lines",
+   "name": "An address that is cut by line ends"
   }
  },
  "parts": [
   {
-   "id": "references",
-   "name": "References",
+   "id": "paper",
+   "name": "About the paper",
    "parts": [
     {
-     "id": "reference_list",
-     "name": "the list of references",
-     "feature": "references"
+     "id": "metadata",
+     "name": "Title and metadata",
+     "feature": "metadata"
     },
     {
-     "id": "fields",
-     "name": "fields of each reference (authors, title, year)",
-     "feature": "fields"
+     "id": "authors",
+     "name": "Authors",
+     "feature": "metadata"
     },
     {
-     "id": "citations",
-     "name": "citations in the text",
-     "feature": "citations"
+     "id": "affiliations",
+     "name": "Affiliations",
+     "feature": "affiliations"
+    }
+   ]
+  },
+  {
+   "id": "structure",
+   "name": "Structure",
+   "parts": [
+    {
+     "id": "outline",
+     "name": "Headings",
+     "feature": "outline"
     },
     {
-     "id": "matching",
-     "name": "matching to a library",
-     "feature": "matching"
+     "id": "section_links",
+     "name": "Links to sections",
+     "feature": "part_links"
+    },
+    {
+     "id": "notes",
+     "name": "Notes",
+     "feature": "notes"
+    },
+    {
+     "id": "page_labels",
+     "name": "Page numbers",
+     "feature": "page_labels"
     }
    ]
   },
@@ -858,17 +879,17 @@
    "parts": [
     {
      "id": "pictures",
-     "name": "the pictures",
+     "name": "The pictures",
      "feature": "figures"
     },
     {
      "id": "figure_captions",
-     "name": "captions of figures",
+     "name": "Captions of figures",
      "feature": "captions"
     },
     {
      "id": "figure_links",
-     "name": "links to figures in the text",
+     "name": "Links to figures in the text",
      "feature": "links"
     }
    ]
@@ -879,22 +900,22 @@
    "parts": [
     {
      "id": "table_places",
-     "name": "where the tables are",
+     "name": "Where the tables are",
      "feature": "tables"
     },
     {
      "id": "table_captions",
-     "name": "captions of tables",
+     "name": "Captions of tables",
      "feature": "captions"
     },
     {
      "id": "table_links",
-     "name": "links to tables in the text",
+     "name": "Links to tables in the text",
      "feature": "links"
     },
     {
      "id": "table_cells",
-     "name": "contents of the cells",
+     "name": "Contents of the cells",
      "feature": "table_cells"
     }
    ]
@@ -905,60 +926,39 @@
    "parts": [
     {
      "id": "numbered_equations",
-     "name": "numbered equations",
+     "name": "Numbered equations",
      "feature": "equations"
     },
     {
      "id": "equation_links",
-     "name": "links to equations in the text",
+     "name": "Links to equations in the text",
      "feature": "part_links"
     }
    ]
   },
   {
-   "id": "structure",
-   "name": "Structure",
+   "id": "references",
+   "name": "References",
    "parts": [
     {
-     "id": "outline",
-     "name": "headings",
-     "feature": "outline"
+     "id": "reference_list",
+     "name": "The list of references",
+     "feature": "references"
     },
     {
-     "id": "section_links",
-     "name": "links to sections",
-     "feature": "part_links"
+     "id": "fields",
+     "name": "Fields of each reference (authors, title, year)",
+     "feature": "fields"
     },
     {
-     "id": "notes",
-     "name": "notes",
-     "feature": "notes"
+     "id": "citations",
+     "name": "Citations in the text",
+     "feature": "citations"
     },
     {
-     "id": "page_labels",
-     "name": "page numbers",
-     "feature": "page_labels"
-    }
-   ]
-  },
-  {
-   "id": "paper",
-   "name": "About the paper",
-   "parts": [
-    {
-     "id": "metadata",
-     "name": "title and metadata",
-     "feature": "metadata"
-    },
-    {
-     "id": "authors",
-     "name": "authors",
-     "feature": "metadata"
-    },
-    {
-     "id": "affiliations",
-     "name": "affiliations",
-     "feature": "affiliations"
+     "id": "matching",
+     "name": "Matching to a library",
+     "feature": "matching"
     }
    ]
   }

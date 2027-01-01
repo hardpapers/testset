@@ -21,7 +21,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from testset_tools import ai, baselines, card, cases, challenge, changes, compare, convert, files, reading, score  # noqa: E402
+from testset_tools import ai, baselines, card, cases, challenge, changes, compare, convert, faults as wrong, files, reading, score  # noqa: E402
 from testset_tools.status import THE_TEST_SET
 
 
@@ -144,12 +144,13 @@ def make_score(args):
     makers = [x["name"] for x in files.read_json(tools.read_text(encoding="utf-8")).get("tools", []) if x.get("test_set")] if tools.exists() else []
     made = card.make(answers, results, outputs, stated, prints, accept, makers)
     faults = ["run\tpaper\trow\tfault\tanswer\tgiven", *("\t".join([run, *map(str, f)]) for run, x in results.items() for f in x.faults)]
-    texts = {"card.json": json.dumps(made, ensure_ascii=False, indent=1) + "\n", "card.md": card.markdown(made), "card.html": card.web_page(made), "faults.tsv": "\n".join(faults) + "\n"}
+    texts = {"card.json": json.dumps(made, ensure_ascii=False, indent=1) + "\n", "card.md": card.markdown(made), "card.html": card.web_page(made), "faults.tsv": "\n".join(faults) + "\n",
+             "faults.json": json.dumps(wrong.make(answers, results, outputs, prints), ensure_ascii=False, indent=1) + "\n"}
     to = Path(args.to)
     to.mkdir(parents=True, exist_ok=True)
     for name, text in texts.items():  # only when all are made
         save(to / name, text)
-    show(f"written: {to / 'card.html'}, card.md, card.json, faults.tsv")
+    show(f"written: {to / 'card.html'}, card.md, card.json, faults.tsv, faults.json")
     return 0
 
 
@@ -285,7 +286,7 @@ def main():
     p.add_argument("outputs", nargs="+")
     p.add_argument("--answers", required=True)
     p.add_argument("--info", help="what the author states, as JSON; see docs/scoring.md")
-    p.add_argument("--count-drafts", action="store_true", help="count items that are not validated; for trials, never for a published card")
+    p.add_argument("--count-drafts", action="store_true", help="count items that are not validated too; the card then says PROVISIONAL")
     p.add_argument("--to", required=True)
     p.set_defaults(do=make_score)
     p = sub.add_parser("compare", help="name what one program had right before and has wrong now; exit code 1 if there is any")

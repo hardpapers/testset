@@ -3,20 +3,24 @@ import html
 import random
 import re
 
-from . import ai, RULES, VERSION, challenge
+from . import ai, RULES, VERSION, challenge, front
 from .files import only_group
 from .score import GROUPS, WAYS, stated as features_stated
 
 FEWEST_FOR_INTERVAL = 10
 DRAWS = 2000
+ANSWERS = ("ref", "heading", "caption", "citation", "link", "equation", "note", "figure", "table", "metadata", "author", "affiliation", "pagelabel")  # what the site counts as answers
 FIXED = ["Levels 2 and 3 were chosen to be hard; they do not show the usual rate of errors.",
          "Differences smaller than the interval mean nothing.",
          "Compare only cards of the same data, rules, scorer, mode and level."]
-STATED = [("link", "Where to get this version"), ("released", "Version released before the papers were published"),
+STATED = [("link", "Where to get this version"), ("released", "Released before the papers were published?"),
           ("run_date", "Date of the run"), ("host", "Host program and system"), ("settings", "Settings (default, or what was changed)"),
           ("services", "Services asked (online mode)"), ("tuned", "Tuned on this test set"), ("full_runs", "Full runs of this version before this one"),
           ("draft_model", "Uses the family of models that wrote drafts of the answers"), ("raw_output", "Link to the raw output"),
           ("route", "How the output was made (export, recorder, by hand)"), ("limits", "Known limits, in the author's words")]
+
+
+NOTES = {"references.number": "A wrong number sends citations to the wrong entry."}  # why a row matters, said once
 
 
 def _m(way, group, *names):
@@ -31,6 +35,8 @@ def rows():
                 (f"... at similarity 0.70", run, "references", ["refs.right70"], ["refs.required"]),
                 (f"... at similarity 0.90", run, "references", ["refs.right90"], ["refs.required"]),
                 (f"Shown but not a correct reference, {words}", run, "references", ["refs.wrong"], ["refs.shown", "-refs.aside"]),
+                (f"Printed numbers of the entries right, on entries read, {words}", run, "reference_numbers", ["refs.number.right"], ["refs.number.required"]),
+                ("... given but not the printed one", run, "reference_numbers", ["refs.number.wrong"], ["refs.number.right", "refs.number.wrong"]),
                 (f"Printed DOIs right, on entries read, {words}", run, "references", ["doi.right"], ["doi.printed"]),
                 (f"DOIs given that are not the printed ones, {words}", run, "references", ["doi.wrong"], ["doi.right", "doi.wrong"]),
                 (f"Printed addresses right, on entries read, {words}", run, "references", ["url.right"], ["url.printed"]),
@@ -59,12 +65,17 @@ def rows():
                 (f"Citation targets right, {words}", run, "citations", ["citations.right"], ["citations.required", "-citations.unread"]),
                 (f"Citation targets wrong, {words}", run, "citations", ["citations.wrong"], ["citations.shown", "-citations.aside"]),
                 (f"Citation targets left out, entry not read, {words}", run, "citations", ["citations.unread"], ["citations.required"]),
-                (f"Links to figures and tables right, {words}", run, "links", ["links.right"], ["links.required", "-links.unread"]),
-                (f"Links to figures and tables wrong, {words}", run, "links", ["links.wrong"], ["links.shown", "-links.aside"]),
+                (f"Links to figures, schemes and tables right, {words}", run, "links", ["links.right"], ["links.required", "-links.unread"]),
+                (f"Links to figures, schemes and tables wrong, {words}", run, "links", ["links.wrong"], ["links.shown", "-links.aside"]),
                 (f"Links left out, caption not read, {words}", run, "links", ["links.unread"], ["links.required"]),
                 (f"Page labels right, {words}", run, "page_labels", ["page_labels.right"], ["page_labels.required"])]
         out += _more_rows(run, words)
-    return out
+    return sorted(out, key=lambda r: (RUNS.index(r[1]), ORDER.index(r[2])))
+
+
+RUNS = ("A", "C1", "C2", "AB")
+ORDER = ("metadata", "affiliations", "outline", "notes", "page_labels", "figures", "captions", "links", "tables", "table_cells", "equations", "part_links",
+         "references", "reference_numbers", "fields", "citations", "matching")  # the order of the parts on the whole site
 
 
 FIELD_NAMES = (("authors", "authors"), ("title", "title"), ("year", "year"), ("container", "journal or book"), ("volume", "volume"), ("issue", "issue"),
@@ -122,7 +133,7 @@ def _kind(feature, top):
 
 def _has_items(answers, feature, accept):
     """Is there any answer of this kind that counts?"""
-    kind, fits = {"references": ("ref", None), "matching": ("match", None), "citations": ("citation", None), "outline": ("heading", None),
+    kind, fits = {"references": ("ref", None), "reference_numbers": ("ref", lambda x: x.get("label")), "matching": ("match", None), "citations": ("citation", None), "outline": ("heading", None),
                   "captions": ("caption", lambda x: x["kind"] in ("figure", "table")), "page_labels": ("pagelabel", None),
                   "links": ("link", lambda x: any("-cap-" in t for t in x["to"])), "part_links": ("link", lambda x: any("-equ-" in t or "-hea-" in t for t in x["to"])),
                   "equations": ("equation", lambda x: "label" in x), "notes": ("note", lambda x: x["where"] in ("foot", "end")),
@@ -184,7 +195,7 @@ def _group(group, answers, results, features, given, accept):
     """The table of one group. Groups are never added up."""
     items = [x for p in answers.papers.values() for t in p.items.values() for x in t]
     out = {**group, "about": ABOUT[group["kind"]].format(**group),
-           "validated": {"items": sum(x["status"] == "validated" for x in items), "of": len(items)}}
+           "validated": {"items": sum(x["status"] == "validated" for x in items if x["type"] in ANSWERS), "of": sum(x["type"] in ANSWERS for x in items)}}
     if not group.get("shared") and not any(pid in given for pid in answers.papers):  # a group for every tool is never left out: its papers count as missed
         out["state"] = "not run"
         return out
@@ -193,7 +204,7 @@ def _group(group, answers, results, features, given, accept):
     table, ready = [], {f for f in {_kind(r[2], r[3]) for r in rows()} if _has_items(answers, f, accept)}
     for name, runs, feature, top, bottom in rows():
         runs = ("A", "B") if runs == "AB" else (runs,)
-        row = {"row": name, "cells": {}, **({"languages": {}} if len(spoken) > 1 else {})}
+        row = {"row": name, **({"note": NOTES["references.number"]} if top == ["refs.number.right"] and "A" in runs else {}), "cells": {}, **({"languages": {}} if len(spoken) > 1 else {})}
         for col, pids, cells in [(c, p, row["cells"]) for c, p in cols.items()] + [(x, p, row["languages"]) for x, p in spoken.items() if len(spoken) > 1]:
             if features.get(feature) != "run":
                 cells[col] = {"state": features.get(feature, "not stated")}
@@ -233,18 +244,49 @@ def _group(group, answers, results, features, given, accept):
     return out
 
 
+def released(said, years):
+    """{"before", "after", "of"}: how many papers are of a later and of an earlier year than this version. None: no date is stated."""
+    if not re.fullmatch(r"\d{4}-\d\d-\d\d", said or "") or not years or None in years:
+        return None
+    return {"before": sum(int(said[:4]) < y for y in years), "after": sum(int(said[:4]) > y for y in years), "of": len(years)}
+
+
+MONTHS = "January February March April May June July August September October November December".split()
+
+
+def _released(said, n):
+    if not n:
+        return said
+    day = f"{int(said[8:])} {MONTHS[int(said[5:7]) - 1]} {said[:4]}"
+    return ("Yes" if n["before"] == n["of"] else "No" if n["after"] == n["of"] else f"Before {n['before']} of {n['of']} papers, by the year") + f" (this version: {day})"
+
+
+def _features(header, results):
+    """Who says nothing about the numbers of the entries: the output shows whether it gives any."""
+    out = features_stated(header["features"])
+    if out["references"] != "run":
+        return {**out, "reference_numbers": out["references"]}
+    return {"reference_numbers": "run" if any(r.numbered for r in results.values()) else "no such feature", **out}
+
+
 def make(answers, results, outputs, stated, prints, accept, makers=()):
     """results: {run: Result}; outputs: {run: Output}; prints: fingerprints of the files."""
     first = outputs[sorted(outputs)[0]].header
     given = {pid for o in outputs.values() for pid in o.papers}
     given_cases = challenge.make(answers, results, first, accept, makers)
+    items = [x for p in answers.papers.values() for t in ANSWERS for x in p.items[t]]
     return {"card": "testset-card/1", "scorer": VERSION, "rules": RULES, "edition": answers.header["edition"], "self_reported": True,
             "partial": sorted({"A", "B", "C1", "C2"} - set(results)), "statuses_counted": list(accept),
+            "answers": {"confirmed": sum(x["status"] in ("confirmed", "validated") for x in items), "of": len(items)},
             "program": first["program"], "version": first["version"], "mode": first["mode"],
             **({"ai": stated["ai"]} if "ai" in stated else {}),
-            "stated": {k: stated.get(k, "not stated") for k, _ in STATED},
-            "groups": [_group(g, only_group(answers, g["id"]), results, features_stated(first["features"]), given, accept) for g in answers.header["groups"]],
+            "stated": {k: stated.get(k, "not stated") for k, _ in STATED}, "released": released(stated.get("released"), [p.info.get("year") for p in answers.papers.values()]),
+            "groups": [_group(g, only_group(answers, g["id"]), results, _features(first, results), given, accept) for g in answers.header["groups"]],
             **({"challenge": given_cases} if given_cases else {}), "fingerprints": prints}
+
+
+def _name(row):
+    return row["row"] + (". " + row["note"] if "note" in row else "")
 
 
 def _cell(cell):
@@ -258,34 +300,46 @@ def _cell(cell):
     return text
 
 
-def markdown(card):
+def markdown(card, page=False):
+    """page: for web_page, which draws the first table itself."""
     out = [f"# {card['program']}, version {card['version']}", "",
-           "**SELF-REPORTED. Not checked by the makers of the test set.**", ""]
+           "**SELF-REPORTED by the tool's author. Not checked by anyone else yet.**", ""]
     if card["partial"]:
-        out += [f"**PARTIAL: run {', '.join(card['partial'])} not given. Do not quote single figures.**", ""]
-    if card["statuses_counted"] != ["validated"]:
-        out += [f"**DRAFT ANSWERS: items with status {', '.join(card['statuses_counted'])} were counted. Not a result.**", ""]
-    out += [f"Data {card['edition']}, rules {card.get('rules', 'not stated')}, scorer {card['scorer']}, {card['mode']}.{'' if card['statuses_counted'] != ['validated'] else ' Only validated answers count.'} Date of the run: {card['stated']['run_date']}.", "",
-            "| Stated by the author | |", "|---|---|"]
+        out += [f"PARTIAL: {', '.join(sorted({'A', 'B', 'C1', 'C2'} - set(card['partial'])))} of the four runs A, B, C1 and C2 given.", ""]
+    if front.notice(card):
+        out += [f"**{front.notice(card).replace('Provisional', 'PROVISIONAL', 1)}**", "", front.ASK, ""]
+    out += [f"Data {card['edition']}, rules {card.get('rules', 'not stated')}, scorer {card['scorer']}, {card['mode']}.{'' if card['statuses_counted'] != ['validated'] else ' Only validated answers count.'} Date of the run: {card['stated']['run_date']}.", ""]
+    for g in card["groups"]:
+        short = front.table(g)
+        if short:
+            out += ["## In short" if len(card["groups"]) == 1 else f"## In short: {g['id']}", ""]
+            out += [f"@short {card['groups'].index(g)}", ""] if page else ["| | " + " | ".join(front.heads(g, short[0][1])) + " |", "|---|" + "---|" * len(short[0][1]), *(
+                f"| {words} | " + " | ".join(front.words(c) if h == "All" or "of" in c else "" for h, c in cells.items()) + " |" for words, cells in short), ""]
+    out += ["## What the author states", "", "| | |", "|---|---|"]
     uses, rest = ai.words(card.get("ai"))
     out.append(f"| Uses AI to read the paper | {(uses + ': ' + rest if rest else uses).replace('|', '/')} |")
     names = dict(STATED)
-    out += [f"| {names[k]} | {str(x).replace('|', '/')} |" for k, x in card["stated"].items()]
+    out += [f"| {names[k]} | {str(x).replace('|', '/')} |" for k, x in {**card["stated"], **({"released": _released(card["stated"]["released"], card.get("released"))} if "released" in card["stated"] else {})}.items()]
     for g in card["groups"]:
         v = g["validated"]
-        out += ["", f"## Group: {g['id']}", "", g["about"] + f" Validated answers: {v['items']} of {v['of']}.", ""]
+        out += ["", f"## Group: {g['id']}", "", g["about"] + f" Answers checked by two people: {v['items']} of {v['of']}.", ""]
         if "state" in g:
             out += ["Not run."]
             continue
         out += ["Papers without output: " + ", ".join(f"run {r}: {n}" for r, n in g["failed_papers"].items()) + ".", ""]
         cols = list(g["papers"])
         out += ["| | " + " | ".join(f"{c} (papers: {g['papers'][c]})" for c in cols) + " |", "|---|" + "---|" * len(cols)]
-        out += [f"| {r['row']} | " + " | ".join(_cell(r["cells"][c]) for c in cols) + " |" for r in g["rows"]]
+        seen = [r for r in g["rows"] if any("of" in r["cells"][c] for c in cols)]
+        out += [f"| {_name(r)} | " + " | ".join(_cell(r["cells"][c]) for c in cols) + " |" for r in seen]
         if "languages" in g:
             said = list(g["languages"])
             out += ["", "### The same figures by language", "", "To see where to improve. The result is the table above, over all languages.", "",
                     "| | " + " | ".join(f"{x} (papers: {g['languages'][x]})" for x in said) + " |", "|---|" + "---|" * len(said)]
             out += [f"| {r['row']} | " + " | ".join(_cell(r["languages"][x]) for x in said) + " |" for r in g["rows"] if any(r["languages"][x].get("of") for x in said)]
+        rest = [r for r in g["rows"] if r not in seen]
+        if rest:  # nothing is taken out: what has no figure stands folded below
+            out += ["", f"<details><summary>{len(rest)} rows without a figure: not run, or no such feature</summary>", "", "| | " + " | ".join(cols) + " |", "|---|" + "---|" * len(cols)]
+            out += [f"| {_name(r)} | " + " | ".join(_cell(r["cells"][c]) for c in cols) + " |" for r in rest] + ["", "</details>"]
         if "lookalikes_right_in_both" in g:
             x = g["lookalikes_right_in_both"]
             out += ["", f"Look-alike works right in both libraries: exact work {x['exact']['right']} of {x['exact']['of']}; "
@@ -299,10 +353,11 @@ def markdown(card):
     return "\n".join(out) + "\n"
 
 
-STYLE = """:root{color-scheme:light dark;--line:#ccd3d8;--soft:#5b656d;--warn:#fff4d6}@media(prefers-color-scheme:dark){:root{--line:#3b444b;--soft:#a5b0b8;--warn:#3a2f10}}
+STYLE = """:root{color-scheme:light dark;--line:#ccd3d8;--soft:#5b656d;--warn:#fff4d6;--go:#0a6e4d;--bad:#b0402c}@media(prefers-color-scheme:dark){:root{--line:#3b444b;--soft:#a5b0b8;--warn:#3a2f10;--go:#5ccb9f;--bad:#f09a86}}
 body{font:16px/1.5 system-ui,sans-serif;max-width:1000px;margin:0 auto;padding:16px 20px 48px}h1{font-size:26px;margin:12px 0}h2{font-size:20px;margin:32px 0 8px}
 p.loud{background:var(--warn);padding:8px 12px;border-radius:6px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:5px 8px;border-bottom:1px solid var(--line)}
-tr.none{color:var(--soft)}li{overflow-wrap:anywhere}"""
+tr.none{color:var(--soft)}li{overflow-wrap:anywhere}
+""" + front.STYLE
 NO_FIGURE = re.compile(r"no such feature|none|not stated|no validated items yet|run \w+ not given")
 
 
@@ -323,12 +378,16 @@ def web_page(card):
             out.append('<div class="scroll"><table><tr>' + "".join(f"<th>{_inline(c)}</th>" for c in top) + "</tr>" + "".join(
                 f'<tr{" class=none" if all(NO_FIGURE.fullmatch(c) for c in r[1:]) else ""}>' + "".join(f"<td>{_inline(c)}</td>" for c in r) + "</tr>" for r in cells) + "</table></div>")
             table.clear()
-    for line in markdown(card).split("\n"):
+    for line in markdown(card, page=True).split("\n"):
         if line.startswith("|"):
             table.append(line)
             continue
         close()
-        if m := re.match(r"(#+) (.*)", line):
+        if re.fullmatch(r"<details><summary>[\w ,:]+</summary>|</details>", line):
+            out.append(line)
+        elif m := re.fullmatch(r"@short (\d+)", line):
+            out.append(front.short_html(card["groups"][int(m[1])]))
+        elif m := re.match(r"(#+) (.*)", line):
             out.append(f"<h{len(m[1])}>{_inline(m[2])}</h{len(m[1])}>")
         elif line.startswith("- "):
             out.append(f"<ul><li>{_inline(line[2:])}</li></ul>")
