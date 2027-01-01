@@ -30,8 +30,8 @@ body:not(.sited) .head [data-tip]::after { left: auto; right: 0; } body:not(.sit
 .icon { width: 1.6rem; height: 1.6rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 #thumbs { overflow-y: auto; scrollbar-width: thin; padding: .5rem .5rem .5rem .7rem; border-right: 1px solid var(--line); min-height: 0; }
 #thumbs button { position: relative; display: block; width: 100%; padding: 0; margin: 0 0 .55rem; border: 1px solid var(--line); border-radius: 4px; background: #fff; overflow: hidden; } #thumbs button[aria-current] { outline: 3px solid var(--main); outline-offset: 0; } #thumbs button:focus-visible { outline: 3px dashed var(--main); }
-#thumbs img { display: block; width: 100%; height: 100%; opacity: .55; } #thumbs svg { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .8; } #thumbs .todo { fill: #e0a81c; } #thumbs .done { fill: #0a8a5f; }
-#thumbs em { position: absolute; left: 3px; bottom: 3px; padding: 0 .25rem; border-radius: 3px; background: #fffd; color: #22252a; font: 600 .75rem/1.1rem system-ui, sans-serif; } #thumbs i { position: absolute; right: 3px; bottom: 3px; width: 1.15rem; height: 1.15rem; border-radius: 50%; background: #0a6e4d; color: #fff; font: 700 .75rem/1.15rem system-ui, sans-serif; text-align: center; }
+#thumbs img { display: block; width: 100%; height: 100%; opacity: .55; } #thumbs svg { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .8; } #thumbs rect { fill: var(--p); } #thumbs rect.done { opacity: .35; }
+#thumbs em { position: absolute; left: 3px; bottom: 3px; padding: 0 .25rem; border-radius: 3px; background: #fffd; color: #22252a; font: 600 .75rem/1.1rem system-ui, sans-serif; } #thumbs i { position: absolute; right: 3px; bottom: 3px; width: 1.15rem; height: 1.15rem; border-radius: 50%; background: #3b4048; color: #fff; font: 700 .75rem/1.15rem system-ui, sans-serif; text-align: center; }
 .soft { color: var(--soft); font-size: .92rem; }
 .warn { color: var(--warn); font-weight: 600; }
 .good { color: var(--good); }
@@ -54,16 +54,29 @@ h1:focus { outline: none; }
 .sheet svg { position: absolute; inset: 0; width: 100%; height: 100%; mix-blend-mode: multiply; cursor: crosshair; }
 .sheet .no { position: absolute; top: .2rem; right: .4rem; font-size: .75rem; color: #555; background: #fffc; padding: 0 .3rem; border-radius: 4px; }
 path.mk { stroke-width: 1.2; stroke-linejoin: round; vector-effect: non-scaling-stroke; pointer-events: none; }
-/* two colours by turns, amber and blue, the same on the page and in the list: they say which one, never how far one is */
-path.m0 { fill: #ffd76e80; stroke: #b07d10; } path.m1 { fill: #9fc8f580; stroke: #2f6fb3; }
-path.past { fill-opacity: .16; stroke-opacity: .5; } path.bad { stroke: #b0402c; stroke-width: 2.4; }
-path.m0.hot { fill: #ffbe2ecc; stroke: #7a5200; stroke-width: 3; } path.m1.hot { fill: #6fabeecc; stroke: #123f73; stroke-width: 3; }
-path.pick { fill: #c9b3f2b0; stroke: #5b3a9e; stroke-width: 2.6; }
-.seal { pointer-events: none; } .seal circle { fill: #0a6e4d; stroke: #fff; stroke-width: 1; } .seal.fixed circle { fill: #5b3a9e; } .seal.unsure circle { fill: #54625c; } .seal path { fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
-li.c0 { --c: #b07d10; --t: #fff6df; --h: #ffe5a1; } li.c1 { --c: #2f6fb3; --t: #eaf3fd; --h: #c3dcf8; }
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) li.c0{ --c: #d9a53a; --t: #2c2616; --h: #574514; }:root:not([data-theme=light]) li.c1{ --c: #6fa8e6; --t: #18242f; --h: #1d4269; }}:root[data-theme=dark] li.c0{ --c: #d9a53a; --t: #2c2616; --h: #574514; }:root[data-theme=dark] li.c1{ --c: #6fa8e6; --t: #18242f; --h: #1d4269; }
+/* one colour for each kind (colours.css), the same on the page and in the list; how far one is is never a colour: done is paler and has a tick, corrected a pencil */
+/* One colour for each kind of thing: the only place where they stand. Used by the page that shows a paper, by the page that checks it, and by the site.
+   --g-KIND: signs, lines under a tab, the edge of a card; lighter in the dark. --p-KIND: what is drawn on a page of a paper: paper is white in the dark too. A colour says what a thing is, never how far one is. --card-main: the grey of the card of a figure, Zotero's own (fill-quinary). */
+:root { --g-paper: #5b6068; --g-structure: #b07400; --g-figures: #b5305f; --g-tables: #33691e; --g-equations: #6a2fb5; --g-references: #245e91; --p-paper: #5b6068; --p-structure: #ad4a00; --p-figures: #b5305f; --p-tables: #33691e; --p-equations: #6a2fb5; --p-references: #245e91; --card-main: #0000000d; }
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){ --g-paper: #aeb3ba; --g-structure: #fbbf24; --g-figures: #f58fb0; --g-tables: #93cf6b; --g-equations: #c4a5ff; --g-references: #7db3e3; --card-main: #ffffff0f; }}:root[data-theme=dark]{ --g-paper: #aeb3ba; --g-structure: #fbbf24; --g-figures: #f58fb0; --g-tables: #93cf6b; --g-equations: #c4a5ff; --g-references: #7db3e3; --card-main: #ffffff0f; }
+.k-paper { --k: var(--g-paper); --p: var(--p-paper); } .k-structure { --k: var(--g-structure); --p: var(--p-structure); } .k-figures { --k: var(--g-figures); --p: var(--p-figures); }
+.k-tables { --k: var(--g-tables); --p: var(--p-tables); } .k-equations { --k: var(--g-equations); --p: var(--p-equations); } .k-references { --k: var(--g-references); --p: var(--p-references); }
+/* a frame on a page: thin and nearly clear, so that neighbours stay apart; the chosen one is thick and filled; what is done is paler */
+.mk[class*="k-"] { stroke: var(--p); stroke-width: 1.2; stroke-opacity: .8; stroke-linejoin: round; fill: var(--p); fill-opacity: .07; vector-effect: non-scaling-stroke; }
+.mk[class*="k-"].done { stroke-opacity: .4; fill-opacity: .025; } .mk[class*="k-"].lit { stroke-width: 2.6; stroke-opacity: 1; fill-opacity: .2; }
+/* while one is chosen the others keep a thin, pale line (.somechosen: the pane of the pages); what is pointed at is lit, on both sides */
+.somechosen .mk[class*="k-"]:not(.lit) { stroke-width: 1; stroke-opacity: .38; fill-opacity: 0; } .mk[class*="k-"].near:not(.lit), .mk[class*="k-"]:hover:not(.lit) { stroke-width: 2; stroke-opacity: 1; fill-opacity: .12; }
+.thing[class*="k-"].near { outline: 1.5px solid var(--k); outline-offset: -1px; }
+/* a card has an edge of its colour; chosen, it is outlined in it */
+.thing[class*="k-"] { border-left: 4px solid var(--k); } .thing[class*="k-"]:has(.lit) { outline-color: var(--k); }
+.parttabs [class*="k-"][aria-current] { border-bottom-color: var(--k); } .parttabs [class*="k-"] .fill { background: var(--k); }
+
+.somechosen .mk[class*="k-"].done:not(.lit) { stroke-opacity: .2; } .mk[class*="k-"].area { fill-opacity: .03; } .mk[class*="k-"].area.lit { fill-opacity: .1; }
+.mk[class*="k-"].pick { stroke-width: 2.4; stroke-opacity: 1; stroke-dasharray: 6 4; fill-opacity: .14; } .mk[class*="k-"].pick.area { fill-opacity: .06; }
+.mk[class*="k-"].bad { stroke: #b0402c; stroke-width: 2.4; stroke-opacity: 1; }
+.seal { pointer-events: none; } .seal circle { fill: #3b4048; stroke: #fff; stroke-width: 1; } .seal path { fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+li[class*="k-"] { --c: var(--k); --t: color-mix(in srgb, var(--k) 7%, var(--card)); --h: color-mix(in srgb, var(--k) 24%, var(--card)); }
 path.twice { stroke: none; }
-path.area { fill-opacity: .2; }
 .grip { fill: transparent; stroke: transparent; pointer-events: all; touch-action: none; }
 .grip:focus-visible { outline: none; stroke: #c2185b; stroke-width: 2; vector-effect: non-scaling-stroke; }
 .knob { fill: #fff; stroke: #1f5f8b; stroke-width: 2; vector-effect: non-scaling-stroke; pointer-events: none; }
@@ -187,18 +200,16 @@ table.cells td, table.cells th { border: 1px solid var(--line); padding: .1rem .
 .cardpane .soft, .cardpane .none { color: var(--k-soft); } .cardpane .none { margin: .3rem 0 0; font-size: .86rem; }
 .pg { margin: 0 0 .5rem; } .pgh { position: sticky; top: 0; z-index: 2; margin: 0 -.9rem; padding: .45rem .9rem .3rem; background: var(--k-page); font-size: 1rem; line-height: 1.3; } .pgh span { color: var(--k-soft); font-weight: 400; }
 .duo { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22.5rem), 1fr)); gap: 0 .6rem; } .duo .pgh { margin: 0; padding-left: 0; padding-right: 0; }
-.cards { columns: 22.5rem; column-gap: .6rem; } .thing { break-inside: avoid; display: flow-root; position: relative; margin: 0 0 .6rem; background: var(--k-card); border: 1px solid var(--k-line); border-radius: 8px; overflow: hidden; } .cards .thing:only-child { column-span: all; }
+.cards { --gap: 8; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22.5rem), 1fr)); gap: 8px 9px; align-items: start; } .cards.packed { grid-auto-rows: 2px; row-gap: 0; } .thing { display: flow-root; position: relative; margin: 0; background: var(--k-card); border: 1px solid var(--k-line); border-radius: 8px; overflow: hidden; } .cards .thing:only-child { grid-column: 1 / -1; }
 .thing:has(.lit), .thing:has(.opened) { outline: 2px solid var(--k-main); outline-offset: -1px; } .front { margin-bottom: .3rem; padding-bottom: .3rem; border-bottom: 1px solid var(--k-line); } .front > .soft { font-size: .82rem; } .trow.faint .tt { color: var(--k-soft); font-weight: 400; }
-.cards.references .thing { margin-bottom: .45rem; }
 .thing.pict { display: flex; align-items: stretch; } .thing .shot { flex: 0 0 38%; max-width: 13rem; display: flex; align-items: center; justify-content: center; padding: .35rem; background: #fff; border-right: 1px solid var(--k-line); color: #22252a; }
 .thing.tall { flex-wrap: wrap; } .thing.tall .shot { align-self: flex-start; border-bottom: 1px solid var(--k-line); border-bottom-right-radius: 8px; } .thing.tall .cbody { flex: 1 1 50%; } .low { flex: 1 0 100%; min-width: 0; padding: .1rem .65rem .5rem; } .cbody h3 .soft { font-size: .82rem; font-weight: 400; }
 .crop { position: relative; display: block; overflow: hidden; width: min(100%, calc(148px * var(--r))); } .crop img { position: absolute; max-width: none; height: auto; user-select: none; }
 .cbody { flex: 1; min-width: 0; padding: .45rem .65rem .5rem; } .cbody h3 { margin: 0 0 .15rem; font-size: .98rem; line-height: 1.3; }
 .cards.equations .thing.pict .shot { flex: 1 1 56%; max-width: none; } .cards.equations .crop { width: min(100%, calc(64px * var(--r))); } .cards.equations .cbody { flex: 1 1 44%; }
-.piece { position: relative; border-radius: 4px; cursor: pointer; font-size: .9rem; line-height: 1.4; overflow-wrap: anywhere; } .piece:hover, .piece.lit { background: var(--k-on); } .piece.shot:hover, .piece.shot.lit { background: #fff; box-shadow: inset 0 0 0 3px var(--k-main); border-radius: 0; } .piece:focus-visible { outline: 2px solid var(--k-main); outline-offset: -1px; }
-.piece.said { padding-right: 1.5rem; } .piece .sig { position: absolute; right: .2rem; top: .1rem; color: var(--k-main); line-height: 0; } .piece .sig.fixed { color: #5b3a9e; } .piece .sig.none, .piece .sig.unsure { color: var(--k-soft); } .cardpane button.sig { border: 0; background: none; padding: 2px; min-width: 0; min-height: 0; border-radius: 50%; cursor: pointer; } .cardpane button.sig:hover { background: var(--k-main); color: var(--k-card); } .cardpane .piece.shot button.sig:hover { background: #0a6e4d; color: #fff; }
+.piece { position: relative; border-radius: 4px; cursor: pointer; font-size: .9rem; line-height: 1.4; overflow-wrap: anywhere; } .piece:hover, .piece.lit { background: color-mix(in srgb, var(--k, var(--k-main)) 12%, var(--k-card)); } .piece.shot:hover, .piece.shot.lit { background: #fff; box-shadow: inset 0 0 0 3px var(--k, var(--k-main)); border-radius: 0; } .piece:focus-visible { outline: 2px solid var(--k-main); outline-offset: -1px; }
+.piece.said { padding-right: 1.5rem; } .piece .sig { position: absolute; right: .2rem; top: .1rem; color: var(--k-soft); line-height: 0; } .cardpane button.sig { border: 0; background: none; padding: 2px; min-width: 0; min-height: 0; border-radius: 50%; cursor: pointer; } .cardpane button.sig:hover { background: var(--k-soft); color: var(--k-card); } .cardpane .piece.shot button.sig:hover { background: #3b4048; color: #fff; } .piece.shot .sig { background: #fff; border-radius: 50%; padding: 2px; color: #3b4048; } .piece.said.none > :not(.sig) { text-decoration: line-through; opacity: .7; }
 .undo { flex: none; display: flex; gap: .5rem; align-items: baseline; padding: .4rem .9rem; border-top: 1px solid var(--k-line); background: var(--k-card); font-size: .9rem; } .undo button { font-weight: 600; }
-.piece.shot .sig { background: #fff; border-radius: 50%; padding: 2px; color: #0a6e4d; } .piece.said.none > :not(.sig) { text-decoration: line-through; opacity: .7; }
 .piece.caps, .piece.refline { padding-right: 1.5rem; } .thing.past .piece:not(:hover), .thing.past h3 { color: var(--k-soft); } .thing.past .crop { opacity: .72; }
 .ments { margin-top: .3rem; font-size: .86rem; } .ment { display: flex; align-items: baseline; gap: .45rem; padding: .08rem 0; font-size: .86rem; } .ment .ctx { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ment.also { color: var(--k-soft); } .ctx b { font-weight: 650; }
 .go { flex: none; padding: .02rem .42rem; border: 1px solid var(--k-line); border-radius: 5px; background: none; color: var(--k-main); font: inherit; font-size: .8rem; font-weight: 500; white-space: nowrap; cursor: pointer; } .go:hover { border-color: var(--k-main); background: var(--k-on); } .go.unfold { margin-top: .2rem; } .piece.cells { margin-top: .25rem; }
@@ -215,19 +226,49 @@ table.cells td, table.cells th { border: 1px solid var(--line); padding: .1rem .
 .find { display: inline-flex; align-items: center; gap: .3rem; flex: 1 1 7rem; max-width: 15rem; padding: 0 .5rem; border: 1px solid var(--k-line); border-radius: 6px; color: var(--k-soft); } .find:focus-within { border-color: var(--k-main); } .find input { flex: 1; min-width: 0; width: 3rem; padding: .18rem 0; border: 0; outline: 0; background: none; color: var(--k-ink); font: inherit; } .count { margin-left: auto; color: var(--k-soft); white-space: nowrap; } .count button { margin-left: .5rem; }
 .clist { flex: 1 1 0; min-height: 0; overflow: auto; padding: 0 .9rem 2.5rem; overflow-anchor: none; scroll-padding: 2.3rem 0 .5rem; } .newone { flex: none; max-height: 60%; overflow: auto; padding: .5rem .9rem; border-bottom: 1px solid var(--k-line); } .opened { margin: .25rem 0; }
 @media (max-width: 820px) { .fbar { padding: .3rem .6rem; gap: .25rem .45rem; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .fbar > * { flex: none; } .find { width: 9rem; } .clist { padding: 0 .6rem 1.5rem; } .pgh { margin: 0 -.6rem; padding: .3rem .6rem .2rem; } .about1 th { width: 5rem; padding: .35rem .4rem; } .meta dl { grid-template-columns: 5rem 1fr; } .auth { grid-template-columns: 1fr; } .crop { width: min(100%, calc(120px * var(--r))); } }
+/* A figure, a table, an equation, all of it in sight. Packed in the order of their numbers (pack); a picture is never smaller than in a card of 20 rem */
+.cards.plates { --gap: 9; row-gap: 9px; grid-template-columns: minmax(0, 1fr); } .cards.plates.packed { row-gap: 0; } @container cards (min-width: 520px) { .cards.plates { grid-template-columns: repeat(2, minmax(0, 1fr)); } } @container cards (min-width: 1040px) { .cards.plates { grid-template-columns: repeat(3, minmax(0, 1fr)); } } @container cards (min-width: 1400px) { .cards.plates { grid-template-columns: repeat(4, minmax(0, 1fr)); } } .cards.plates .thing:only-child { grid-column: auto; } .duo:has(.plates) { grid-template-columns: minmax(0, 1fr); gap: 0 9px; } @container cards (min-width: 520px) { .duo:has(.plates) { grid-template-columns: repeat(2, minmax(0, 1fr)); } } .duo .cards.plates { grid-template-columns: minmax(0, 1fr); }
+.plate { display: block; margin: 0; border: 0; border-radius: 6px; background: var(--card-main); font-size: 14px; line-height: 1.4; }
+.plate > .piece.shot { max-width: none; margin: 5px 5px 0; padding: 4px; border: 0; border-radius: 4px; } .plate > .piece.shot:is(:hover, .lit) { border-radius: 4px; } .plate .crop { width: min(100%, 300px * var(--r), var(--w) * 2px); } .cards.equations .plate .crop { width: min(100%, 300px * var(--r), var(--w) * 1.7px); }
+.plate > .words { padding: 6px 10px 8px; } .plate :is(.piece, .none) { font-size: inherit; line-height: inherit; } .plate .none { margin: 0; }
+.cline { display: flex; align-items: baseline; column-gap: 9px; } .cname { flex: 1 1 auto; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 9px; } .cline h3 { margin: 0; font-size: inherit; line-height: inherit; font-weight: 600; } .cpage { flex: none; margin-left: auto; color: var(--k-soft); white-space: nowrap; } .cname > .soft, .says { font-size: 13px; }
+.plate .piece.caps { padding-right: 0; } .plate .piece.caps.said { padding-right: 1.5rem; } .cap + .cap { margin-top: 2px; }
+.says { display: flex; flex-wrap: wrap; align-items: baseline; gap: 1px 2px; margin: 6px -4px 0; padding-top: 5px; border-top: 1px solid var(--k-line); } .says > .many, .says > .cells { margin-right: 6px; } .says > .many { padding: 1px 4px; }
+.says .piece, .says .ment { display: inline-flex; align-items: baseline; gap: 5px; padding: 1px 4px; border-radius: 4px; font-size: 13px; line-height: 1.45; cursor: pointer; } .says .ment.also { color: inherit; } .pw { color: var(--k); } .says .ment:is(:hover, :focus-visible) .pw { text-decoration: underline; text-underline-offset: 2px; } .says .maybe .pw { color: color-mix(in srgb, var(--k) 55%, var(--k-soft)); } .says .ment:hover { background: color-mix(in srgb, var(--k) 12%, var(--k-card)); } .says .ment.lit { background: color-mix(in srgb, var(--k) 16%, var(--k-card)); box-shadow: 0 0 0 1.5px var(--k); } .says .piece .sig { position: static; align-self: center; } .says .piece .sig .ci { width: .95rem; height: .95rem; }
+.withsigns { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 8px; margin-top: 6px; border-top: 1px solid var(--k-line); } .withsigns > .says { margin-top: 0; border-top: 0; } .signs { display: grid; padding-top: 5px; align-items: start; } .signs > .tools { grid-area: 1 / 1; visibility: hidden; } .signs > .tools.lit { visibility: visible; } .plate > .opened { margin: .3rem .6rem .6rem; }
+/* small signs at the right end of a line (o.tools): they never stand over words */
+.tools { flex: none; display: inline-flex; align-items: center; gap: 2px; } .piece > .tools { position: absolute; right: .2rem; top: .1rem; } .piece.said > .tools { right: 1.5rem; } .piece:has(> .tools) { padding-right: 3.2rem; } .piece.said:has(> .tools) { padding-right: 4.6rem; } .plate .piece.caps:has(> .tools) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 8px; padding-right: 0; } .plate .piece.caps.said:has(> .tools) { padding-right: 1.5rem; } .caps > :not(.tools, .sig) { grid-column: 1; } .plate .caps > .tools { position: static; grid-column: 2; grid-row: 1; align-self: start; }
+/* the small window of a mention (cards.js, tell): its own words stand out in the colour of the kind */
+.saying { position: fixed; z-index: 90; box-sizing: border-box; width: max-content; max-width: min(19rem, calc(100vw - 16px)); padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--card, var(--panel)); color: var(--ink, var(--fg)); box-shadow: 0 3px 12px #0005; font-size: 13px; line-height: 1.45; pointer-events: none; overflow-wrap: anywhere; } .saying[hidden] { display: none; } .saying b { color: var(--k); font-weight: 700; } .saying .soft { display: block; margin-top: 3px; color: var(--soft); }
+.tools :is(a, button) { color: var(--k-soft); opacity: .5; } :is(.thing, .piece):hover > .tools :is(a, button), .thing:hover .tools :is(a, button), .tools.lit :is(a, button), .tools :is(a, button):is(:hover, :focus-visible) { color: var(--k, var(--k-main)); opacity: 1; }
 
+.thing { overflow: clip; } .hintline { margin: .6rem 0 0; color: var(--soft); font-size: .84rem; } .desk .card1 .tools { position: sticky; bottom: 0; z-index: 1; padding: .25rem 0; background: var(--on); }
+.undo .toread { margin-left: auto; font-weight: 600; color: var(--main); }
 #right.desk { display: flex; flex-direction: column; padding: 0; } #thumbs .cnt { position: absolute; left: 50%; bottom: 3px; transform: translateX(-50%); padding: 0 .3rem; border-radius: .6rem; background: #fffd; color: #22252a; font: 600 .75rem/1.1rem system-ui, sans-serif; } #thumbs .fun { position: absolute; right: 2px; top: 2px; display: none; padding: 2px; border-radius: 4px; background: #fffe; color: #22252a; line-height: 0; } #thumbs button:hover .fun, #thumbs .fun.on { display: block; } #thumbs .fun.on { background: #0a6e4d; color: #fff; } #thumbs .ci { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linejoin: round; } .what1 { flex-wrap: wrap; margin-bottom: .35rem; }
 :root[data-theme=dark]{color-scheme:dark}:root[data-theme=light]{color-scheme:light}</style>
 <style>
-/* the six groups of parts: one colour each, the same in legend, frames and tabs; told apart with each kind of colour blindness */
-:root{--g-references:#0a8a5f;--g-figures:#c24401;--g-tables:#8688e1;--g-equations:#a3921b;--g-structure:#b02bd0;--g-paper:#f72288}
 .numbers{font-size:13px;color:var(--soft);white-space:nowrap}.numbers a{color:inherit;text-decoration:none}.numbers a:hover{text-decoration:underline}
 :root{--main:#0a6e4d}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--main:#5ccb9f}}:root[data-theme=dark]{--main:#5ccb9f}
-:root[data-theme=dark]{color-scheme:dark}:root[data-theme=light]{color-scheme:light}</style><style>.top,.top *{box-sizing:border-box}.top{font:16px/1.5 system-ui,"Segoe UI",sans-serif;color:var(--fg)}:where(.top) a{color:var(--go)}.top,.tip{--bg:#f5f7f6;--panel:#fff;--fg:#17201c;--soft:#54625c;--line:#d8e0dc;--go:#0a6e4d;--gofg:#fff;--tint:#e1f1e9;--bad:#b0402c;--badtint:#fbe9e5;--warn:#e6ebe8;--warnfg:#3f4c46;--frame:#0a8a5f;--shade:0 1px 2px #17201c14,0 4px 14px #17201c0d;--ref:#0a8a5f;--heading:#a33a1f;--caption:#0b66a8}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .top,:root:not([data-theme=light]) .tip{--bg:#0f1412;--panel:#19201d;--fg:#e6ece9;--soft:#a2b0aa;--line:#2d3833;--go:#5ccb9f;--gofg:#05231a;--tint:#16342a;--bad:#f09a86;--badtint:#38221d;--warn:#27312d;--warnfg:#c5d1cb;--shade:none}}:root[data-theme=dark] .top,:root[data-theme=dark] .tip{--bg:#0f1412;--panel:#19201d;--fg:#e6ece9;--soft:#a2b0aa;--line:#2d3833;--go:#5ccb9f;--gofg:#05231a;--tint:#16342a;--bad:#f09a86;--badtint:#38221d;--warn:#27312d;--warnfg:#c5d1cb;--shade:none}.top{position:sticky;top:0;z-index:10;display:flex;gap:4px 14px;align-items:center;padding:0 20px;min-height:50px;background:var(--panel);border-bottom:1px solid var(--line)}.name{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;letter-spacing:-.01em;text-decoration:none;color:var(--fg)}.mark{width:28px;height:28px;flex:none}.top .mark{--bg:var(--panel)}.tabs{display:flex;gap:2px;align-self:stretch;margin-left:10px}.tabs a{display:flex;align-items:center;padding:0 12px;color:var(--fg);text-decoration:none;font-weight:500;border-bottom:3px solid transparent;border-top:3px solid transparent;white-space:nowrap}.tabs a:hover{color:var(--go)}.tabs a[aria-current]{color:var(--go);border-bottom-color:var(--go);font-weight:600}.hub{display:flex;color:var(--fg)}.hub svg{width:24px;height:24px}.hub:hover{color:var(--go)}.topend{display:flex;align-items:center;gap:14px;margin-left:auto}.theme{display:flex;min-height:0;padding:5px;border:0;border-radius:50%;background:none;color:var(--fg)}.theme:hover{color:var(--go);background:var(--tint)}.theme svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.theme .sun{display:none}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .theme .sun{display:block}:root:not([data-theme=light]) .theme .moon{display:none}}:root[data-theme=dark] .theme .sun{display:block}:root[data-theme=dark] .theme .moon{display:none}.numbers{font-size:13px;color:var(--soft);white-space:nowrap}.numbers a{color:inherit;text-decoration:none}.numbers a:hover{color:var(--go);text-decoration:underline}.mywork{font-size:15px;font-weight:600}.mywork b{display:inline-block;min-width:20px;padding:0 6px;border-radius:10px;background:var(--go);color:var(--gofg);font-size:13px;line-height:20px;text-align:center}.lang{font-size:15px;font-weight:600;color:var(--fg);text-decoration:none;white-space:nowrap}.lang:hover{color:var(--go)}.tip{white-space:pre-line;position:fixed;z-index:30;max-width:280px;padding:4px 9px;border-radius:6px;background:var(--fg);color:var(--bg);font-size:13px;line-height:1.35;pointer-events:none}.state{white-space:nowrap;font-size:13px;color:var(--warnfg);background:var(--warn);border-radius:9px;padding:1px 9px}@media(max-width:760px){.top{padding-left:14px;padding-right:14px}}.tabs-of{flex:1;min-width:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}.tabs-of button{display:flex;align-items:center;gap:10px;min-height:0;padding:6px 10px;border:0;border-bottom:3px solid transparent;border-radius:0;background:none;color:var(--fg);font-size:15px;font-weight:400;line-height:1.3;text-align:left}.tabs-of button:hover{color:var(--go)}.tabs-of [aria-pressed=true]{border-color:var(--go);font-weight:600}.tabs-of [aria-pressed=true] .sheetlet{border-color:var(--go)}@media(max-width:700px){.tabs-of{display:flex;overflow-x:auto;scrollbar-width:none}.tabs-of button{flex:none}}@media(max-width:1100px){.state .long{display:none}.tabs a{padding:0 9px}}@media(max-width:900px){.top{top:-50px}.top{flex-wrap:wrap;padding-top:0}.name{min-height:46px}.tabs{order:5;width:100%;margin:0;overflow-x:auto;scrollbar-width:none}.tabs a{padding:8px 10px}}@media(max-width:560px){.topend{gap:10px}}@media(max-width:1440px){.mywork:not([hidden])~.state .long{display:none}}@media(max-width:1320px){.state .long{display:none}}@media(max-width:1200px){.top .numbers{display:none}}.lang{color:var(--fg);font-size:15px;font-weight:500;text-decoration:none;white-space:nowrap}.lang:hover{color:var(--go)}@media(min-width:901px) and (max-width:1000px){.tabs a{padding:0 4px}.topend{gap:10px}}.name{white-space:nowrap}@media(max-width:1000px){.mywork:not([hidden])~.state{display:none}}@media(max-width:560px){.name:has(~.topend .mywork:not([hidden])) .mark{display:none}.topend:has(.mywork:not([hidden])){gap:6px}}.newer{min-height:0;padding:3px 9px;border:0;border-radius:13px;background:var(--go);color:var(--gofg);font-size:13px;line-height:20px;font-weight:600;white-space:nowrap}.newer[hidden],.newer:not([hidden])~.numbers{display:none}@media(max-width:1440px){.newer .long{display:none}}@media(max-width:560px){.newer .new{display:none}.newer:not([hidden])~.state{display:none}}.top,.tip{--g-references:#0a8a5f;--g-figures:#c24401;--g-tables:#8688e1;--g-equations:#a3921b;--g-structure:#b02bd0;--g-paper:#f72288}:root[data-theme=dark]{color-scheme:dark}:root[data-theme=light]{color-scheme:light}</style></head>
+/* One colour for each kind of thing: the only place where they stand. Used by the page that shows a paper, by the page that checks it, and by the site.
+   --g-KIND: signs, lines under a tab, the edge of a card; lighter in the dark. --p-KIND: what is drawn on a page of a paper: paper is white in the dark too. A colour says what a thing is, never how far one is. --card-main: the grey of the card of a figure, Zotero's own (fill-quinary). */
+:root { --g-paper: #5b6068; --g-structure: #b07400; --g-figures: #b5305f; --g-tables: #33691e; --g-equations: #6a2fb5; --g-references: #245e91; --p-paper: #5b6068; --p-structure: #ad4a00; --p-figures: #b5305f; --p-tables: #33691e; --p-equations: #6a2fb5; --p-references: #245e91; --card-main: #0000000d; }
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){ --g-paper: #aeb3ba; --g-structure: #fbbf24; --g-figures: #f58fb0; --g-tables: #93cf6b; --g-equations: #c4a5ff; --g-references: #7db3e3; --card-main: #ffffff0f; }}:root[data-theme=dark]{ --g-paper: #aeb3ba; --g-structure: #fbbf24; --g-figures: #f58fb0; --g-tables: #93cf6b; --g-equations: #c4a5ff; --g-references: #7db3e3; --card-main: #ffffff0f; }
+.k-paper { --k: var(--g-paper); --p: var(--p-paper); } .k-structure { --k: var(--g-structure); --p: var(--p-structure); } .k-figures { --k: var(--g-figures); --p: var(--p-figures); }
+.k-tables { --k: var(--g-tables); --p: var(--p-tables); } .k-equations { --k: var(--g-equations); --p: var(--p-equations); } .k-references { --k: var(--g-references); --p: var(--p-references); }
+/* a frame on a page: thin and nearly clear, so that neighbours stay apart; the chosen one is thick and filled; what is done is paler */
+.mk[class*="k-"] { stroke: var(--p); stroke-width: 1.2; stroke-opacity: .8; stroke-linejoin: round; fill: var(--p); fill-opacity: .07; vector-effect: non-scaling-stroke; }
+.mk[class*="k-"].done { stroke-opacity: .4; fill-opacity: .025; } .mk[class*="k-"].lit { stroke-width: 2.6; stroke-opacity: 1; fill-opacity: .2; }
+/* while one is chosen the others keep a thin, pale line (.somechosen: the pane of the pages); what is pointed at is lit, on both sides */
+.somechosen .mk[class*="k-"]:not(.lit) { stroke-width: 1; stroke-opacity: .38; fill-opacity: 0; } .mk[class*="k-"].near:not(.lit), .mk[class*="k-"]:hover:not(.lit) { stroke-width: 2; stroke-opacity: 1; fill-opacity: .12; }
+.thing[class*="k-"].near { outline: 1.5px solid var(--k); outline-offset: -1px; }
+/* a card has an edge of its colour; chosen, it is outlined in it */
+.thing[class*="k-"] { border-left: 4px solid var(--k); } .thing[class*="k-"]:has(.lit) { outline-color: var(--k); }
+.parttabs [class*="k-"][aria-current] { border-bottom-color: var(--k); } .parttabs [class*="k-"] .fill { background: var(--k); }
+:root[data-theme=dark]{color-scheme:dark}:root[data-theme=light]{color-scheme:light}</style><style>.top,.top *{box-sizing:border-box}.top{font:16px/1.5 system-ui,"Segoe UI",sans-serif;color:var(--fg)}:where(.top) a{color:var(--go)}.top,.tip{--bg:#f5f7f6;--panel:#fff;--fg:#17201c;--soft:#54625c;--line:#d8e0dc;--go:#0a6e4d;--gofg:#fff;--tint:#e1f1e9;--bad:#b0402c;--badtint:#fbe9e5;--warn:#e6ebe8;--warnfg:#3f4c46;--frame:#0a8a5f;--shade:0 1px 2px #17201c14,0 4px 14px #17201c0d;--ref:#0a8a5f;--heading:#a33a1f;--caption:#0b66a8}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .top,:root:not([data-theme=light]) .tip{--bg:#0f1412;--panel:#19201d;--fg:#e6ece9;--soft:#a2b0aa;--line:#2d3833;--go:#5ccb9f;--gofg:#05231a;--tint:#16342a;--bad:#f09a86;--badtint:#38221d;--warn:#27312d;--warnfg:#c5d1cb;--shade:none}}:root[data-theme=dark] .top,:root[data-theme=dark] .tip{--bg:#0f1412;--panel:#19201d;--fg:#e6ece9;--soft:#a2b0aa;--line:#2d3833;--go:#5ccb9f;--gofg:#05231a;--tint:#16342a;--bad:#f09a86;--badtint:#38221d;--warn:#27312d;--warnfg:#c5d1cb;--shade:none}.top{position:sticky;top:0;z-index:10;display:flex;gap:4px 14px;align-items:center;padding:0 20px;min-height:50px;background:var(--panel);border-bottom:1px solid var(--line)}.name{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;letter-spacing:-.01em;text-decoration:none;color:var(--fg)}.mark{width:28px;height:28px;flex:none}.top .mark{--bg:var(--panel)}.tabs{display:flex;gap:2px;align-self:stretch;margin-left:10px}.tabs a{display:flex;align-items:center;padding:0 12px;color:var(--fg);text-decoration:none;font-weight:500;border-bottom:3px solid transparent;border-top:3px solid transparent;white-space:nowrap}.tabs a:hover{color:var(--go)}.tabs a[aria-current]{color:var(--go);border-bottom-color:var(--go);font-weight:600}.hub{display:flex;color:var(--fg)}.hub svg{width:24px;height:24px}.hub:hover{color:var(--go)}.topend{display:flex;align-items:center;gap:14px;margin-left:auto}.theme{display:flex;min-height:0;padding:5px;border:0;border-radius:50%;background:none;color:var(--fg)}.theme:hover{color:var(--go);background:var(--tint)}.theme svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.theme .sun{display:none}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .theme .sun{display:block}:root:not([data-theme=light]) .theme .moon{display:none}}:root[data-theme=dark] .theme .sun{display:block}:root[data-theme=dark] .theme .moon{display:none}.numbers{font-size:13px;color:var(--soft);white-space:nowrap}.numbers a{color:inherit;text-decoration:none}.numbers a:hover{color:var(--go);text-decoration:underline}.mywork{font-size:15px;font-weight:600}.mywork b{display:inline-block;min-width:20px;padding:0 6px;border-radius:10px;background:var(--go);color:var(--gofg);font-size:13px;line-height:20px;text-align:center}.lang{font-size:15px;font-weight:600;color:var(--fg);text-decoration:none;white-space:nowrap}.lang:hover{color:var(--go)}.tip{white-space:pre-line;position:fixed;z-index:30;max-width:280px;padding:4px 9px;border-radius:6px;background:var(--fg);color:var(--bg);font-size:13px;line-height:1.35;pointer-events:none}.state{white-space:nowrap;font-size:13px;color:var(--warnfg);background:var(--warn);border-radius:9px;padding:1px 9px}@media(max-width:760px){.top{padding-left:14px;padding-right:14px}}.tabs-of{flex:1;min-width:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 14px}.tabs-of button{flex:0 1 auto;min-width:200px;display:flex;align-items:center;gap:10px;min-height:0;padding:7px 14px 7px 10px;border:1px solid var(--line);border-top:3px solid var(--line);border-bottom:0;border-radius:9px 9px 0 0;background:color-mix(in srgb,var(--tint) 60%,var(--bg));color:var(--fg);font-size:15px;font-weight:600;line-height:1.3;text-align:left;cursor:pointer}.tabs-of button:hover{background:var(--panel);border-top-color:var(--go)}.tabs-of [aria-pressed=true]{position:relative;z-index:1;border-top-color:var(--go);background:var(--panel);color:var(--go)}.tabs-of small{display:block;margin-top:1px;font-size:13px;font-weight:400;color:var(--soft)}@media(min-width:701px) and (max-width:1500px){.tabs-of{padding:0 10px;gap:5px}.tabs-of button{padding:6px 9px 6px 7px;gap:8px;font-size:14px}.tabs-of small{font-size:12px}}@media(max-width:1100px){.state .long{display:none}.tabs a{padding:0 9px}}@media(max-width:900px){.top{top:-50px}.top{flex-wrap:wrap;padding-top:0}.name{min-height:46px}.tabs{order:5;width:100%;margin:0;overflow-x:auto;scrollbar-width:none}.tabs a{padding:8px 10px}}@media(max-width:560px){.topend{gap:10px}}@media(max-width:1440px){.mywork:not([hidden])~.state .long{display:none}}@media(max-width:1320px){.state .long{display:none}}@media(max-width:1200px){.top .numbers{display:none}}.lang{color:var(--fg);font-size:15px;font-weight:500;text-decoration:none;white-space:nowrap}.lang:hover{color:var(--go)}@media(min-width:901px) and (max-width:1000px){.tabs a{padding:0 4px}.topend{gap:10px}}.name{white-space:nowrap}@media(max-width:1000px){.mywork:not([hidden])~.state{display:none}}@media(max-width:560px){.name:has(~.topend .mywork:not([hidden])) .mark{display:none}.topend:has(.mywork:not([hidden])){gap:6px}}.newer{min-height:0;padding:3px 9px;border:0;border-radius:13px;background:var(--go);color:var(--gofg);font-size:13px;line-height:20px;font-weight:600;white-space:nowrap}.newer[hidden],.newer:not([hidden])~.numbers{display:none}@media(max-width:1440px){.newer .long{display:none}}@media(max-width:560px){.newer .new{display:none}.newer:not([hidden])~.state{display:none}}.top,.tip{ --g-paper: #5b6068; --g-structure: #b07400; --g-figures: #b5305f; --g-tables: #33691e; --g-equations: #6a2fb5; --g-references: #245e91; --p-paper: #5b6068; --p-structure: #ad4a00; --p-figures: #b5305f; --p-tables: #33691e; --p-equations: #6a2fb5; --p-references: #245e91; --card-main: #0000000d}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .top,:root:not([data-theme=light]) .tip{ --g-paper: #aeb3ba; --g-structure: #fbbf24; --g-figures: #f58fb0; --g-tables: #93cf6b; --g-equations: #c4a5ff; --g-references: #7db3e3; --card-main: #ffffff0f}}:root[data-theme=dark] .top,:root[data-theme=dark] .tip{ --g-paper: #aeb3ba; --g-structure: #fbbf24; --g-figures: #f58fb0; --g-tables: #93cf6b; --g-equations: #c4a5ff; --g-references: #7db3e3; --card-main: #ffffff0f}:root[data-theme=dark]{color-scheme:dark}:root[data-theme=light]{color-scheme:light}</style></head>
 <body>
 <header class="top"><a class="name" href="../index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 3h14l7 7v19H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M20 3v7h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10.5 11h5M10.5 25h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M4 14.5h22a1.5 1.5 0 0 1 1.5 1.5v4a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 20v-4A1.5 1.5 0 0 1 4 14.5z" fill="var(--bg)" stroke="var(--go)" stroke-width="2.4"/><path d="M7 18h13" stroke="var(--go)" stroke-width="2.2" stroke-linecap="round"/></svg>Hard Papers</a>
 <nav class="tabs" aria-label="Pages"><a href="../index.html">Overview</a><a href="../papers.html" aria-current=page>Papers</a><a href="../contribute.html">Add a paper</a><a href="../tools.html">Tools</a><a href="../contributors.html">Contributors</a><a href="../score.html">Score</a><a href="../docs/index.html">Docs</a></nav>
-<span class="topend"><button type="button" class="newer" id="newer" data-site="0.1.8" data-from="../data/versions.json" hidden><span class="new">New<span class="long"> version</span>: </span>reload</button><span class="numbers"><a href="../docs/versions.html#all-releases" data-tip="The number of this website and its files: see all releases">Site 0.1.8</a> · <a href="../docs/versions.html#what-changed" data-tip="The number of the papers and answers: see what changed in them">Data 0.4</a></span><span class="state" title="Version 0.1.8, first preview">Preview<span class="long">: nothing is checked yet</span></span><a class="lang" href="../zh.html" lang="zh-CN" hreflang="zh-CN" data-tip="This site in short, in Chinese">中文</a><button type="button" class="theme" id="theme"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.500"/><path d="M12 2v2.500M12 19.500V22M2 12h2.500M19.500 12H22M4.900 4.900l1.800 1.800M17.300 17.300l1.800 1.800M4.900 19.100l1.800-1.800M17.300 6.700l1.800-1.800"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg></button><a class="hub" href="https://github.com/hardpapers/testset" aria-label="The repository on GitHub" data-tip="The repository on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.800A10.200 10.200 0 0 0 8.800 21.700c.5.100.7-.200.7-.500v-1.900c-2.800.600-3.400-1.200-3.400-1.200-.500-1.200-1.100-1.500-1.100-1.500-.900-.600.100-.600.100-.600 1 .100 1.600 1.100 1.600 1.100.900 1.500 2.400 1.100 3 .800.100-.600.400-1.100.600-1.300-2.200-.300-4.600-1.100-4.600-5 0-1.100.4-2 1-2.700-.100-.300-.400-1.300.1-2.700 0 0 .9-.300 2.800 1a9.700 9.700 0 0 1 5.100 0c1.900-1.300 2.800-1 2.800-1 .5 1.400.2 2.400.1 2.700.6.700 1 1.600 1 2.700 0 3.900-2.400 4.700-4.600 5 .4.300.7.900.7 1.900v2.800c0 .3.2.600.7.500A10.200 10.200 0 0 0 12 1.800z" fill="currentColor"/></svg></a></span></header><header id="bar">
+<span class="topend"><button type="button" class="newer" id="newer" data-site="0.1.9" data-from="../data/versions.json" hidden><span class="new">New<span class="long"> version</span>: </span>reload</button><span class="numbers"><a href="../docs/versions.html#all-releases" data-tip="The number of this website and its files: see all releases">Site 0.1.9</a> · <a href="../docs/versions.html#what-changed" data-tip="The number of the papers and answers: see what changed in them">Data 0.4</a></span><span class="state" title="Version 0.1.9, first preview">Preview<span class="long">: nothing is checked yet</span></span><a class="lang" href="../zh.html" lang="zh-CN" hreflang="zh-CN" data-tip="This site in short, in Chinese">中文</a><button type="button" class="theme" id="theme"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.500"/><path d="M12 2v2.500M12 19.500V22M2 12h2.500M19.500 12H22M4.900 4.900l1.800 1.800M17.300 17.300l1.800 1.800M4.900 19.100l1.800-1.800M17.300 6.700l1.800-1.800"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg></button><a class="hub" href="https://github.com/hardpapers/testset" aria-label="The repository on GitHub" data-tip="The repository on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.800A10.200 10.200 0 0 0 8.800 21.700c.5.100.7-.200.7-.500v-1.900c-2.800.600-3.400-1.200-3.400-1.200-.500-1.200-1.100-1.500-1.100-1.500-.900-.600.100-.600.100-.600 1 .100 1.600 1.100 1.600 1.100.900 1.500 2.400 1.100 3 .800.100-.600.400-1.100.600-1.300-2.200-.300-4.600-1.100-4.600-5 0-1.100.4-2 1-2.700-.100-.300-.400-1.300.1-2.700 0 0 .9-.300 2.800 1a9.700 9.700 0 0 1 5.100 0c1.900-1.300 2.800-1 2.800-1 .5 1.400.2 2.400.1 2.700.6.700 1 1.600 1 2.700 0 3.900-2.400 4.700-4.600 5 .4.300.7.900.7 1.900v2.800c0 .3.2.600.7.500A10.200 10.200 0 0 0 12 1.800z" fill="currentColor"/></svg></a></span></header><header id="bar">
   <a id="back" hidden></a>
   <strong id="where"></strong>
   <span class="soft" id="kept" role="status"></span>
@@ -276,27 +317,29 @@ const WORK = (() => {
   const paperOf = id => id.split("-")[0], bare = id => id.replace(PLACE, "");
   const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   const counted = s => [...Object.values(s.done), ...Object.values(s.own).flat()].filter(Boolean);
-  const unsent = s => counted(s).filter(r => !r.sent).length;
+  /* How many answers: the place of a table and its cells are one answer of the data, said in two steps. */
+  const number = (s, ok = () => true) => new Set(Object.entries(s.done).filter(([, r]) => r && ok(r)).map(([id]) => bare(id))).size + Object.values(s.own).flat().filter(r => r && ok(r)).length;
+  const unsent = s => number(s, r => !r.sent);
   const load = paper => { try { const x = JSON.parse(localStorage.getItem(PRE + paper)); return x && x.state ? { ...fresh(), ...x.state } : null; } catch { return null; } };
-  const save = (paper, state, by = "") => localStorage.setItem(PRE + paper, JSON.stringify({ by, waiting: unsent(state), state }));
+  const save = (paper, state, by = "") => { localStorage.setItem(PRE + paper, JSON.stringify({ by, waiting: unsent(state), state })); dispatchEvent(new Event("mywork")); };  // the number in the bar follows
   const papers = () => { const out = []; try { for (let i = 0; i < localStorage.length; i++) if (localStorage.key(i).startsWith(PRE)) out.push(localStorage.key(i).slice(PRE.length)); } catch { /* this browser keeps nothing */ } return out.sort(); };
 
-  /* The lines of the saved file. only: just what was not sent yet, with the own answers it points to (again: true: they were sent before). */
-  function lines(s, head, { only = false, practice = () => false, who, tool = {} } = {}) {
-    const out = [head], about = id => id.endsWith(PLACE) ? { about: "place" } : {}, wanted = r => r && (!only || !r.sent), pr = p => practice(p) ? { practice: true } : {};
-    for (const { start, end, last, guessed, idle, sent } of s.sittings) if (!idle && !(only && sent)) out.push({ type: "sitting", start, end: end || last || start, ...(guessed || !end ? { guessed: true } : {}) });
+  /* The lines of the saved file. only: just what was not sent yet, with the own answers it points to (again: true: they were sent before). timing: how long one read; the public pages leave it out. */
+  function lines(s, head, { only = false, practice = () => false, who, tool = {}, timing = true } = {}) {
+    const untimed = ({ seconds, ...r }) => timing ? { seconds, ...r } : r, out = [head], about = id => id.endsWith(PLACE) ? { about: "place" } : {}, wanted = r => r && (!only || !r.sent), pr = p => practice(p) ? { practice: true } : {};
+    if (timing) for (const { start, end, last, guessed, idle, sent } of s.sittings) if (!idle && !(only && sent)) out.push({ type: "sitting", start, end: end || last || start, ...(guessed || !end ? { guessed: true } : {}) });
     const pointed = new Set(), point = c => { for (const t of [...(c && c.to || []), c && c.caption]) if (/^own:/.test(t || "")) pointed.add(t); };
     if (only) { for (const r of Object.values(s.done)) if (wanted(r)) point(r.content); for (let n = -1; n < pointed.size;) { n = pointed.size; for (const [key, l] of Object.entries(s.own)) l.forEach((a, i) => { if (a && (wanted(a) || pointed.has(`own:${key.split("/")[1]}:${i + 1}`))) point(a.content); }); } }
     for (const [key, l] of Object.entries(s.own)) {
       const [paper, kind] = key.split("/"), base = { paper, of: kind === "table-place" ? "table" : kind, ...(kind === "table-place" ? { about: "place" } : {}), ...pr(paper) };
-      l.forEach((a, i) => { if (!a) return; const again = only && a.sent && pointed.has(`own:${kind}:${i + 1}`); if (!wanted(a) && !again) return; const { marks, later, sent, ...rest } = a; out.push({ type: "answer", ...base, n: i + 1, saw: a.saw || (later ? "draft" : "nothing"), ...(later ? { later } : {}), ...rest, ...(again ? { again: true } : {}), ...(!only && sent ? { sent } : {}) }); });
+      l.forEach((a, i) => { if (!a) return; const again = only && a.sent && pointed.has(`own:${kind}:${i + 1}`); if (!wanted(a) && !again) return; const { marks, later, sent, ...rest } = a; out.push({ type: "answer", ...base, n: i + 1, saw: a.saw || (later ? "draft" : "nothing"), ...(later ? { later } : {}), ...untimed(rest), ...(again ? { again: true } : {}), ...(!only && sent ? { sent } : {}) }); });
     }
     for (const [id, d] of Object.entries(s.done)) {
       if (!wanted(d)) continue;
-      out.push({ type: "vote", item: bare(id), ...about(id), rev: d.rev, vote: d.vote, who, ...tool, saw: "draft", at: d.at, seconds: d.seconds || 0, ...(d.together ? { together: d.together } : {}), ...pr(paperOf(id)), ...(d.remark ? { remark: d.remark } : {}), ...(!only && d.sent ? { sent: d.sent } : {}) });
+      out.push({ type: "vote", item: bare(id), ...about(id), rev: d.rev, vote: d.vote, who, ...tool, saw: "draft", at: d.at, ...(timing ? { seconds: d.seconds || 0 } : {}), ...(d.together ? { together: d.together } : {}), ...pr(paperOf(id)), ...(d.remark ? { remark: d.remark } : {}), ...(!only && d.sent ? { sent: d.sent } : {}) });
       if (d.vote === "wrong") out.push({ type: "correction", item: bare(id), ...about(id), rev: d.rev + 1, ...(d.verdict ? { verdict: d.verdict } : { content: d.content }), ...(d.regions ? { regions: d.regions } : {}), ...pr(paperOf(id)) });
     }
-    for (const [key, l] of Object.entries(s.lists)) { if (!l || only && l.sent) continue; const [paper, kind] = key.split("/"), { sent, ...rest } = l; out.push({ type: "list", paper, of: kind === "table-place" ? "table" : kind, ...(kind === "table-place" ? { about: "place" } : {}), ...pr(paper), ...rest, ...(!only && sent ? { sent } : {}) }); }
+    for (const [key, l] of Object.entries(s.lists)) { if (!l || only && l.sent) continue; const [paper, kind] = key.split("/"), { sent, ...rest } = l; out.push({ type: "list", paper, of: kind === "table-place" ? "table" : kind, ...(kind === "table-place" ? { about: "place" } : {}), ...pr(paper), ...untimed(rest), ...(!only && sent ? { sent } : {}) }); }
     return out;
   }
 
@@ -339,9 +382,26 @@ const WORK = (() => {
   }
   /* After "it is sent": everything here belongs to that issue. */
   function markSent(s, sent) { for (const r of [...counted(s), ...Object.values(s.lists), ...s.sittings]) if (r && !r.sent) r.sent = sent; }
-  return { PRE, FORMAT, PLACE, fresh, paperOf, bare, counted, unsent, load, save, papers, lines, read, merge, markSent };
+  return { PRE, FORMAT, PLACE, fresh, paperOf, bare, counted, number, unsent, load, save, papers, lines, read, merge, markSent };
 })();
 if (typeof module !== "undefined") module.exports = WORK;
+
+/* The way between reading a paper and checking it: nobody has to find a thing again. Used by the page that shows a paper and by the page that checks it.
+   An address of a place: #part=references&item=exa005-ref-0007&at=8:0.350   part: a tab ("all": every part); item: what is chosen; only: just the things of one page are listed (a number, or "here": the page one sees); at: page 8 stands with this share of it above the edge of the pane; &fix: the answer is opened to be corrected.
+   WAY.write(place) -> "#..."    WAY.read("#...") -> place, or null if it is an older kind of address
+   WAY.height(pane)  -> "8:0.350"    WAY.go(pane, "8:0.350")    pane: what scrolls; its pages are .sheet, in order, with data-page */
+const WAY = (() => {
+  const SHAPE = /^#?part=([a-z]+)(?:&item=([a-z]{2,8}\d{2,5}-[a-z]{2,5}-\d{3,5}))?(?:&only=(here|\d{1,4}))?(?:&at=(\d{1,4}:\d\.\d{3}))?(&fix)?$/;
+  const write = p => `#part=${p.part}${p.item ? `&item=${p.item}` : ""}${p.only ? `&only=${p.only}` : ""}${p.at ? `&at=${p.at}` : ""}${p.fix ? "&fix" : ""}`;
+  function read(h) { const m = SHAPE.exec(h || ""); return m && (m[2] || m[3] || m[4]) ? { part: m[1], item: m[2] || null, only: m[3] === "here" ? "here" : Number(m[3]) || null, at: m[4] || null, fix: !!m[5] } : null; }
+  const sheets = pane => [...pane.querySelectorAll(".sheet")], number = s => Number(s.dataset.page || s.id.replace(/\D/g, ""));
+  function height(pane) {
+    const top = pane.getBoundingClientRect().top; for (const s of sheets(pane)) { const b = s.getBoundingClientRect(); if (b.height && b.bottom > top + 1) return `${number(s)}:${Math.max(0, Math.min(.999, (top - b.top) / b.height)).toFixed(3)}`; } return null;
+  }
+  function go(pane, at) { const [page, part] = (at || "").split(":").map(Number), s = page && sheets(pane).find(s => number(s) === page); if (!s) return false; const b = s.getBoundingClientRect(); pane.scrollTo({ top: pane.scrollTop + b.top + part * b.height - pane.getBoundingClientRect().top, behavior: "instant" }); return true; }
+  return { write, read, height, go };
+})();
+if (typeof module !== "undefined") module.exports = WAY;
 
 /* A line between two panes that can be dragged: mouse, finger, arrow keys (Home or a double click: the usual width). One copy for all pages.
    box is a grid whose columns use var(--split), the share of the left pane, for example
@@ -375,31 +435,32 @@ function divider(box, left, right, key, more = {}) {
 }
 
 /* The tabs of a paper, one for each group of parts, and the chips of the parts in a group. Used by the page that shows a paper and by the page that checks it.
-   Nothing here knows the state of a page: the page hands over what to show. The colours of the groups are --g-<key> in the style of the site; without them the signs take the colour of the words.
+   Nothing here knows the state of a page: the page hands over what to show. The colours of the groups are --g-<key> in colours.css; without them the signs take the colour of the words.
    TABS.tabs(box, [{key, name, done, all, over, note, faint, sign, tip}], {now, open})   box: a <nav>; open(key); note: words in place of "3 of 10"; faint: nothing of it in this paper (can: it opens all the same); sign: an element beside the name; count: how many cards it holds
    TABS.chips([{key, name, done, all, over, note}], {now, open, label})                    gives a <nav>
    TABS.address({part, page})  "part=figures&page=7"      TABS.place("#part=figures&page=7")  {part, page}, or null if it is another address */
 const TABS = (() => {
   const GROUPS = [
     { key: "paper", name: "About the paper", types: ["metadata", "author", "affiliation"], icon: "M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8.500 7h7M12 10.700a1.700 1.700 0 1 0 0 3.400 1.700 1.700 0 0 0 0-3.400M8.700 18c.6-2.200 6-2.200 6.600 0" },
-    { key: "structure", name: "Structure", types: ["heading", "note", "pagelabel"], icon: "M3 5h11M7 10h12M7 15h12M3 20h11" },
-    { key: "figures", name: "Figures", types: ["figure", "caption", "link"], icon: "M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM3.500 17.500l5-6.500 4 4 3-3 5 5.500M15.500 8.500h1" },
-    { key: "tables", name: "Tables", types: ["table-place", "table"], icon: "M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM3 9.500h18M3 15h18M9.500 4v16" },
-    { key: "equations", name: "Equations", types: ["equation"], icon: "M17.500 5H6l6.500 7L6 19h11.500" },
+    { key: "structure", name: "Structure", types: ["heading", "note", "pagelabel"], own: true, icon: "M2 3h1v1H2zM4 3h10v1H4zM4 6h1v1H4zM6 6h8v1H6zM4 9h1v1H4zM6 9h8v1H6zM2 12h1v1H2zM4 12h10v1H4z" },
+    { key: "figures", name: "Figures", types: ["figure", "caption", "link"], own: true, icon: "M2 3h12v10H2zM3 4v8h10V4zM5 5h2v2H5zM4 11l2-2 1 1 3-3 2 2v2z" },
+    { key: "tables", name: "Tables", types: ["table-place", "table"], own: true, icon: "M2 3h12v10H2zM3 4v2h3V4zM7 4v2h3V4zM11 4v2h2V4zM3 7v2h3V7zM7 7v2h3V7zM11 7v2h2V7zM3 10v2h3v-2zM7 10v2h3v-2zM11 10v2h2v-2z" },
+    { key: "equations", name: "Equations", types: ["equation"], own: true, icon: "M4 3h8v3h-1V4H6l3.5 4L6 12h5v-2h1v3H4v-1l3.8-4L4 4z" },
     { key: "references", name: "References", types: ["ref", "fields", "citation"], icon: "M9 5h12M9 12h12M9 19h12M3.5 5h1M3.5 12h1M3.5 19h1" }];
   const ALL = { key: "all", name: "All", types: [], icon: "M4 4h6.500v6.500H4zM13.500 4H20v6.500h-6.500zM4 13.500h6.500V20H4zM13.500 13.500H20V20h-6.500z" };
+  const OWN = new Set(GROUPS.filter(g => g.own).map(g => g.key)); // signs drawn on 16 px and filled
   const icons = Object.fromEntries([ALL, ...GROUPS].map(g => [g.key, g.icon]));
   const svg = (tag, props, ...kids) => { const e = document.createElementNS("http://www.w3.org/2000/svg", tag); for (const [k, v] of Object.entries(props)) e.setAttribute(k, v); e.append(...kids); return e; };
   const html = (tag, props, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(props)) if (v != null && v !== false) e.setAttribute(k, v === true ? "" : v); e.append(...kids.filter(x => x != null && x !== "")); return e; };
   const words = g => g.note != null ? g.note : `${g.done} of ${g.all}`;
-  const icon = key => { const s = svg("svg", { class: "icon", viewBox: "0 0 24 24", "aria-hidden": "true" }, svg("path", { d: icons[key] || "" })); s.style.color = `var(--g-${key}, currentColor)`; return s; };
+  const icon = key => { const s = svg("svg", { class: "icon", viewBox: "0 0 24 24", "aria-hidden": "true" }, svg("path", { d: icons[key] || "", ...(OWN.has(key) ? { transform: "scale(1.5)", fill: "currentColor", stroke: "none", "fill-rule": "evenodd" } : {}) })); s.style.color = `var(--g-${key}, currentColor)`; return s; };
   const tick = () => svg("svg", { class: "icon tick", viewBox: "0 0 24 24", role: "img", "aria-label": "All done" }, svg("path", { d: "M4.500 12.500l5 5L19.500 7" }));
   /* How much is done: words, a line that fills under the name, and a tick when all of it is. */
   function tabs(box, list, { now, open }) {
     const at = box.contains(document.activeElement) ? [...box.children].indexOf(document.activeElement) : -1, x = box.scrollLeft;
     box.classList.add("parttabs");
     box.replaceChildren(...list.map(g => {
-      const b = html("button", { type: "button", "data-part": g.key, "aria-current": g.key === now ? "true" : null, class: g.faint ? "faint" : null, disabled: !!g.faint && !g.can, title: g.tip },
+      const b = html("button", { type: "button", "data-part": g.key, "aria-current": g.key === now ? "true" : null, class: `k-${g.key}${g.faint ? " faint" : ""}`, disabled: !!g.faint && !g.can, title: g.tip },
         icon(g.key), html("span", {}, g.name, g.count ? html("b", { class: "n" }, String(g.count)) : null, g.sign, g.over ? tick() : null, html("small", {}, g.faint && g.note == null ? "None printed" : words(g))), g.faint || g.all == null ? null : html("i", { class: "fill", style: `width:${g.over ? 100 : g.done ? Math.max(2, Math.min(97, 100 * g.done / g.all)) : 0}%` }));
       b.addEventListener("click", () => open(g.key)); return b;
     }));
@@ -419,13 +480,15 @@ const TABS = (() => {
    CARDS.things([{type, items: [{id, content, marks}]}])
        no page needed. content: the fields of an answer, with "texts" for a caption printed in two languages; marks: its frames [[page, x0, y0, x1, y1], ...] in the picture's own units; names: of a mention, the kind of thing it names outside the paper; optional: right with or without it.
        gives [{part, page, name, parts: [{id, role, item}], mentions: [{id, role, item, first}], ids}]. Each answer is in "ids" of exactly one thing.
-   CARDS.draw(box, things, {part, picture, open, go, state, more, foot, groupFoot, opened, unfold, roles, empty, fields})
+   CARDS.draw(box, things, {part, picture, open, go, state, more, foot, groupFoot, opened, roles, empty, fields})
        picture(page): {w, h, src, words}; open(id): a piece was clicked; go(id): show its place; state(id): "", "ok", "fixed", "mine", "unsure", "none"
-       more(id): an element to put in place of that piece, or null; foot(thing), groupFoot(page, things, last): elements below, or null; opened: Set of things whose mentions are all shown; fields: {title: "Title", ...} the names of the fields of the title page, from testset_tools/about.py
+       more(id): an element to put in place of that piece, or null; foot(thing), groupFoot(page, things, last): elements below, or null; opened: Set of the groups that stand open ("Notes"); fields: {title: "Title", ...} the names of the fields of the title page, from testset_tools/about.py
        back(id): what a click on the sign of a checked one does, or null
+       flat: true: figures, tables and equations of all pages in one grid, no heading for each page
+       tools(ids, thing, piece or null): small signs at the right end of a card's first line and of each piece, or null; missing(part): an element at the foot, or null
    Each answer has exactly one element with data-id. */
 const CARDS = (() => {
-  const TABLE = /^(table|tab\.|表)/i, EQ = /^(eqs?\b|equations?|式|方程|公式|\(\d+\)$)/i, SHOWN = 3, FREE = many => `A tool may list ${many ? "these" : "this"} or not: neither counts as a fault.`;
+  const TABLE = /^(table|tab\.|表)/i, EQ = /^(eqs?\b|equations?|式|方程|公式|\(\d+\)$)/i, FREE = many => `A tool may list ${many ? "these" : "this"} or not: neither counts as a fault.`;
   const cap = t => t ? t[0].toUpperCase() + t.slice(1) : t, tight = t => String(t || "").replace(/\s+/g, "");
   function things(kinds) {
     const of = t => (kinds.find(k => k.type === t) || { items: [] }).items, out = [], at = new Map(), used = new Set();
@@ -454,8 +517,8 @@ const CARDS = (() => {
     for (const t of out) t.ids = [...t.parts.map(p => p.id), ...t.mentions.filter(m => m.first).map(m => m.id)];
     return out.map((t, i) => [t, i]).sort((a, b) => a[0].page - b[0].page || a[1] - b[1]).map(x => x[0]);
   }
-  /* The mentions one sees: all, or the first ones until "more" is clicked. */
-  const seen = (t, opened) => t.lost || t.mentions.length <= SHOWN + 1 || opened && opened.has(key(t)) ? t.mentions : t.mentions.slice(0, SHOWN);
+  /* The mentions one sees: all of them. Nothing stands behind a click. */
+  const PLATE = ["figures", "tables", "equations"], seen = t => t.mentions;
   const key = t => t.lost ? "lost" : t.parts[0].id;
 
   const html = (tag, props = {}, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(props)) if (k.startsWith("on")) e.addEventListener(k.slice(2), v); else if (v != null && v !== false) e.setAttribute(k, v === true ? "" : v); e.append(...kids.flat().filter(x => x != null && x !== false && x !== "")); return e; };
@@ -466,28 +529,42 @@ const CARDS = (() => {
   function crop(o, marks, pad = 3) {
     const m = marks && marks[0], p = m && o.picture(m[0]); if (!p || !p.src) return null; const g = marks.filter(b => b[0] === m[0]);
     const x0 = Math.max(0, Math.min(...g.map(b => b[1])) - pad), y0 = Math.max(0, Math.min(...g.map(b => b[2])) - pad), x1 = Math.min(p.w, Math.max(...g.map(b => b[3])) + pad), y1 = Math.min(p.h, Math.max(...g.map(b => b[4])) + pad), w = x1 - x0, h = y1 - y0;
-    return html("span", { class: "crop", style: `aspect-ratio:${w.toFixed(1)}/${h.toFixed(1)};--r:${(w / h).toFixed(4)}` }, html("img", { src: p.src, alt: "", draggable: "false", decoding: "sync", style: `width:${100 * p.w / w}%;left:${-100 * x0 / w}%;top:${-100 * y0 / h}%` }));
+    return html("span", { class: "crop", style: `aspect-ratio:${w.toFixed(1)}/${h.toFixed(1)};--r:${(w / h).toFixed(4)};--w:${w.toFixed(0)}` }, html("img", { src: p.src, alt: "", draggable: "false", decoding: "sync", style: `width:${100 * p.w / w}%;left:${-100 * x0 / w}%;top:${-100 * y0 / h}%` }));
   }
   /* The words of a mention in their line: a few before, a few after. A Chinese sign is as wide as two letters. */
   const wide = c => /[\u2e80-\uffef]/.test(c) ? 2 : 1, close = (s, n, end) => { const l = [...(end ? [...s].reverse() : s)]; let w = 0, i = 0; while (i < l.length && (w += wide(l[i])) <= n) i++; const k = l.slice(0, i), sp = i < l.length ? k.lastIndexOf(" ") : -1, out = sp > i * .6 ? k.slice(0, sp) : k; return (end ? out.reverse() : out).join("").trim(); };
-  function context(o, m, n = 5) {
+  function context(o, m, n = 5, left = 20, right = 32) {
     const b = m.item.marks && m.item.marks[0], p = b && o.picture(b[0]), t = m.item.content.text || ""; if (!p || !p.words) return ["", t, ""];
     const inside = w => { const x = (w[0] + w[2]) / 2, y = (w[1] + w[3]) / 2; return m.item.marks.some(q => q[0] === b[0] && x > q[1] - 1 && x < q[3] + 1 && y > q[2] - 2 && y < q[4] + 2); };
     let first = p.words.findIndex(inside), last = first; if (first < 0) { let best = 1e9; p.words.forEach((w, i) => { const d = Math.abs((w[1] + w[3] - b[2] - b[4]) / 2) * 3 + Math.max(0, w[0] - b[3], b[1] - w[2]); if (d < best) { best = d; first = last = i; } }); if (best > 40) return ["", t, ""]; } else while (last + 1 < p.words.length && inside(p.words[last + 1])) last++;
-    const some = (a, z) => p.words.slice(Math.max(0, a), z).map(w => w[4]).join(" "), here = some(first, last + 1), before = some(first - n, first), after = some(last + 1, last + 1 + n);
+    const some = (a, z) => p.words.slice(Math.max(0, a), z).map(w => w[4]).join(" ");
+    if (!some(first, last + 1).includes(t)) for (let k = 1; k < 6; k++) if (some(first, last + 1 + k).includes(t)) { last += k; break; } // the frame ends with the line, the words go on in the next one
+    const here = some(first, last + 1), before = some(first - n, first), after = some(last + 1, last + 1 + n);
     /* the same sign may stand twice in a word ("1902.1"): the one at the place of the frame */
     const w0 = p.words[first], w1 = p.words[last], share = first === last ? (b[1] - w0[0]) / (w1[2] - w0[0] || 1) * here.length : 0, all = []; for (let i = here.indexOf(t); t && i >= 0; i = here.indexOf(t, i + 1)) all.push(i);
-    const at = all.length ? all.reduce((x, y) => Math.abs(y - share) < Math.abs(x - share) ? y : x) : -1, a = (before + " " + (at < 0 ? "" : here.slice(0, at))).trimStart(), z = ((at < 0 ? "" : here.slice(at + t.length)) + " " + after).trimEnd(), a1 = close(a, 20, true), z1 = close(z, 32);
+    const at = all.length ? all.reduce((x, y) => Math.abs(y - share) < Math.abs(x - share) ? y : x) : -1, a = (before + " " + (at < 0 ? "" : here.slice(0, at))).trimStart(), z = ((at < 0 ? "" : here.slice(at + t.length)) + " " + after).trimEnd(), a1 = close(a, left, true), z1 = close(z, right);
     return [a1 ? "… " + a1 + (/\s$/.test(a) ? " " : "") : "", at < 0 && here.length < 90 ? here : t, z1 ? (/^\s/.test(z) ? " " : "") + z1 + " …" : ""];
   }
+  /* The words around a place, in a small window under the mentions of the card it was pointed at in; above them where there is no room. */
+  let note = null, noteOf = null;
+  const hush = () => { if (note) note.hidden = true; if (noteOf) noteOf.removeAttribute("aria-describedby"); noteOf = null; };
+  function tell(e, part, [a, b, z], optional) {
+    if (!note) { note = html("div", { class: "saying", id: "saying", role: "tooltip", hidden: true }); document.body.append(note); addEventListener("scroll", hush, true); addEventListener("keydown", x => { if (x.key === "Escape") hush(); }); }
+    hush(); note.className = "saying k-" + part; note.replaceChildren(a, html("b", {}, b), z, ...(optional ? [html("span", { class: "soft" }, FREE(false))] : [])); note.hidden = false; noteOf = e; e.setAttribute("aria-describedby", "saying");
+    const c = e.closest(".says").getBoundingClientRect(), l = e.getBoundingClientRect(), w = note.offsetWidth, h = note.offsetHeight;
+    note.style.left = Math.max(8, Math.min(l.left - 11, innerWidth - w - 8)) + "px"; note.style.top = (c.bottom + 7 + h <= innerHeight - 8 ? c.bottom + 7 : Math.max(8, c.top - 7 - h)) + "px";
+  }
   function draw(box, list, o) {
+    hush();
+    const PLATES = PLATE.includes(o.part), whose = new Map(list.flatMap(t => [...t.parts, ...t.mentions.filter(m => m.first)].map(p => [p.id, [t, p]])));
+    const tools = (ids, t, p) => { const x = o.tools && o.tools(ids, t, p); return x ? html("span", { class: "tools" }, x) : null; };
     const mine = list.filter(t => t.part === o.part), st = id => o.state ? o.state(id) || "" : "", roles = o.roles || (() => true), drawn = new Set();
     const mark = id => { const s = SIGN[st(id)], back = s && o.back && o.back(id); return back ? html("button", { type: "button", class: "sig " + st(id), title: `${s[1] === "Right" ? "Checked" : s[1]}. Click to take it back`, "aria-label": `${s[1] === "Right" ? "Checked" : s[1]}. Take it back`, onclick: e => { e.stopPropagation(); back(); } }, svg(D[s[0]])) : s ? html("span", { class: "sig " + st(id), role: "img", "aria-label": s[1], title: s[1] }, svg(D[s[0]])) : null; };
     /* One piece that can be said right or wrong: a click opens it. */
     const piece = (id, cls, ...kids) => {
       drawn.add(id); const own = o.more && o.more(id); if (own) return html("div", { class: "opened", "data-id": id }, own);
       const say = e => { if (e.target.closest("button, a, input, summary") && e.target !== e.currentTarget) return; e.preventDefault(); o.open(id); };
-      return html("div", { class: `piece ${cls} ${st(id) && "said " + st(id)}`.trim(), "data-id": id, tabindex: "0", role: "button", onclick: say, onkeydown: e => { if (e.key === "Enter" && e.target === e.currentTarget) { e.stopPropagation(); say(e); } }, onpointerenter: () => o.light && o.light(id), onfocus: e => o.light && o.light(id, e.currentTarget.matches(":focus-visible")) }, ...kids, mark(id));
+      return html("div", { class: `piece ${cls} ${st(id) && "said " + st(id)}`.trim(), "data-id": id, tabindex: "0", role: "button", onclick: say, onkeydown: e => { if (e.key === "Enter" && e.target === e.currentTarget) { e.stopPropagation(); say(e); } }, onpointerenter: () => o.light && o.light(id), onfocus: e => o.light && o.light(id, e.currentTarget.matches(":focus-visible")) }, ...kids, mark(id), /\b(shot|refline|chip)\b/.test(cls) || !whose.has(id) ? null : tools([id], ...whose.get(id)));
     };
     const goTo = (id, text) => html("button", { type: "button", class: "go", title: "Show it on the page", onclick: () => o.go(id) }, text);
     const where = m => m.item.content.page || (m.item.marks && m.item.marks[0] || [])[0] || "?";
@@ -495,32 +572,50 @@ const CARDS = (() => {
     function mentions(t, what, none) {
       if (!roles(t.parts.length && t.part === "references" ? "citation" : "mention")) return [];
       if (!t.mentions.length) return [html("p", { class: "none" }, none)];
-      const show = seen(t, o.opened), rest = t.mentions.length - show.length;
-      return [html("div", { class: "ments", role: "group", "aria-label": what }, ...show.map(m => { const [a, b, c] = context(o, m), row = [goTo(m.id, what === "Cited" ? `Cited on page ${where(m)}` : `Page ${where(m)}`), html("span", { class: "ctx" }, a, html("b", {}, b), c), fresh(m.id)]; return m.first ? piece(m.id, "ment", ...row) : html("div", { class: "ment also", "data-also": m.id }, ...row); }),
-        rest ? html("button", { type: "button", class: "go unfold", onclick: () => o.unfold(key(t)) }, `${rest} more to see`) : null)];
+      const show = seen(t);
+      return [html("div", { class: "ments", role: "group", "aria-label": what }, ...show.map(m => { const [a, b, c] = context(o, m), row = [goTo(m.id, what === "Cited" ? `Cited on page ${where(m)}` : `Page ${where(m)}`), html("span", { class: "ctx" }, a, html("b", {}, b), c), fresh(m.id)]; return m.first ? piece(m.id, "ment", ...row) : html("div", { class: "ment also", "data-also": m.id }, ...row); }))];
     }
     function card(t, alone) {
-      const times = t.mentions.length, by = r => t.parts.find(p => p.role === r), p = roles("picture") && by("picture"), c = roles("caption") && by("caption"), x = by("text"), all = t.ids.every(id => st(id)), body = html("div", { class: "cbody" }), out = html("article", { class: "thing" + (all ? " past" : "") + (p ? " pict" : ""), "data-thing": key(t) });
+      const times = t.mentions.length, by = r => t.parts.find(p => p.role === r), p = roles("picture") && by("picture"), c = roles("caption") && by("caption"), x = by("text"), all = t.ids.every(id => st(id)), body = html("div", { class: "cbody" }), out = html("article", { class: "thing k-" + t.part + (all ? " past" : "") + (p ? " pict" : ""), "data-thing": key(t) });
       if (t.lost) {
         const name = { references: "a reference", equations: "an equation", tables: "a table" }[o.part] || "a figure";
         body.append(html("h3", {}, `Not joined to ${name}`), ...t.mentions.map(m => { const n = (/\d+/.exec(m.item.content.text || "") || [""])[0], [a, b, c] = context(o, m); return piece(m.id, "ment", goTo(m.id, `Page ${where(m)}`), html("span", { class: "ctx" }, a, html("b", {}, b), c, html("span", { class: "why" }, m.item.names ? "It points outside this paper" : o.part === "references" && n ? `No reference ${n} is printed` : "What it points to is not known")), fresh(m.id)); }));
         out.append(body); const f = o.foot && o.foot(t, alone); if (f) body.append(f); return out;
       }
       if (p) { const own = o.more && o.more(p.id), k = own ? null : crop(o, p.item.marks); if (own) body.append(piece(p.id, "")); else out.append(piece(p.id, "shot", k || html("span", { class: "none" }, "No picture"), fresh(p.id))); }
-      if (x) body.append(piece(x.id, "refline" + (t.name ? "" : " bare1"), html("b", { class: "num" }, t.name ? /^\w+$/.test(t.name) ? `[${t.name}]` : t.name : ""), html("span", {}, x.item.content.text || "", o.extra && o.extra(x.id), fresh(x.id)))); else body.append(html("h3", {}, t.name, times && roles("mention") ? html("span", { class: "soft" }, ` · mentioned ${["", "once", "twice"][times] || times + " times"}`) : null));
+      if (x) body.append(piece(x.id, "refline" + (t.name ? "" : " bare1"), html("b", { class: "num" }, t.name ? /^\w+$/.test(t.name) ? `[${t.name}]` : t.name : ""), html("span", {}, x.item.content.text || "", o.extra && o.extra(x.id), fresh(x.id)), tools(t.ids, t, null))); else body.append(html("h3", {}, t.name, times && roles("mention") ? html("span", { class: "soft" }, ` · mentioned ${["", "once", "twice"][times] || times + " times"}`) : null));
       if (c) body.append(piece(c.id, "caps", ...[c.item.content.text, ...(c.item.content.texts || []).filter(v => !tight(c.item.content.text).includes(tight(v)) && !tight(v).includes(tight(c.item.content.text)))].map(v => html("div", {}, v)), fresh(c.id))); else if (!by("caption") && (o.part === "figures" || o.part === "tables")) body.append(html("p", { class: "none" }, "No caption"));
       const cells = by("cells"); if (cells && roles("cells")) { const r = cells.item.content.rows || []; body.append(piece(cells.id, "cells", html("span", { class: "go" }, `Its cells: ${r.length} rows, ${Math.max(0, ...r.map(l => l.length))} columns`), fresh(cells.id))); }
       const low = p && o.part !== "equations" ? html("div", { class: "low" }) : null, last = low || body; if (low) out.classList.add("tall");
-      const end = html("div", { class: "endline" }), said = mentions(t, x ? "Cited" : "Mentioned", x ? "Not cited in the text" : "Not mentioned in the text"), more = said[0] && said[0].querySelector(".unfold"); last.append(...said, end);
-      const f = o.foot && o.foot(t, alone); end.append(...[f, more].filter(Boolean)); out.append(body); if (low) out.append(low); return out;
+      const end = html("div", { class: "endline" }), said = mentions(t, x ? "Cited" : "Mentioned", x ? "Not cited in the text" : "Not mentioned in the text"); last.append(...said, end);
+      const f = o.foot && o.foot(t, alone); if (f) end.append(f); out.append(body); if (low) out.append(low); return out;
+    }
+    /* A figure, a table or an equation, all of it in sight: the picture over the whole width, the name and the page, both captions, then every place that mentions it with its printed words. What is being changed has the whole width, below. */
+    function plate(t, only) {
+      const by = r => t.parts.find(p => p.role === r), p = roles("picture") && by("picture"), c = roles("caption") && by("caption"), cells = roles("cells") && by("cells"), late = [], words = html("div", { class: "words" }), says = html("div", { class: "says" }), signs = html("span", { class: "signs" }), out = html("article", { class: "thing plate k-" + t.part + (t.ids.every(id => st(id)) ? " past" : ""), "data-thing": key(t) });
+      const put = (into, e) => { if (e.matches(".opened")) late.push(e); else into.append(e); }, soft = text => html("span", { class: "soft" }, text), n = t.mentions.length;
+      if (p) put(out, piece(p.id, "shot", crop(o, p.item.marks) || html("span", { class: "none" }, "No picture"), fresh(p.id)));
+      const alone = t.part === "equations" && !n && roles("mention");
+      words.append(html("div", { class: "cline" }, html("div", { class: "cname" }, html("h3", {}, t.name), alone ? soft("Not mentioned in the text") : null), html("span", { class: "cpage" }, `p. ${t.page}`), tools(t.ids, t, null)));
+      if (c) { const own = c.item.content.text || "", texts = [own, ...(c.item.content.texts || []).filter(v => !tight(own).includes(tight(v)) && !tight(v).includes(tight(own)))]; put(words, piece(c.id, "caps", ...texts.map((v, i) => html("div", { class: i ? "cap soft" : "cap" }, v)), fresh(c.id))); }
+      else if (!by("caption") && t.part !== "equations") words.append(html("p", { class: "none" }, "No caption"));
+      if (cells) { const r = cells.item.content.rows || [], wide = Math.max(0, ...r.map(l => l.length)); put(says, piece(cells.id, "cells", soft(`${r.length} ${r.length === 1 ? "row" : "rows"}, ${wide} ${wide === 1 ? "column" : "columns"}`), fresh(cells.id))); }
+      if (roles("mention") && !alone) says.append(html("span", { class: "soft many" }, !n ? "Not mentioned in the text" : n === 1 ? "1 mention" : `${n} mentions`));
+      if (roles("mention")) for (const m of t.mentions) {
+        const near = context(o, m, 7, 60, 80), say = [html("span", { class: "soft" }, `p. ${where(m)}`), html("span", { class: "pw" }, m.item.content.text || near[1])];
+        const e = m.first ? piece(m.id, "ment chip", ...say, fresh(m.id)) : html("div", { class: "ment also", "data-also": m.id, tabindex: "0", role: "button", onclick: () => o.go(m.id), onkeydown: x => { if (x.key === "Enter") o.go(m.id); } }, ...say);
+        if (!e.matches(".opened")) { const show = () => tell(e, t.part, near, m.item.optional); e.addEventListener("pointerenter", x => { if (x.pointerType !== "touch") show(); }); e.addEventListener("pointerleave", hush); e.addEventListener("focus", () => { if (e.matches(":focus-visible")) show(); }); e.addEventListener("blur", hush); }
+        put(says, e); const own = m.first && tools([m.id], t, m); if (own) { own.dataset.also = m.id; signs.append(own); }
+      }
+      const end = html("div", { class: "endline" }), f = o.foot && o.foot(t, only); if (f) end.append(f); if (says.childNodes.length) words.append(signs.childNodes.length ? html("div", { class: "withsigns" }, says, signs) : says); words.append(end); out.append(words, ...late); return out;
     }
     const heading = t => piece(t.ids[0], `trow h${Math.min(4, t.level)}${t.parts[0].item.optional ? " faint" : ""}`, html("span", { class: "tt" }, t.label ? html("b", {}, t.label + "  ") : "", t.name, t.title && !t.parts[0].item.optional ? html("span", { class: "why" }, "The title of the paper") : null, fresh(t.ids[0])), goTo(t.ids[0], `Page ${t.page}`));
     const sections = [];
     if (o.part === "structure") {
-      const tree = mine.filter(t => !t.group && !t.lost), till = tree.findIndex(t => !t.parts[0].item.optional), front = tree.slice(0, till < 0 ? tree.length : till), line = t => { const h = heading(t); if (t.parts[0].item.optional) h.title = FREE(false); return [h, ...(t.mentions.length ? [html("div", { class: "under" }, ...mentions(t, "Mentioned", ""))] : [])]; }; if (tree.length) sections.push(html("section", { class: "pg tree", "data-page": tree[0].page }, ...(front.length ? [html("div", { class: "front", title: FREE(front.length > 1) }, html("span", { class: "soft" }, "Before the first section: a tool may list these or not"), ...front.flatMap(line))] : []), ...tree.slice(front.length).flatMap(line), o.groupFoot && o.groupFoot("headings", tree)));
+      const tree = mine.filter(t => !t.group && !t.lost), till = tree.findIndex(t => !t.parts[0].item.optional), front = tree.slice(0, till < 0 ? tree.length : till), line = t => { const h = heading(t); if (t.parts[0].item.optional) h.title = FREE(false); return [h, ...(t.mentions.length ? [html("div", { class: "under" }, ...mentions(t, "Mentioned", ""))] : [])]; }; if (tree.length) sections.push(html("section", { class: "pg tree k-structure", "data-page": tree[0].page }, ...(front.length ? [html("div", { class: "front", title: FREE(front.length > 1) }, html("span", { class: "soft" }, "Before the first section: a tool may list these or not"), ...front.flatMap(line))] : []), ...tree.slice(front.length).flatMap(line), o.groupFoot && o.groupFoot("headings", tree)));
       for (const name of ["Notes", "Page numbers"]) {
         const l = mine.filter(t => t.group === name); if (!l.length) continue; const done = l.reduce((n, t) => n + t.ids.filter(st).length, 0), sum = l.reduce((n, t) => n + t.ids.length, 0);
-        sections.push(html("details", { class: "foldg", open: o.opened && o.opened.has(name), ontoggle: e => o.fold && o.fold(name, e.currentTarget.open) }, html("summary", {}, name, html("span", { class: "soft" }, ` ${l.length}${o.state ? `, ${done} of ${sum} checked` : ""}`)),
+        sections.push(html("details", { class: "foldg k-structure", open: o.opened && o.opened.has(name), ontoggle: e => o.fold && o.fold(name, e.currentTarget.open) }, html("summary", {}, name, html("span", { class: "soft" }, ` ${l.length}${o.state ? `, ${done} of ${sum} checked` : ""}`)),
           ...l.flatMap(t => [piece(t.ids[0], "trow note", html("b", { class: "num" }, name === "Notes" ? t.name : ""), html("span", { class: "tt" }, name === "Notes" ? t.parts[0].item.content.text || "" : t.parts[0].item.content.label ? `“${t.parts[0].item.content.label}”` : "No number", fresh(t.ids[0])), goTo(t.ids[0], `Page ${t.page}`)), ...(t.mentions.length ? [html("div", { class: "under" }, ...mentions(t, "Mentioned", ""))] : [])]), o.groupFoot && o.groupFoot(name, l)));
       }
       const lost = mine.filter(t => t.lost); sections.push(...lost.map(t => card(t, true)));
@@ -530,8 +625,8 @@ const CARDS = (() => {
         const shown = o.person || (v => v && (v.name || [v.given, v.family].filter(Boolean).join(" ")) || ""), places = of("affiliation");
         if (m) { const open = o.more && o.more(m.id), line = [["Title", c.title], ["Subtitle", c.subtitle], ["Journal or book", [c.container, c.volume && "volume " + c.volume, c.issue && "issue " + c.issue, c.pages && "pages " + c.pages].filter(Boolean).join(", ")], ["Year", c.year], ["DOI", c.doi]].filter(x => x[1]);
           rows.push(html("tr", {}, html("td", { colspan: "2", class: "metatd" }, piece(m.id, "meta", open ? "" : html("dl", {}, ...line.flatMap(([n, v]) => [html("dt", {}, n), html("dd", {}, v)])), fresh(m.id))))); }
-        const isOf = x => x.item.content, nameOf = x => (o.fields || {})[isOf(x).field] || isOf(x).field, small = s => /^[A-Z][a-z]/.test(s) ? s[0].toLowerCase() + s.slice(1) : s, told = x => isOf(x).value != null, text = v => Array.isArray(v) ? v.join("; ") : String(v ?? ""), ends = (v, a, z) => v.length > a + z + 40 ? [v.slice(0, a).replace(/\s+\S*$/, ""), html("span", { class: "soft" }, " […] "), v.slice(-z).replace(/^\S*\s+/, "")] : [v];
-        const one = (x, name = null) => piece(x.id, "field", name ? html("span", { class: "soft" }, name + " ") : null, html("span", {}, ...(told(x) ? isOf(x).field === "abstract" ? ends(text(isOf(x).value), 170, 90) : isOf(x).field === "licence" ? ends(text(isOf(x).value), 110, 60) : isOf(x).field === "open_access" ? [`“${text(isOf(x).value)}”`] : [text(isOf(x).value)] : [])), fresh(x.id));
+        const isOf = x => x.item.content, nameOf = x => (o.fields || {})[isOf(x).field] || isOf(x).field, small = s => /^[A-Z][a-z]/.test(s) ? s[0].toLowerCase() + s.slice(1) : s, told = x => isOf(x).value != null, text = v => Array.isArray(v) ? v.join("; ") : String(v ?? "");
+        const one = (x, name = null) => piece(x.id, "field", name ? html("span", { class: "soft" }, name + " ") : null, html("span", {}, ...(told(x) ? isOf(x).field === "open_access" ? [`“${text(isOf(x).value)}”`] : [text(isOf(x).value)] : [])), fresh(x.id));
         const fields = all.filter(x => isOf(x).field), beside = x => ["orcid", "email", "corresponding"].includes(isOf(x).field) && isOf(x).author && people1.has(isOf(x).author), people1 = new Set(of("author").map(a => a.id)), plain = fields.filter(x => told(x) && !beside(x)), pick = (...k) => plain.filter(x => k.includes(isOf(x).field)), row = (name, l, named) => { if (l.length) rows.push(tr(name, named ? html("div", { class: "several" }, ...l.map(x => one(x, nameOf(x)))) : l.map(x => one(x)))); };
         row("Title", pick("title", "title_other")); row("Journal", pick("journal", "journal_short")); row("Issue", pick("year", "volume", "issue", "pages"), true); row("DOI", pick("doi"));
         const nextTo = a => fields.filter(x => beside(x) && isOf(x).author === a.id).map(x => piece(x.id, "field beside", html("span", { class: "soft" }, nameOf(x) + " "), isOf(x).field === "orcid" ? text(isOf(x).value) : isOf(x).field === "email" ? "printed, not copied here" : "named as such", fresh(x.id)));
@@ -539,22 +634,69 @@ const CARDS = (() => {
         if (places.length) rows.push(tr("Addresses", ...places.map(a => piece(a.id, "addr", html("b", { class: "num" }, a.item.content.mark || ""), html("span", {}, a.item.content.text || ""), fresh(a.id)))));
         row("Dates", pick("received", "revised", "accepted", "published"), true); row("Kind of article", pick("article_kind")); row("Publisher", pick("publisher")); row("Open access", pick("open_access")); row("Licence", pick("licence")); row("Keywords", pick("keywords")); row("Abstract", pick("abstract")); row("Beside an author", pick("orcid", "email", "corresponding"), true);
         const none = fields.filter(x => isOf(x).printed === false), unsure = fields.filter(x => !told(x) && isOf(x).printed !== false), names = l => html("div", { class: "several names" }, ...l.map((x, i) => { const e = one(x), s = e.querySelector("span"); if (s && !e.matches(".opened")) s.textContent = small(nameOf(x)) + (i < l.length - 1 ? "," : ""); return e; }));
-        if (unsure.length) rows.push(tr("Left open", names(unsure))); if (none.length) rows.push(tr("Not printed", names(none)));
-        sections.push(html("section", { class: "pg", "data-page": 1 }, html("table", { class: "about1" }, html("tbody", {}, ...rows)), o.groupFoot && o.groupFoot("paper", [t])));
+        if (unsure.length) rows.push(tr("Left open", names(unsure))); if (none.length) rows.push(tr("Not in the PDF", names(none)));
+        sections.push(html("section", { class: "pg", "data-page": 1 }, html("table", { class: "about1 k-paper" }, html("tbody", {}, ...rows)), o.groupFoot && o.groupFoot("paper", [t])));
       }
+    } else if (o.flat && PLATES) {
+      const l = mine.filter(t => !t.lost); if (l.length) sections.push(html("section", { class: "pg flat" }, html("div", { class: "cards plates " + o.part }, ...l.map(t => plate(t, false))))); sections.push(...mine.filter(t => t.lost).map(t => html("section", { class: "pg" }, html("div", { class: "cards " + o.part }, card(t, true)))));
     } else for (const page of [...new Set(mine.map(t => t.page))]) {
       const l = mine.filter(t => t.page === page), alone = l.length === 1;
-      const end = o.groupFoot && o.groupFoot(page, l), own = l.map(t => card(t, alone)); if (alone && end) (own[0].querySelector(".endline") || own[0].querySelector(".cbody")).prepend(end);
-      sections.push(html("section", { class: "pg" + (alone && page < 1e5 ? " one" : ""), "data-page": page > 1e5 ? null : page }, page > 1e5 ? null : html("h2", { class: "pgh" }, `Page ${page}`, html("span", {}, ` · ${l.length}`)), html("div", { class: "cards " + o.part }, ...own), alone ? null : end));
+      const end = o.groupFoot && o.groupFoot(page, l), own = l.map(t => PLATES && !t.lost ? plate(t, alone) : card(t, alone)); if (alone && end) (own[0].querySelector(".endline") || own[0].querySelector(".cbody")).prepend(end);
+      sections.push(html("section", { class: "pg" + (alone && page < 1e5 ? " one" : ""), "data-page": page > 1e5 ? null : page }, page > 1e5 ? null : html("h2", { class: "pgh" }, `Page ${page}`, html("span", {}, ` · ${l.length}`)), html("div", { class: `cards ${PLATES && page < 1e5 ? "plates " : ""}${o.part}` }, ...own), alone ? null : end));
     }
     /* Two pages with one card each stand side by side where there is room. */
     for (let i = 0; i + 1 < sections.length; i++) if ([0, 1].every(n => sections[i + n] && sections[i + n].matches(".one"))) sections.splice(i, 2, html("div", { class: "duo" }, sections[i], sections[i + 1]));
-    box.replaceChildren(...sections.filter(Boolean)); if (!mine.length && o.empty) box.append(html("p", { class: "none" }, o.empty));
+    const gone = o.missing && o.missing(o.part); if (gone) sections.push(gone);
+    box.replaceChildren(...sections.filter(Boolean)); packAll(box); if (!mine.length && o.empty) box.append(html("p", { class: "none" }, o.empty));
     return drawn;
   }
+  /* The cards of a group packed in columns without holes: each next one goes into the column that is shorter at that moment, the left one first. So numbers near each other stand near each other, and the order in the page (keys, arrows, a reader's voice) is that of the numbers. */
+  const STEP = 2, packed = new WeakMap(), sizes = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(l => { for (const g of new Set(l.map(e => e.target.parentNode).filter(Boolean))) pack(g); });
+  function pack(group) {
+    if (!group.isConnected || !group.matches(".cards") || !group.clientWidth) return;
+    const items = [...group.children], style = getComputedStyle(group), many = style.gridTemplateColumns.split(" ").length, gap = parseFloat(style.getPropertyValue("--gap")) || 9;
+    if (many < 2 || items.length < 2) { if (group.matches(".packed")) { group.classList.remove("packed"); for (const e of items) e.style.gridArea = ""; } packed.delete(group); return; }
+    const high = items.map(e => Math.ceil((e.getBoundingClientRect().height + gap) / STEP)), sign = many + ":" + high.join(); if (packed.get(group) === sign) return; packed.set(group, sign);
+    const ends = Array(many).fill(0); items.forEach((e, i) => { const least = Math.min(...ends), c = ends.findIndex(x => x <= least + 8 / STEP); e.style.gridArea = `${ends[c] + 1} / ${c + 1} / span ${high[i]} / span 1`; ends[c] += high[i]; }); group.classList.add("packed");
+  }
+  /* All groups of cards in a box; later each one by itself, when a card becomes higher or the pane wider. */
+  const packAll = box => { for (const g of box.querySelectorAll(".cards")) { pack(g); if (sizes) for (const e of g.children) sizes.observe(e); } };
   /* What one sees: one for each card, in the table of the paper one for each line; no mentions, and not the group of those that join nothing. */
   const count = list => list.reduce((n, t) => n + (t.lost ? 0 : t.part === "paper" ? t.parts.length : 1), 0);
-  return { count, things, draw, seen, key, svg, icons: D, crop, context };
+  /* One stepped line round an entry on one page: mine, others = marks [[page, x0, y0, x1, y1], ...] of that page. Gives the d of a path for each piece (a column break makes two). Neighbours leave a gap. */
+  function outline(mine, others) {
+    const rows = [], pieces = [];
+    for (const [, x0, y0, x1, y1] of [...mine].sort((a, b) => a[2] - b[2] || a[1] - b[1])) { // boxes of one printed line become one
+      const h = y1 - y0, l = rows.find(l => Math.min(l.y1, y1) - Math.max(l.y0, y0) > .5 * Math.min(h, l.y1 - l.y0) && x0 - l.x1 < 3 * h && l.x0 - x1 < 3 * h);
+      if (l) { l.x0 = Math.min(l.x0, x0); l.y0 = Math.min(l.y0, y0); l.x1 = Math.max(l.x1, x1); l.y1 = Math.max(l.y1, y1); } else rows.push({ x0, y0, x1, y1 });
+    }
+    for (const l of rows) {
+      l.h = l.y1 - l.y0; l.x0 -= 1.5; l.x1 += 1.5; l.top = l.y0 - 1; l.bottom = l.y1 + 1;
+      for (const [, x0, y0, x1, y1] of others) { // the neighbour above or below: both stop half way
+        if (x1 < l.x0 || x0 > l.x1 || Math.min(l.y1, y1) - Math.max(l.y0, y0) > .5 * Math.min(l.h, y1 - y0)) continue;
+        if (y0 > l.y0 && y0 - l.y1 < 3) l.bottom = Math.min(l.bottom, (y0 + l.y1) / 2 - .5);
+        else if (y1 < l.y1 && l.y0 - y1 < 3) l.top = Math.max(l.top, (y1 + l.y0) / 2 + .5);
+      }
+      const p = pieces.find(p => { const a = p.at(-1); return Math.min(a.x1, l.x1) > Math.max(a.x0, l.x0) && l.y0 > a.y0 && l.y0 - a.y1 < 1.2 * Math.min(a.h, l.h); });
+      if (p) p.push(l); else pieces.push([l]);
+    }
+    return pieces.map(p => {
+      const even = (a, b) => { const near = .4 * Math.min(a.h, b.h); if (Math.abs(a.x0 - b.x0) < near) a.x0 = b.x0 = Math.min(a.x0, b.x0); if (Math.abs(a.x1 - b.x1) < near) a.x1 = b.x1 = Math.max(a.x1, b.x1); };
+      for (let i = 1; i < p.length; i++) even(p[i - 1], p[i]);
+      for (let i = p.length - 1; i; i--) even(p[i - 1], p[i]);
+      const y = [p[0].top, ...p.slice(1).map((l, i) => (p[i].y1 + l.y0) / 2), p.at(-1).bottom];
+      const right = p.flatMap((l, i) => [[l.x1, y[i]], [l.x1, y[i + 1]]]), left = p.flatMap((l, i) => [[l.x0, y[i]], [l.x0, y[i + 1]]]).reverse();
+      return "M" + [...right, ...left].map(q => q.map(v => v.toFixed(1)).join(" ")).join("L") + "Z";
+    });
+  }
+  /* Brings a place into view: whole, in the middle of its pane; higher than the pane, its top at the top. frames: its elements; calm: nothing moves when it is whole in view already. Both pages use it. */
+  function bring(pane, frames, calm = false) {
+    const r = [...frames].map(x => x.getBoundingClientRect()); if (!r.length) return;
+    const b = pane.getBoundingClientRect(), y0 = b.top + pane.clientTop, x0 = b.left + pane.clientLeft, high = pane.clientHeight, wide = pane.clientWidth, top = Math.min(...r.map(x => x.top)), bottom = Math.max(...r.map(x => x.bottom)), left = Math.min(...r.map(x => x.left)), right = Math.max(...r.map(x => x.right)), AIR = 10;
+    if (!(calm && top >= y0 && bottom <= y0 + high)) pane.scrollTop += top - y0 - (bottom - top + 2 * AIR <= high ? (high - bottom + top) / 2 : AIR);
+    if (left < x0 + 4 || right > x0 + wide - 4) pane.scrollLeft += left - x0 - Math.max(6, (wide - right + left) / 2);
+  }
+  return { bring, packAll, count, things, draw, outline, seen, key, svg, icons: D, crop, context };
 })();
 if (typeof module !== "undefined") module.exports = CARDS;
 
@@ -568,6 +710,7 @@ for (const p of PACK.papers) for (const k of p.kinds) if (k.type === "table-plac
 const OPEN = !!(PACK.public && /^https:\/\//.test(PACK.public.issue)), KEY = OPEN ? WORK.PRE + PACK.papers[0].id : "testset-reading/" + PACK.id + "/" + PACK.reader; // public: one record for the paper, whatever the version
 const IDLE = 5 * 60 * 1000;
 const $ = id => document.getElementById(id);
+const cap = t => t ? t[0].toUpperCase() + t.slice(1) : t; // every label begins with a capital; words of the paper stay as printed
 const el = (tag, props = {}, ...kids) => {
   const e = document.createElement(tag);
   for (const [k, v] of Object.entries(props)) {
@@ -664,12 +807,12 @@ function keep(count = false) {
   if (count) { S.changed++; if (sitting) delete sitting.idle; }
   if (sitting && !sitting.end) sitting.last = clock();
   stamp();
-  try { localStorage.setItem(KEY, JSON.stringify({ by: me, waiting: WORK.unsent(S), state: S })); canKeep = true; } catch { canKeep = false; }
+  try { localStorage.setItem(KEY, JSON.stringify({ by: me, waiting: WORK.unsent(S), state: S })); canKeep = true; dispatchEvent(new Event("mywork")); } catch { canKeep = false; }
   tell();
 }
 const SENDS = "Opens a public issue on GitHub; you see everything before it goes.";
 function tell() {
-  const open = WORK.unsent(S), sent = WORK.counted(S).length - open;
+  const open = WORK.unsent(S), sent = WORK.number(S) - open;
   $("kept").textContent = !canKeep ? "This browser keeps nothing." : PUBLIC ? (open || !sent ? "Kept in this browser only. " : "") + (open ? `Not sent yet: ${open}` : sent ? "" : "Nothing sent yet") + (sent ? `${open ? " · " : ""}Sent to GitHub: ${sent}` : "") : !S.sittings.length || PRACTICE || !S.changed ? "" : "Kept in this browser";
   if (PUBLIC && open && canKeep) $("kept").append(el("span", { class: "sendline" }, SENDS)); $("stop").title = PUBLIC ? SENDS : "";
   $("kept").className = canKeep ? "soft" : "warn";
@@ -742,7 +885,7 @@ function targets(p, types) {
   const out = [];
   for (const type of types) {
     const k = p.kinds.find(x => x.type === type);
-    const name = c => type === "caption" ? `${c.kind} ${c.label || "(no number)"}` : type === "equation" ? `equation ${c.label || ""}` : type === "heading" ? `section ${c.label || ""} ${c.title}` : type === "author" ? shownPerson(c.name) : type === "note" ? `note ${c.mark || ""} ${c.text}` : (c.label || c.mark ? (c.label || c.mark) + " · " : "") + (c.text || "");
+    const name = c => type === "caption" ? `${cap(c.kind)} ${c.label || "(no number)"}` : type === "equation" ? `Equation ${c.label || ""}` : type === "heading" ? `Section ${c.label || ""} ${c.title}` : type === "author" ? shownPerson(c.name) : type === "note" ? `Note ${c.mark || ""} ${c.text}` : (c.label || c.mark ? (c.label || c.mark) + " · " : "") + (c.text || "");
     const num = c => c.label || c.mark || "";
     if (k) {
       own(p, k).forEach((a, i) => { if (a.verdict !== "none") out.push({ id: `own:${type}:${i + 1}`, name: name(a.content), num: num(a.content), type }); });
@@ -783,7 +926,7 @@ function drawSheets() {
     svg.setAttribute("viewBox", `0 0 ${pic.w} ${pic.h}`);
     svg.setAttribute("preserveAspectRatio", "none");
     const stripes = svgEl("pattern", { id: "twice-" + pic.page, width: 5, height: 5, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)" }); stripes.append(svgEl("rect", { width: .9, height: 5, fill: "#c2185b", opacity: .6 })); svg.append(stripes);
-    const sheet = el("div", { class: "sheet", "data-page": pic.page }, picture(`Page ${pic.page} of the file`), svg, el("span", { class: "no" }, `page ${pic.page} of the file`));
+    const sheet = el("div", { class: "sheet", "data-page": pic.page }, picture(`Page ${pic.page} of the file`), svg, el("span", { class: "no" }, `Page ${pic.page} of the file`));
     sheet.style.aspectRatio = `${pic.w} / ${pic.h}`;
     pointing(svg, pic); box.append(sheet); watcher.observe(sheet);
   }
@@ -796,52 +939,28 @@ function svgEl(tag, props) { const e = document.createElementNS("http://www.w3.o
 function shape(list, cls, others = []) {
   for (const page of new Set(list.map(m => m[0]))) {
     const s = sheetOf(page); if (!s) continue;
-    const p = svgEl("path", { class: "mk " + cls, d: outline(list.filter(m => m[0] === page), others.filter(m => m[0] === page)) });
+    const p = svgEl("path", { class: "mk " + cls, d: CARDS.outline(list.filter(m => m[0] === page), others.filter(m => m[0] === page)).join("") });
     if (cls === "twice") p.setAttribute("fill", `url(#twice-${page})`);
     s.querySelector("svg").append(p);
   }
-}
-function outline(mine, others) {
-  const rows = [], pieces = [];
-  for (const [, x0, y0, x1, y1] of [...mine].sort((a, b) => a[2] - b[2] || a[1] - b[1])) { // boxes of one printed line become one
-    const h = y1 - y0, l = rows.find(l => Math.min(l.y1, y1) - Math.max(l.y0, y0) > .5 * Math.min(h, l.y1 - l.y0) && x0 - l.x1 < 3 * h && l.x0 - x1 < 3 * h);
-    if (l) { l.x0 = Math.min(l.x0, x0); l.y0 = Math.min(l.y0, y0); l.x1 = Math.max(l.x1, x1); l.y1 = Math.max(l.y1, y1); } else rows.push({ x0, y0, x1, y1 });
-  }
-  for (const l of rows) {
-    l.h = l.y1 - l.y0; l.x0 -= 1.5; l.x1 += 1.5; l.top = l.y0 - 1; l.bottom = l.y1 + 1;
-    for (const [, x0, y0, x1, y1] of others) { // the neighbour above or below: both stop half way
-      if (x1 < l.x0 || x0 > l.x1 || Math.min(l.y1, y1) - Math.max(l.y0, y0) > .5 * Math.min(l.h, y1 - y0)) continue;
-      if (y0 > l.y0 && y0 - l.y1 < 3) l.bottom = Math.min(l.bottom, (y0 + l.y1) / 2 - .5);
-      else if (y1 < l.y1 && l.y0 - y1 < 3) l.top = Math.max(l.top, (y1 + l.y0) / 2 + .5);
-    }
-    const p = pieces.find(p => { const a = p.at(-1); return Math.min(a.x1, l.x1) > Math.max(a.x0, l.x0) && l.y0 > a.y0 && l.y0 - a.y1 < 1.2 * Math.min(a.h, l.h); });
-    if (p) p.push(l); else pieces.push([l]);
-  }
-  return pieces.map(p => {
-    const even = (a, b) => { const near = .4 * Math.min(a.h, b.h); if (Math.abs(a.x0 - b.x0) < near) a.x0 = b.x0 = Math.min(a.x0, b.x0); if (Math.abs(a.x1 - b.x1) < near) a.x1 = b.x1 = Math.max(a.x1, b.x1); };
-    for (let i = 1; i < p.length; i++) even(p[i - 1], p[i]);
-    for (let i = p.length - 1; i; i--) even(p[i - 1], p[i]);
-    const y = [p[0].top, ...p.slice(1).map((l, i) => (p[i].y1 + l.y0) / 2), p.at(-1).bottom];
-    const right = p.flatMap((l, i) => [[l.x1, y[i]], [l.x1, y[i + 1]]]), left = p.flatMap((l, i) => [[l.x0, y[i]], [l.x0, y[i + 1]]]).reverse();
-    return "M" + [...right, ...left].map(q => q.map(v => v.toFixed(1)).join(" ")).join("L") + "Z";
-  }).join("");
 }
 /* Words that two lines took: each word belongs to one of them. */
 const ONCE = ["ref", "heading", "caption", "note"], taken = new WeakMap();
 const wordsIn = marks => { let s = taken.get(marks); if (!s) taken.set(marks, s = new Set(selOf(marks).map(w => w.join()))); return s; };
 const alsoIn = (words, key) => !ONCE.includes(K.type) ? [] : rowsOf().filter(r => r.state !== "none" && keyOf(r) !== key && [...wordsIn(r.marks)].some(w => words.has(w)));
 const nameOf = r => { const [n, t] = parts(K.type, r.content); return n || `“${short(t, 24)}”`; };
+const ofKind = () => "k-" + (TABS.GROUPS.find(g => g.types.includes(K.type)) || TABS.GROUPS[0]).key;
 function paint() {
   if (DESK) return paintDesk();
   for (const r of document.querySelectorAll("#sheets .mk")) r.remove();
   const gone = card ? [card.row, card.join].filter(Boolean).map(keyOf) : [], rows = rowsOf().map((r, n) => ({ r, n })).filter(({ r }) => r.state !== "none" && r.marks.length && !gone.includes(keyOf(r)));
   const all = [...rows.flatMap(({ r }) => r.marks), ...(card ? card.boxes : [])], lit = !card && hot && rows.find(({ r }) => keyOf(r) === keyOf(hot));
   const area = KINDS[K.type].pages ? " area" : "";
-  const look = x => `m${x.n % 2}${x === lit ? " hot" : x.r.state !== "open" ? " past" : ""}${(judge(x.r) || {}).good === false ? " bad" : ""}${area}`;
+  const look = x => `${ofKind()}${x === lit ? " lit" : x.r.state !== "open" ? " done" : ""}${(judge(x.r) || {}).good === false ? " bad" : ""}${area}`;
   for (const x of rows) if (x !== lit) shape(x.r.marks, look(x), all);
   if (lit) shape(lit.r.marks, look(lit), all);
   for (const x of rows) if (x.r.state !== "open" && (judge(x.r) || {}).good !== false) seal(x.r);
-  if (card) { shape(card.boxes, "pick" + area, all); if (KINDS[K.type].frame) card.boxes.forEach(grips); if (card.second && !card.second.known) shape(card.second.marks, "m0 hot", all); if (card.first && card.first.word) shape([[card.first.page, ...card.first.word.slice(0, 4)]], "pick"); }
+  if (card) { shape(card.boxes, ofKind() + " pick" + area, all); if (KINDS[K.type].frame) card.boxes.forEach(grips); if (card.second && !card.second.known) shape(card.second.marks, ofKind() + " lit", all); if (card.first && card.first.word) shape([[card.first.page, ...card.first.word.slice(0, 4)]], ofKind() + " pick"); }
   if (!ONCE.includes(K.type)) return;
   const once = new Set(), twice = new Set();
   for (const set of [...rows.map(({ r }) => wordsIn(r.marks)), ...(card ? [new Set(card.sel.map(w => w.join()))] : [])]) for (const w of set) (once.has(w) ? twice : once).add(w);
@@ -957,7 +1076,7 @@ function toTextPerson(v) { return toText.person(v); }
 // Shown, not to be changed: a Chinese, Japanese or Korean name stands as it is printed, family name first, no comma, no space.
 const EAST = /^[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}ー]+$/u;
 const shownPerson = v => v && !v.name && EAST.test((v.family || "") + (v.given || "")) ? (v.family || "") + (v.given || "") : toText.person(v);
-const shownText = { ...toText, person: shownPerson, people: v => (v || []).map(shownPerson).join("\n") };
+const shownText = { ...toText, pick: v => cap(v || ""), person: shownPerson, people: v => (v || []).map(shownPerson).join("\n") };
 const linesOf = t => t.split("\n").map(squeeze).filter(Boolean);
 const personOf = t => { const [a, ...b] = t.split(","); const given = squeeze(b.join(",")); return given ? { family: squeeze(a), given } : { name: squeeze(a) }; };
 const fromText = {
@@ -973,17 +1092,17 @@ function makeForm(kind, content, changed) {
   const fixed = kind === "metadata" && content.field ? { field: content.field, ...(content.language ? { language: content.language } : {}) } : null; if (fixed) content = { ...content, absent: content.printed === false };
   for (const f of fieldsOf(kind, content)) {
     const id = "f-" + f.k, v = toText[f.t](content[f.k]); let input;
-    if (f.t === "pick") input = el("select", { id }, ...["", ...f.of].map(o => el("option", { value: o, selected: o === v }, o || "choose …")));
-    else if (f.t === "one") input = el("select", { id }, el("option", { value: "", selected: !v }, "none, or not in the list"), ...targets(P, f.of).map(t => el("option", { value: t.id, selected: t.id === v }, short(f.of[0] === "caption" ? captionOf(t.id) : t.name, 90))));
+    if (f.t === "pick") input = el("select", { id }, ...["", ...f.of].map(o => el("option", { value: o, selected: o === v }, cap(o) || "Choose …")));
+    else if (f.t === "one") input = el("select", { id }, el("option", { value: "", selected: !v }, "None, or not in the list"), ...targets(P, f.of).map(t => el("option", { value: t.id, selected: t.id === v }, short(f.of[0] === "caption" ? captionOf(t.id) : t.name, 90))));
     else if (f.t === "yes") input = el("input", { id, type: "checkbox", checked: v });
     else if (f.t === "int") input = el("input", { id, type: "number", min: 1, value: v });
     else if (f.t === "text" || f.t === "person") input = el("input", { id, type: "text", value: v, autocomplete: "off", spellcheck: false });
-    else if (f.t === "to") input = el("input", { id, type: "text", autocomplete: "off", placeholder: "number, or first words; “2-5, 7” is understood", list: "choices" });
+    else if (f.t === "to") input = el("input", { id, type: "text", autocomplete: "off", placeholder: "Number, or first words; “2-5, 7” is understood", list: "choices" });
     else input = el("textarea", { id, value: v, spellcheck: false, class: f.t === "rows" ? "rows" : f.t === "big" ? "big" : "" });
     const row = el("div", { class: "f" }, el("label", { for: id }, f.label, f.hint ? el("span", { class: "soft" }, ` (${f.hint})`) : null), input);
     if (f.t === "to") {
       const all = targets(P, f.of), chips = el("div", { class: "chips" }), note = el("p", { class: "warn", role: "status" });
-      const show = () => chips.replaceChildren(...(ids.length ? ids.map(i => { const t = all.find(x => x.id === i); return el("span", { class: "chip" }, el("span", {}, short(t ? t.name : i, 60)), el("button", { type: "button", "aria-label": "Take away " + (t ? t.name : i), onclick: () => { ids = ids.filter(x => x !== i); show(); changed(); } }, "×")); }) : [el("span", { class: "soft" }, "nothing")]));
+      const show = () => chips.replaceChildren(...(ids.length ? ids.map(i => { const t = all.find(x => x.id === i); return el("span", { class: "chip" }, el("span", {}, short(t ? t.name : i, 60)), el("button", { type: "button", "aria-label": "Take away " + (t ? t.name : i), onclick: () => { ids = ids.filter(x => x !== i); show(); changed(); } }, "×")); }) : [el("span", { class: "soft" }, "Nothing")]));
       const add = () => {
         const bad = [];
         const wanted = all.some(t => t.name === squeeze(input.value)) ? [input.value] : input.value.split(/[,;]/);
@@ -1023,6 +1142,7 @@ function makeForm(kind, content, changed) {
         if (f.t === "int" && c[f.k] !== undefined && (!Number.isInteger(c[f.k]) || c[f.k] < 1 || (f.k !== "level" && c[f.k] > P.pages))) out.push(`${f.label}: a whole number${f.k === "level" ? "" : " up to " + P.pages}.`);
       }
       if (fixed && c.printed !== false && (c.value === undefined || boxes.author && !c.author)) out.push(c.value === undefined ? c.field === "email" ? "Say whether one is printed." : "Write it as printed, or tick that it is not printed." : "Choose its author.");
+      if (fixed && fixed.field === "year" && c.value !== undefined && !/^(1[5-9]|20)\d\d$/.test(c.value)) out.push("A year has four digits.");
       if (/[^\s@]+@[^\s@]+\.[a-z]{2,}/i.test(JSON.stringify(c))) out.push("Write [e-mail] in place of the e-mail address.");
       if (c.parts && c.parts.length === 1) out.push("One part is no part: leave the parts empty, or write the others too.");
       if (c.parts && new Set(c.parts.map(p => p.part)).size < c.parts.length) out.push("Two parts have the same letter.");
@@ -1047,7 +1167,7 @@ function showContent(kind, c) {
   const rows = [];
   for (const f of fieldsOf(kind, c)) {
     const v = c[f.k];
-    if (f.t === "to") { const all = targets(P, f.of); rows.push([f.label, (v || []).length ? v.map(i => short((all.find(t => t.id === i) || { name: i }).name, 110)).join("\n") : "nothing"]); continue; }
+    if (f.t === "to") { const all = targets(P, f.of); rows.push([f.label, (v || []).length ? v.map(i => short((all.find(t => t.id === i) || { name: i }).name, 110)).join("\n") : "Nothing"]); continue; }
     if (f.t === "one") { if (v) rows.push([f.label, captionOf(v)]); continue; }
     if (f.t === "yes") { if (v) rows.push([f.label, "yes"]); continue; }
     const t = v === undefined ? "" : shownText[f.t](v);
@@ -1110,14 +1230,14 @@ function parts(kind, c) {
   if (kind === "ref") return [c.label ? /^\w+$/.test(c.label) ? `[${c.label}]` : c.label : "", c.text || "", c.parts ? `${c.parts.length} works` : ""];
   if (kind === "citation") return ["", c.text || "", "→ " + num("to", ["ref"])];
   if (kind === "link") return ["", c.text || "", "→ " + (c.to || []).map(i => (targets(P, ["caption", "equation", "heading", "note", "table"]).find(x => x.id === i) || { name: i }).name).map(t => short(t, 26)).join(", ") || "→ nothing"];
-  if (kind === "heading") return [c.label || "", c.title || "", c.level ? `level ${c.level}` : ""];
-  if (kind === "caption") return ["", c.text || "", c.kind ? `${c.kind} ${c.label || "without number"}` : ""];
-  if (kind === "equation") return [c.label ? `(${c.label})` : "", "", c.page ? `on page ${c.page}` : ""];
-  if (KINDS[kind].pages) { const w = kind === "figure" ? c.kind || "figure" : "table"; return [`${w[0].toUpperCase()}${w.slice(1)} ${c.label || "without number"}`, c.caption ? captionOf(c.caption) : "no caption", ""]; }
-  if (kind === "note") return [c.mark || "", c.text || "", c.where || ""];
+  if (kind === "heading") return [c.label || "", c.title || "", c.level ? `Level ${c.level}` : ""];
+  if (kind === "caption") return ["", c.text || "", c.kind ? `${cap(c.kind)} ${c.label || "without number"}` : ""];
+  if (kind === "equation") return [c.label ? `(${c.label})` : "", "", c.page ? `On page ${c.page}` : ""];
+  if (KINDS[kind].pages) { const w = kind === "figure" ? c.kind || "figure" : "table"; return [`${w[0].toUpperCase()}${w.slice(1)} ${c.label || "without number"}`, c.caption ? captionOf(c.caption) : "No caption", ""]; }
+  if (kind === "note") return [c.mark || "", c.text || "", cap(c.where) || ""];
   if (kind === "affiliation") return [c.mark || "", c.text || "", ""];
-  if (kind === "author") return ["", shownPerson(c.name) + (c.corresponding ? " (to write to)" : ""), `${c.marks || "no mark"} → ${(c.to || []).map(i => { const t = targets(P, ["affiliation"]).find(x => x.id === i); return t ? short(t.name, 30) : i; }).join("; ") || "nothing"}`];
-  if (kind === "pagelabel") return ["", c.label ? `“${c.label}”` : "no number", (c.labels || []).length ? "or " + c.labels.join(", ") : ""];
+  if (kind === "author") return ["", shownPerson(c.name) + (c.corresponding ? " (to write to)" : ""), `${c.marks || "No mark"} → ${(c.to || []).map(i => { const t = targets(P, ["affiliation"]).find(x => x.id === i); return t ? short(t.name, 30) : i; }).join("; ") || "nothing"}`];
+  if (kind === "pagelabel") return ["", c.label ? `“${c.label}”` : "No number", (c.labels || []).length ? "Or " + c.labels.join(", ") : ""];
   return ["", rowText(kind, c), ""];
 }
 const whole = (kind, c) => { const [a, b, x] = parts(kind, c); return [a ? el("b", {}, a + " ") : null, b || null, x ? el("span", { class: "soft" }, `  ${x}`) : null, ...["dois", "urls"].flatMap(k => (c[k] || []).map(v => el("span", { class: "tag" }, (k === "dois" ? "DOI " : "") + v))), ...(c.parts || []).map(p => el("div", { class: "soft" }, `${p.part}) ${p.text}`)), ...(kind === "affiliation" ? [...(c.institutions || []), ...(c.departments || []), c.city, c.country].filter(Boolean).map(v => el("span", { class: "tag" }, v)) : [])].filter(Boolean); };
@@ -1143,7 +1263,7 @@ function chips() {
   const g = groupsIn(P).find(g => g[1].includes(K)); if (!g || g[1].length < 2) return null;
   return el("nav", { class: "kinds", "aria-label": g[0] }, ...g[1].map(k => el("button", { type: "button", "aria-current": k === K ? "true" : null, onclick: () => openKind(P, k) }, shownName(k.type), el("small", {}, finished(P, k) ? "✓" : said2(count(P, [k]))))));
 }
-/* Every page small, with the places of this part: yellow still to look at, green done. */
+/* Every page small, with the places of this part; paler: done. */
 let small = null;
 function thumbs() {
   const box = $("thumbs"); box.hidden = !P.pictures.length;
@@ -1157,7 +1277,7 @@ function thumbs() {
   const rows = rowsOf().filter(r => r.state !== "none" || r.item), g = groups[G], now = g.empty ? g.pages[0] : g.page || (g.rows[0] ? pageOf(g.rows[0]) : 0);
   for (const b of box.children) {
     const page = Number(b.dataset.page), svg = b.querySelector("svg"), here = rows.filter(r => r.marks.some(m => m[0] === page) || !r.marks.length && pageOf(r) === page), done = here.filter(r => r.state !== "open").length, none = !here.length && listed(P, K);
-    svg.replaceChildren(...here.filter(r => r.state !== "none").flatMap(r => r.marks.filter(m => m[0] === page).map(([, x0, y0, x1, y1]) => svgEl("rect", { class: r.state === "open" ? "todo" : "done", x: x0, y: y0, width: x1 - x0, height: y1 - y0 }))));
+    svg.replaceChildren(...here.filter(r => r.state !== "none").flatMap(r => r.marks.filter(m => m[0] === page).map(([, x0, y0, x1, y1]) => svgEl("rect", { class: ofKind() + (r.state === "open" ? "" : " done"), x: x0, y: y0, width: x1 - x0, height: y1 - y0 }))));
     const over = here.length ? done === here.length : none && !!S.lists[listKey()], old = b.querySelector("i"); if (old) old.remove(); if (over) b.append(el("i", { "aria-hidden": "true" }, "✓"));
     b.setAttribute("aria-label", `Page ${page}: ${here.length ? `${done} of ${here.length} done` : none ? over ? "nothing found there, none missing" : "nothing found there" : "nothing of this part"}`);
     if (page === now) { b.setAttribute("aria-current", "true"); if (b.offsetTop - box.offsetTop < box.scrollTop || b.offsetTop - box.offsetTop + b.offsetHeight > box.scrollTop + box.clientHeight) box.scrollTop = b.offsetTop - box.offsetTop - 60; if (b.offsetLeft - box.offsetLeft < box.scrollLeft || b.offsetLeft - box.offsetLeft + b.offsetWidth > box.scrollLeft + box.clientWidth) box.scrollLeft = b.offsetLeft - box.offsetLeft - 60; } else b.removeAttribute("aria-current");
@@ -1176,7 +1296,7 @@ const waiting = () => WORK.unsent(S);
 let G = 0, hot = null, card = null, groups = [];
 const keyOf = r => r.how === "draft" ? r.item.id : `${r.how}:${r.i}`;
 const SIGN = { ok: "✓", fixed: "✎", mine: "✓", unsure: "?", none: "✕" };
-const STATE = { open: "not looked at yet", ok: "right", fixed: "corrected", mine: "yours", unsure: "cannot tell", none: "taken away" };
+const STATE = { open: "Not checked yet", ok: "Right", fixed: "Corrected", mine: "Yours", unsure: "Cannot tell", none: "Taken away" };
 function draw(focus) {
   if (DESK) return drawDesk(focus);
   follow();
@@ -1189,7 +1309,7 @@ function draw(focus) {
   const about = blind ? (K.blind_first ? `Mark the first ${K.blind_first} yourself, from the start of the list. Then you are shown the rest.` : `No list here, on purpose: mark each ${kd.one} yourself.`) + (P.pictures.length ? (kd.frame ? " Draw a frame round it on the page." : " Click its first word on the page, then its last word.") : " Copy it from the paper.")
     : g.empty ? `On ${g.pages.length > 1 ? "pages" : "page"} ${spans(g.pages)} no ${kd.one} was taken. Look through ${g.pages.length > 1 ? "them" : "it"}: is that right?${P.pictures.length && !kd.frame ? " If one is missing, click its first and its last word." : ""}`
     : K.way === "blind" && eachCount(P, K) != null ? "No list here, on purpose: write what is printed."
-    : !open.length ? "" : `${anyAnswer() ? "" : "Compare with the page. Wrong: click it. "}${PACK.only_given ? `Only the given cases are shown; the other ${kd.many} are not part of it.` : !anyAnswer() && MARKED.includes(K.type) && P.pictures.length ? "Missing (no colour on the page): " + (kd.frame ? "draw a frame round it." : "click its first and its last word.") : ""}`;
+    : !open.length ? "" : `${anyAnswer() ? "" : "Compare with the page. Wrong: click it. "}${PACK.only_given ? `Only the given cases are shown; the other ${kd.many} are not part of it.` : !anyAnswer() && MARKED.includes(K.type) && P.pictures.length ? "Missing (no frame on the page): " + (kd.frame ? "draw a frame round it." : "click its first and its last word.") : ""}`;
   const turnOf = new Map(MARKED.includes(K.type) && P.pictures.length ? rowsOf().map((r, n) => [keyOf(r), n % 2]) : []);
   const list = el("ol", { class: "lines" + (["citation", "link", "author", "heading"].includes(K.type) ? " far" : ""), id: "lines" }, ...g.rows.map(r => line(r, turnOf.get(keyOf(r)))));
   if (card && card.row.how === "new") list.append(el("li", { class: "on" }, card.node));
@@ -1213,7 +1333,7 @@ function line(r, n) {
   const j = judge(r), bad = j && j.good === false;
   const mark = bad ? "✗" : j && j.good ? "✓" : r.state === "open" ? "" : SIGN[r.state];
   const go = el("button", { type: "button", class: "line" + (num && !blank && !BLOCK.includes(K.type) ? " num" : ""), "data-key": key, onclick: () => openCard(r), onfocus: e => point(r, e.target.matches(":focus-visible") ? "key" : null), onpointerenter: () => point(r) }, ...inner, el("span", { class: "st" }, extra && !blank && !BLOCK.includes(K.type) ? el("span", { class: "x" }, extra) : null, el("span", { class: "do", "data-tip": blank ? "Write it" : "Change this answer" }, change())), el("span", { class: "tick", role: "img", "aria-label": bad ? "not right" : STATE[r.state] }, mark));
-  return el("li", { class: r.state + (n == null ? "" : " c" + n) + (r.state !== "open" && !bad ? " past" : "") + (bad ? " bad" : ""), onpointerenter: () => point(r) }, el("div", { class: "pair" }, go), verdict(r, j));
+  return el("li", { class: r.state + (n == null ? "" : " " + ofKind()) + (r.state !== "open" && !bad ? " past" : "") + (bad ? " bad" : ""), onpointerenter: () => point(r) }, el("div", { class: "pair" }, go), verdict(r, j));
 }
 function foot(g, open) {
   const kd = KINDS[K.type], need = el("span", { class: "soft", id: "said", role: "status" }), last = groups.every((x, i) => i === G || groupDone(x));
@@ -1334,7 +1454,7 @@ function makeCard(r, half, told) {
   const editor = small("Edit the text", () => { edit.open = true; c.refresh(false); const i = fields.querySelector(`#f-${kd.main}`); if (i) i.focus(); });
   const place = marks && !["equation", "table", "citation", "link"].includes(kind) && !blank;
   const next = () => { const l = rowsOf(), i = l.findIndex(x => keyOf(x) === keyOf(r)); return l.slice(i + 1).find(x => x.state !== "none"); };
-  const tip = el("p", { class: "soft advice" }, kd.frame ? "Wrong frame? Pull its edges or corners." + (kd.pages ? " It goes on on another page? Draw a frame there too." : "") : "Violet on the page: the words of this line. Click the first and the last word to take those instead; words outside the violet are added.");
+  const tip = el("p", { class: "soft advice" }, kd.frame ? "Wrong frame? Pull its edges or corners." + (kd.pages ? " It goes on on another page? Draw a frame there too." : "") : "The dashed frame on the page: the words of this line. Click the first and the last word to take those instead; words outside the frame are added.");
   const more = el("div", { class: "row", hidden: !remark.value }, small("I cannot tell", () => record("unsure")), small("Remark", () => { note.hidden = !note.hidden; if (!note.hidden) remark.focus(); }), small("What counts?", () => { help.hidden = !help.hidden; }));
   c.node = el("form", { class: "card1" }, el("button", { type: "button", class: "shut", title: "Close without a change (Esc)", "aria-label": "Close without a change", onclick: () => { shut(); draw(r.how === "new" ? "head" : keyOf(r)); } }, "×"), r.item && r.item.beside ? el("div", { class: "soft" }, r.item.beside) : kd.each === "ref" ? el("div", { class: "soft" }, targets(P, ["ref"])[r.i].name) : kd.each === "page" ? el("div", { class: "soft" }, `Page ${pageOf(r)} of the file`) : null, take, second, told && (told.should || told.none) ? el("div", { class: "verdict good" }, should(told, el("b", {}, "Practice: "))) : null,
     marks && !blank ? tip : null, frames, fields,
@@ -1518,7 +1638,7 @@ function resume() { if (DESK) return resumeDesk(); for (const p of PACK.papers) 
 let stopped = false;
 function welcome(box) {
   const again = S.sittings.length > 0, back = stopped ? "Stopped. Your place is kept." : "Welcome back"; stopped = false;
-  const how = el("ul", {}, el("li", {}, "You see a page of the paper and, beside it, the list of what a program took from it: each thing with its colour on the page, each in one line."), el("li", {}, "All right? One button for the whole page. Something wrong? Click its line, or its colour, and put it right."), el("li", {}, "No colour on a reference means it was not taken: click its first and its last word to add it."));
+  const how = el("ul", {}, el("li", {}, "You see a page of the paper and, beside it, the list of what a program took from it: each thing with its frame on the page, each in one line."), el("li", {}, "All right? One button for the whole page. Something wrong? Click its line, or its frame, and put it right."), el("li", {}, "No frame round a reference means it was not taken: click its first and its last word to add it."));
   if (PRACTICE) return box.replaceChildren(el("h1", {}, again ? back : PACK.title || "Practice"), el("section", { class: "card" }, el("p", {}, `${PACK.papers.length} invented papers to try the page on. Some lines are wrong on purpose. Here, and only here, the page tells you at once which ones.`), how, el("p", {}, "Nothing is counted, sent or saved as a file.")), el("button", { type: "button", onclick: () => begin("none") }, again ? "Go on" : "Begin"));
   const { open, note } = opener();
   const works = v => el("label", { class: "choice" }, el("input", { type: "radio", name: "works", value: v, checked: S.program != null && (S.program === "none") === (v === "no") }), el("span", {}, v === "no" ? "No" : "Yes (you are welcome; two people of one program count as one)"));
@@ -1540,7 +1660,7 @@ function welcome(box) {
 function lines(only = false) {
   stamp();
   const tool = PUBLIC && S.thanks && S.thanks.tool || S.program || "none", named = PUBLIC && tool === "none" ? {} : { program: tool }; // the public page does not ask: nothing is said
-  return WORK.lines(S, { type: "header", format: WORK.FORMAT, pack: PACK.id, who: PACK.reader, ...named, saved: clock(), ...(PUBLIC ? { thanks: S.thanks || false } : {}) }, { only, who: PACK.reader, tool: named, practice: id => !!(PACK.papers.find(p => p.id === id) || {}).practice });
+  return WORK.lines(S, { type: "header", format: WORK.FORMAT, pack: PACK.id, who: PACK.reader, ...named, saved: clock(), ...(PUBLIC ? { thanks: S.thanks || false } : {}) }, { only, who: PACK.reader, tool: named, timing: !PUBLIC, practice: id => !!(PACK.papers.find(p => p.id === id) || {}).practice });
 }
 function saveFile() {
   const text = lines().map(l => JSON.stringify(l)).join("\n") + "\n", url = URL.createObjectURL(new Blob([text], { type: "application/octet-stream" }));
@@ -1611,16 +1731,17 @@ function finish() {
   } }, "Copy my answers and open GitHub");
   const sentYet = () => el("div", { class: "row" }, el("strong", {}, "Did you press Create on GitHub?"), el("button", { type: "button", onclick: () => { WORK.markSent(S, { at: clock() }); if (DESK) undo = null; keep(); finish(); } }, "Yes, it is sent"), el("span", { class: "soft" }, "Until then they stay marked as not sent."));
   const named = thanks(ok => { send.disabled = save.disabled = !ok; }); named.read();
-  $("home").replaceChildren(el("h1", {}, `${n} answer${n === 1 ? "" : "s"} ready. Not sent yet.`), el("section", { class: "card" }, named.node, long ? el("p", {}, "Your answers are too long for the text field of GitHub. Save them as a file, ", link("open GitHub"), " and add the file there.") : [el("div", { class: "row" }, send), el("p", {}, "Paste them into the text field and press Create. This makes a public issue on GitHub under your own account; nothing was sent before.")], el("p", { class: "soft" }, "Send as often as you like: each time only what is new goes. They hold what you confirmed and corrected, your remarks, and when and how long you read."), told, el("div", { class: "row" }, save, file.button, file.open, back), file.note));
+  $("home").replaceChildren(el("h1", {}, `${n} answer${n === 1 ? "" : "s"} ready. Not sent yet.`), el("section", { class: "card" }, named.node, long ? el("p", {}, "Your answers are too long for the text field of GitHub. Save them as a file, ", link("open GitHub"), " and add the file there.") : [el("div", { class: "row" }, send), el("p", {}, "Paste them into the text field and press Create. This makes a public issue on GitHub under your own account; nothing was sent before.")], el("p", { class: "soft" }, "Send as often as you like: each time only what is new goes. They hold what you confirmed and corrected, the day, and your remarks."), told, el("div", { class: "row" }, back, save, file.button, file.open), file.note));
 }
 /* One line of help above the paper, until the first answer. */
+let fresh0 = null;
 function helpLine() {
-  document.documentElement.classList.toggle("working", !$("work").hidden); const h = $("help"); h.hidden = !(PUBLIC || PRACTICE) || $("work").hidden || anyAnswer();
+  document.documentElement.classList.toggle("working", !$("work").hidden); const h = $("help"); fresh0 ??= !anyAnswer(); h.hidden = !(PUBLIC || PRACTICE) || $("work").hidden || (DESK ? !fresh0 : anyAnswer()); // it stays for the whole first visit: nothing moves away under the hand
   h.textContent = PRACTICE ? "Practice with invented papers: some lines are wrong on purpose, and here the page tells you at once which. Nothing is counted or sent." : "Click a line to correct it, or press the button if all is right. Nothing is sent until you press Send.";
 }
 document.body.classList.toggle("public", !!PUBLIC); document.body.classList.toggle("sited", !!document.querySelector(".top")); // on the site its own script shows the tooltips
 { const n = document.querySelector(".top .numbers"); if (n) { const c = n.cloneNode(true); c.className = "version soft"; document.querySelector("#tools .push").before(c); } } // where the bar has no room for the numbers, they stand here
-if (PACK.look) { $("mode").append(el("a", { href: PACK.look, onclick: e => { const h = here(); e.currentTarget.href = PACK.look + (/^#part/.test(h) ? "" : h.replace(PLACE, "")); } }, "Look"), el("span", { "aria-current": "page" }, "Check")); $("mode").hidden = false; }
+if (PACK.look) { $("mode").append(el("a", { href: PACK.look, onclick: e => { if (DESK && P && !$("work").hidden) { const w = placeNow(); try { history.replaceState(null, "", w); } catch { /* the address stays as it is */ } e.currentTarget.href = PACK.look + w; return; } const h = here(); e.currentTarget.href = PACK.look + (/^#part/.test(h) ? "" : h.replace(PLACE, "")); } }, "Look"), el("span", { "aria-current": "page" }, "Check")); $("mode").hidden = false; }
 if (PUBLIC) $("stop").textContent = "Send";
 divider($("work"), $("left"), $("right"), "hardpapers-split", { stacked: true, scroller: $("sheets"), after: () => { if (P && K) paint(); } });
 $("pages").addEventListener("click", () => $("pages").setAttribute("aria-expanded", $("thumbs").classList.toggle("open")));
@@ -1647,7 +1768,7 @@ function here() {
 }
 function follow(hash = here()) { if (walked && PACK.papers.length === 1 && location.hash !== hash) try { history.replaceState(null, "", hash || location.pathname + location.search); } catch { /* the address stays as it is */ } }
 function openAddress(h) {
-  if (h === "send") return finish();
+  if (h === "send") return finish(); const w = DESK && WAY.read(h); if (w) return arrive(w);
   const m = /^part=([a-z]+)(?:&page=(\d+))?$/.exec(h); if (!m) return openAt(h);
   const p = P || PACK.papers[0], g = groupsIn(p).find(x => x[2] === m[1]); if (DESK) openTab(m[1]); else if (g) openPart(p, g[1]); if (m[2] && P && P.pictures.some(x => x.page === Number(m[2]))) toPage(Number(m[2]));
 }
@@ -1669,11 +1790,12 @@ function gather() {
 const rank = t => t.lost ? 3 : t.group === "Notes" ? 1 : t.group ? 2 : 0, inTab = (tab = TAB) => things.filter(t => t.part === tab).sort((a, b) => rank(a) - rank(b)), // as drawn
   pieces = t => [...t.parts, ...t.mentions.filter(m => m.first)], find1 = id => { for (const t of things) for (const x of pieces(t)) if (x.id === id) return { t, x, r: x.item.row, k: x.item.kind }; return null; };
 const stateOf = id => { const f = find1(id); return f ? f.r.state === "open" ? "" : f.r.state : ""; }, isOpen = x => x.item.row.state === "open";
-const tally = tab => { const l = things.filter(t => t.part === tab).flatMap(pieces); return { done: l.filter(x => !isOpen(x)).length, all: l.length, again: l.filter(x => isOpen(x) && S.before[x.id]).length }; };
+/* The place of a table and its cells are one answer of the data: it is checked when both are. */
+const tally = tab => { const l = things.filter(t => t.part === tab).flatMap(pieces), one = l.filter(x => !x.id.endsWith(PLACE) || !l.some(y => y.id + PLACE === x.id)), whole = x => !isOpen(x) && !l.some(y => y.id === x.id + PLACE && isOpen(y)); return { done: one.filter(whole).length, all: one.length, again: l.filter(x => isOpen(x) && S.before[x.id]).length }; };
 /* "None missing" is asked once for a tab, when nothing is open in it any more. A kind that two tabs share (captions, mentions) is closed with the later one. */
 const typesIn = tab => new Set([...things.filter(t => t.part === tab).flatMap(pieces).map(x => x.item.kind.type), ...TABS.GROUPS.find(g => g.key === tab).types.filter(kindOf)]);
 const unclosed = (tab, sure = new Set()) => [...typesIn(tab)].map(kindOf).filter(k => listed(P, k) && !S.lists[listKey(P, k)] && things.flatMap(pieces).every(x => x.item.kind !== k || !isOpen(x) || sure.has(x.id)));
-const tabDone = tab => { const n = tally(tab); return n.done === n.all && !unclosed(tab).length; }, tabKeys = () => TABS.GROUPS.map(g => g.key), filled = tab => things.some(t => t.part === tab);
+const tabDone = tab => things.filter(t => t.part === tab).flatMap(pieces).every(x => !isOpen(x)) && !unclosed(tab).length, tabKeys = () => TABS.GROUPS.map(g => g.key), filled = tab => things.some(t => t.part === tab);
 const unseenPages = tab => [...new Set(things.filter(t => t.part === tab).flatMap(pieces).flatMap(x => (listed(P, x.item.kind) ? x.item.marks || [] : []).map(m => m[0]).filter(n => !(S.seen[listKey(P, x.item.kind)] || []).includes(n))))].sort((a, b) => a - b);
 const allOver = () => tabKeys().every(t => !filled(t) || tabDone(t)), firstOpen = () => tabKeys().find(t => filled(t) && !tabDone(t)) || tabKeys().find(filled) || "paper";
 
@@ -1698,12 +1820,12 @@ let undo = null, step = -1e4, before1 = null;
 const photo = () => JSON.stringify({ done: S.done, own: S.own, lists: S.lists }), twice = () => { const now = performance.now(), soon = now - step < 450; step = now; return soon; }; // a double click is one click
 function undoLast() { if (!undo) return; const { was, tab } = undo; undo = null; if (card) shut(); Object.assign(S, JSON.parse(was)); keep(true); hot = null; if (TAB !== tab || $("work").hidden) openTab(tab); else drawDesk(); }
 function takeBack(id) { if (twice()) return; if (card) { if (card.changed()) return said("Finish the open one first."); shut(); } const was = photo(); delete S.done[id]; keep(true); undo = { was, tab: TAB, text: "1 taken back." }; hot = null; drawDesk(id); }
-const undoLine = () => undo && el("div", { class: "undo", role: "status" }, undo.text, el("button", { type: "button", class: "link", title: "Ctrl+Z", onclick: undoLast }, "Undo"));
+const undoLine = () => { const to = undo && undo.back || !card && back0; return undo || to ? el("div", { class: "undo", role: "status" }, undo ? undo.text : "Nothing was changed.", undo ? el("button", { type: "button", class: "link", title: "Ctrl+Z", onclick: undoLast }, "Undo") : null, to ? el("a", { class: "toread", href: PACK.look + to }, "Back to reading") : null) : null; };
 
 /* ---------- what a button confirms ---------- */
 const rowsShown = t => { const s = new Set(CARDS.seen(t, openedAll).map(m => m.id)); return [...t.parts.filter(p => p.role !== "cells" && roleShown(p.role)), ...t.mentions.filter(m => m.first && s.has(m.id) && roleShown(m.role))]; };
 const sureOf = list => list.flatMap(rowsShown).filter(x => isOpen(x) && x.item.row.item), restOf = list => list.flatMap(pieces).filter(isOpen).length - sureOf(list).length;
-function confirm1(list, close) {
+function confirm1(list, close) { back0 = null;
   if (card) { if (card.changed()) return said("Finish the open one first."); shut(); }
   if (twice()) return; const was = photo(), tab = TAB, sure = sureOf(list), s = lap(), n = sure.length, next = nextAfter(list);
   sure.forEach((x, i) => { S.done[x.id] = { vote: "same", at: day(), seconds: Math.floor(s / n) + (i < s % n ? 1 : 0), ...(n > 1 ? { together: n } : {}) }; });
@@ -1716,17 +1838,19 @@ function nextAfter(list) { const l = inTab(), i = Math.max(...list.map(t => l.fi
 function forward(next) {
   hot = null; if (tabDone(TAB)) return onwardDesk(); drawDesk(); if (next) bring(next); else { const f = document.querySelector(".need1"); if (f) f.scrollIntoView({ block: "nearest" }); }
 }
-function recorded(r, how) { const d = r.item && S.done[r.item.id]; if (before1) undo = { was: before1, tab: TAB, text: how === "none" ? "1 taken away." : d && d.vote === "same" ? "1 marked right." : d && d.vote === "cannot tell" ? "1 kept as “I cannot tell”." : r.item ? "1 corrected." : "1 added." }; before1 = null; hot = null; gather(); if (tabDone(TAB)) return onwardDesk(); drawDesk(r.item && r.item.id); }
+function recorded(r, how) { const d = r.item && S.done[r.item.id]; if (before1) undo = { was: before1, tab: TAB, text: how === "none" ? "1 taken away." : d && d.vote === "same" ? "1 marked right." : d && d.vote === "cannot tell" ? "1 kept as “I cannot tell”." : r.item ? "1 corrected." : "1 added." }; before1 = null; const came = back0; back0 = null; if (undo && came) undo.back = came; hot = null; gather(); if (!came && tabDone(TAB)) return onwardDesk(); drawDesk(r.item && r.item.id); const f = r.item && find1(r.item.id); if (f) { hot = f.r; hotId = r.item.id; paint(); litList(); } } // it stays the chosen one
 function onwardDesk() { const l = tabKeys(), i = l.indexOf(TAB), to = [...l.slice(i + 1), ...l.slice(0, i)].find(t => filled(t) && !tabDone(t)); if (to) openTab(to); else home(P); }
 const lastOne = (list, tab = TAB) => { const sure = new Set(sureOf(list).map(x => x.id)); return inTab(tab).flatMap(pieces).every(x => !isOpen(x) || sure.has(x.id)) && unclosed(tab, sure).length > 0; };
+/* A table is one answer, said in two steps: what is still to do stands in its card. */
+const half = t => { const c = t.parts.find(p => p.role === "cells"), p = t.parts.find(p => p.role === "picture"); return c && p && isOpen(c) !== isOpen(p) ? el("span", { class: "left" }, isOpen(c) ? `Its place is ${{ ok: "right", fixed: "corrected" }[p.item.row.state] || "done"}, its cells are not checked yet: open them` : "Its cells are done, its place is not checked yet") : null; };
 function footOf(t, alone) {
   if (alone || fresh1) return null; const n = sureOf([t]).length, rest = restOf([t]); if (!n && !rest) return null;
-  return el("div", { class: "cfoot" }, n ? el("button", { type: "button", class: "allof", onclick: () => confirm1([t], false) }, CARDS.svg(CARDS.icons.tick), n > 1 ? `All ${n} right` : "Right") : null);
+  return el("div", { class: "cfoot" }, half(t), n ? el("button", { type: "button", class: "allof", onclick: () => confirm1([t], false) }, CARDS.svg(CARDS.icons.tick), n > 1 ? `All ${n} right` : "Right") : null);
 }
 function groupFootOf(page, list) {
-  const n = sureOf(list).length, rest = restOf(list), of = page < 1e5 ? " on this page" : "", whole1 = n > 0 && lastOne(list) && !unseenPages(TAB).length; if (!n && !rest) return null;
-  const go = n ? el("button", { type: "button", class: "pgall", onclick: () => confirm1(list, whole1) }, CARDS.svg(CARDS.icons.tick), whole1 ? n > 1 ? `All ${n} right, none missing` : "Right, none missing" : n > 1 ? `All ${n} right${of}` : "Right") : null;
-  const foot1 = el("div", { class: "pgfoot" }, go, rest && list.length > 1 ? el("span", { class: "left" }, `${rest} more to see`) : null, whole1 && bareLine()); foot1.again = () => groupFootOf(page, list); return foot1;
+  const n = sureOf(list).length, rest = restOf(list), whole1 = n > 0 && lastOne(list) && !unseenPages(TAB).length; if (!n && !rest) return null;
+  const go = n ? el("button", { type: "button", class: "pgall", onclick: () => confirm1(list, whole1) }, CARDS.svg(CARDS.icons.tick), whole1 ? n > 1 ? `All ${n} right, none missing` : "Right, none missing" : n > 1 ? `All ${n} right` : "Right") : null;
+  const foot1 = el("div", { class: "pgfoot" }, list.length === 1 ? half(list[0]) : null, go, rest && list.length > 1 ? el("span", { class: "left" }, `${rest} more to see`) : null, whole1 && bareLine()); foot1.again = () => groupFootOf(page, list); return foot1;
 }
 /* Nothing is open in the tab any more: the last question is whether anything is missing. It is about the whole paper, so every page with something of the kind must have been in view. */
 function endFoot() {
@@ -1751,16 +1875,19 @@ function drawDesk(focus) {
   const bar = TAB === "paper" ? null : el("div", { class: "fbar" }, el("span", { class: "fset" }, ...Object.entries(WAYS).map(([k, v]) => chip(k, v[0]))), ROLES[TAB] && inTab().some(t => t.mentions.length) ? el("span", { class: "fset" }, ...ROLES[TAB].map(([k, v]) => chip("role:" + k, v))) : null, el("label", { class: "find" }, CARDS.svg(CARDS.icons.find), input),
     el("span", { class: "count", role: "status" }, sifted() ? `${here1.length} of ${all.length}` : `${all.length} ${one}`, sifted() ? el("button", { type: "button", class: "link", onclick: showAll }, "Show all") : null));
   const list = el("div", { class: "clist", tabIndex: -1 }); list.dataset.tab = TAB;
-  const drawn = CARDS.draw(list, shown, { part: TAB, fields: PACK.fields, picture: asPicture, state: stateOf, person: shownPerson, opened: openedAll, roles: roleShown, back: id => { const d = S.done[id]; return d && !d.sent ? () => takeBack(id) : null; }, news: id => !!S.before[id] && !stateOf(id), open: openId, light: (id, key) => lightId(id, key ? "key" : null),
+  const drawn = CARDS.draw(list, shown, { part: TAB, fields: PACK.fields, picture: asPicture, state: stateOf, person: shownPerson, opened: openedAll, roles: roleShown, back: id => { const d = S.done[id]; return d && !d.sent ? () => takeBack(id) : null; }, news: id => !!S.before[id] && !stateOf(id), open: openId, light: (id, key) => { if (key || !still) lightId(id, key ? "key" : null); },
     go: id => { const f = find1(id); if (f && f.r.marks.length) { lead = "page"; hot = f.r; hotId = id; goTo(f.r.marks); paint(); litList(); setTimeout(() => { lead = "list"; }, 400); } },
     more: id => card && card.row.how !== "new" && idOf(card.row) === id ? card.node : null, foot: footOf, groupFoot: groupFootOf, unfold: key => { openedAll.add(key); drawDesk(); }, fold: (name, on) => { if (openedAll.has(name) === on) return; if (on) openedAll.add(name); else openedAll.delete(name); },
     empty: sifted() ? "Nothing fits the filter." : `No ${({ figures: "figure", tables: "table", equations: "equation", references: "reference", structure: "heading" })[TAB] || "answer"} was found in this paper.` });
   const own1 = card && (card.row.how === "new" || !drawn.has(idOf(card.row))) ? el("div", { class: "newone" }, kindSwitch(), card.node) : null;
-  right.className = "cardpane desk"; const end = endFoot(); if (end) list.append(end); right.replaceChildren(...[bar, own1, list, undoLine()].filter(Boolean)); list.scrollTop = top; list.addEventListener("scroll", followList, { passive: true });
+  right.className = "cardpane desk"; const end = endFoot(); if (end) list.append(end); list.append(el("p", { class: "hintline" }, missingHint())); right.replaceChildren(...[bar, own1, list, undoLine()].filter(Boolean)); list.scrollTop = top; list.addEventListener("scroll", followList, { passive: true });
   nameKey(); follow();
   const need = el("span", { class: "soft", id: "said", role: "status" }); if (!card) (bar || list).append(need);
   paint(); litList(); if (card) card.node.scrollIntoView({ block: "nearest" }); else if (focus && focus !== "head") { const e = list.querySelector(`[data-id="${CSS.escape(focus)}"]`); if (e) e.focus({ preventScroll: true }); }
 }
+/* The list moves under a mouse that stands still: that is no pointing. */
+let still = false; addEventListener("pointerdown", () => { still = true; }, true); { let x = 0, y = 0; addEventListener("pointermove", e => { if (Math.abs(e.screenX - x) + Math.abs(e.screenY - y) > 2) { x = e.screenX; y = e.screenY; still = false; } }, true); }
+const missingHint = () => TAB === "paper" ? "An author or an address is missing? Click its first and its last word on the page." : `${{ figures: "A figure, a caption or a mention", tables: "A table, a caption or a mention", equations: "An equation or a mention", references: "A reference or a citation", structure: "A heading or a note" }[TAB]} is missing? ${["figures", "tables", "equations"].includes(TAB) ? "Draw a frame round it on the page, or click" : "Click"} its first and its last word${["figures", "tables", "equations"].includes(TAB) ? "" : " on the page"}.`;
 let hotId = null;
 function lightId(id, from) { if (card) return; const f = find1(id); if (!f || hotId === id && hot) return; hot = f.r; hotId = id; paint(); litList(); if (from === "key") seePlace(f.r.marks); if (from === "page") { const e = document.querySelector(`.clist [data-id="${CSS.escape(id)}"]`); if (e) e.scrollIntoView({ block: "nearest" }); } }
 const litList = () => { for (const e of document.querySelectorAll(".clist .piece")) e.classList.toggle("lit", !!hot && e.dataset.id === hotId); };
@@ -1782,7 +1909,7 @@ function thumbsDesk() {
   const list = inTab(), all = list.flatMap(pieces);
   for (const b of $("thumbs").children) {
     const n = Number(b.dataset.page), mine = all.flatMap(x => (x.item.marks || []).filter(m => m[0] === n).map(m => [m, isOpen(x)])), count = list.filter(t => t.page === n && !t.group).length, done = all.filter(x => (x.item.marks || []).some(m => m[0] === n)), over = done.length && !done.some(isOpen);
-    b.querySelector("svg").replaceChildren(...mine.map(([m, open]) => svgEl("rect", { class: open ? "todo" : "done", x: m[1], y: m[2], width: m[3] - m[1], height: m[4] - m[2] }))); b.querySelectorAll("i, .cnt, .fun").forEach(x => x.remove()); if (over) b.append(el("i", { "aria-hidden": "true" }, "✓"));
+    b.querySelector("svg").replaceChildren(...mine.map(([m, open]) => svgEl("rect", { class: `k-${TAB}${open ? "" : " done"}`, x: m[1], y: m[2], width: m[3] - m[1], height: m[4] - m[2] }))); b.querySelectorAll("i, .cnt, .fun").forEach(x => x.remove()); if (over) b.append(el("i", { "aria-hidden": "true" }, "✓"));
     if (count) b.append(el("span", { class: "cnt", "aria-hidden": "true" }, String(count)), el("span", { class: "fun" + (sieve.page === n ? " on" : ""), role: "button", title: sieve.page === n ? "All pages again" : "Only this page in the list", onclick: e => { e.stopPropagation(); sieve.page = sieve.page === n ? null : n; drawDesk(); } }, CARDS.svg(CARDS.icons.fun)));
     b.setAttribute("aria-label", `Page ${n}: ${count ? `${count} here${over ? ", all checked" : ""}` : "nothing of this part"}`);
   }
@@ -1803,16 +1930,29 @@ function openTab(tab, at = null) {
   $("home").hidden = true; $("work").hidden = false; $("overview").hidden = true; $("stop").hidden = false; helpLine(); if (first) { zoom = innerWidth < 600 ? 1.9 : 1; drawSheets(); }
   startTimer(); const old = document.querySelector(".clist"); if (old) old.dataset.tab = ""; drawDesk();
   const half = S.open; if (half && half.kind && !at && !(FIELDWISE && /metadata$/.test(half.kind) && !(half.content || {}).field)) { const k = kindOf(half.kind.split("/")[1]), r = k && (half.how === "new" ? null : within(k, () => rowsOf(P, k)).find(x => half.how === "draft" ? x.item && x.item.id === half.id : x.how === "own" && x.i === half.id)), f = r && find1(idOf(r, k)); if (f && f.t.part === TAB) { K = k; return makeCard(r, half); } }
-  const t = at || inTab().find(t => pieces(t).some(isOpen)) || inTab()[0]; if (t) { bring(CARDS.key(t)); const x = pieces(t).find(x => isOpen(x) && x.item.marks.length); if (!at && x && TAB !== "paper" && TAB !== "structure") { hot = x.item.row; hotId = x.id; paint(); litList(); } }
+  const t = at || inTab().find(t => pieces(t).some(isOpen)) || inTab()[0]; if (t) bring(CARDS.key(t)); // nothing is chosen yet: all frames in full colour until a click, a key or an address chooses one
 }
 function openOne(id) { P = PACK.papers[0]; gather(); const f = find1(id); if (!f) return openTab(firstOpen()); if (f.t.mentions.some(m => m.id === id)) openedAll.add(CARDS.key(f.t)); if (f.t.group) openedAll.add(f.t.group); openTab(f.t.part, f.t); const g = find1(id); hot = g.r; hotId = id; openId(id); }
+/* From reading to checking and back: the same part, the same thing chosen and in view, the pages at the same height (way.js). fix: its form is open, and after it one line leads back to the very place. */
+let cameAs = null, back0 = null;
+function arrive(w) {
+  P = PACK.papers[0]; gather(); cameAs = w.part; const own1 = w.item && [w.item + "@place", w.item].find(find1), f = own1 && find1(own1), half = S.open, same = half && half.how === "draft" && own1 && half.id === own1, still1 = () => { WAY.go($("sheets"), w.at); if (f && f.r.marks.length) seePlace(f.r.marks); lead = ""; };
+  if (w.fix && PACK.look) back0 = WAY.write({ ...w, fix: false });
+  if (w.fix && half && half.kind && !same) { const k = half.how === "draft" && find1(half.id); openTab(k ? k.t.part : f ? f.t.part : firstOpen()); if (card) return said("This one was begun before. Keep or close it first."); }
+  if (!f) { openTab(TABS.GROUPS.some(g => g.key === w.part) ? w.part : firstOpen()); return still1(); }
+  if (f.t.mentions.some(m => m.id === own1)) openedAll.add(CARDS.key(f.t)); if (f.t.group) openedAll.add(f.t.group);
+  if (same) { openTab(f.t.part); if (card) return still1(); } else openTab(f.t.part, f.t);
+  hot = find1(own1).r; hotId = own1; if (w.fix) openId(own1); else { paint(); litList(); }
+  const e = document.querySelector(`.clist [data-id="${CSS.escape(own1)}"]`) || document.querySelector(".clist .opened"); if (e) e.scrollIntoView({ block: "nearest" }); still1();
+}
+function placeNow() { const id = card ? card.row.item && card.row.item.id : hot && hotId, f = id && find1(id); return WAY.write({ part: cameAs === "all" ? "all" : TAB, item: f && !/^own:/.test(id) ? id.replace("@place", "") : null, at: WAY.height($("sheets")) }); }
 const resumeDesk = () => { P = PACK.papers[0]; gather(); openTab(firstOpen()); };
 
 /* ---------- something is missing: marked on the page, then said what it is ---------- */
 const CHOICE = { references: ["ref", "citation"], figures: ["caption", "link", "figure"], tables: ["caption", "link", "table-place"], equations: ["link", "equation"], structure: ["heading", "note"], paper: ["author", "affiliation"] }, CALLED = { ref: "A reference", citation: "A citation in the text", caption: "A caption", link: "A mention in the text", figure: "A figure", "table-place": "A table", equation: "An equation", heading: "A heading", note: "A note", author: "An author", affiliation: "An address" };
 const choices = () => CHOICE[TAB].filter(t => kindOf(t));
 function kindFor(frame) { const l = choices(); const t = frame ? l.find(t => KINDS[t].frame) : l.find(t => !KINDS[t].frame); return kindOf(t || l[0]); }
-function guessKind() { const t = textOf(card.sel.map(wordOf)), l = choices(), n = card.sel.length; const to = TAB === "references" ? n <= 4 && /^[\[(⁠\d]/.test(t) || n <= 6 && /\(?\d{4}[a-z]?\)?$/.test(t) ? "citation" : "ref" : TAB === "figures" || TAB === "tables" ? n > 4 ? "caption" : "link" : TAB === "equations" ? "link" : TAB === "structure" ? /^[*†‡§]|^\d{1,2} [A-Z]/.test(t) && n > 6 ? "note" : "heading" : K.type; return l.includes(to) ? to : K.type; }
+function guessKind() { const t = textOf(card.sel.map(wordOf)), l = choices(), n = card.sel.length; const to = TAB === "references" ? n <= 4 && /^[\[(⁠\d]/.test(t) || n <= 6 && /\(?\d{4}[a-z]?\)?$/.test(t) ? "citation" : "ref" : TAB === "figures" || TAB === "tables" ? n > 4 ? "caption" : "link" : TAB === "equations" ? /^[(（]?\s*(eqs?\.?|equations?|式|方程|公式)?\s*[(（]?\s*\d+[a-z]?\s*[)）]?[,.;]?$/i.test(t) ? "link" : "equation" : TAB === "structure" ? /^[*†‡§]|^\d{1,2} [A-Z]/.test(t) && n > 6 ? "note" : "heading" : K.type; return l.includes(to) ? to : K.type; }
 function becomes(type) {
   const was = card, sel = was.sel, boxes = was.boxes, area = was.area, k = kindOf(type); if (!k || k === K) return; card = null; K = k; makeCard({ how: "new", i: own().length, content: {}, marks: [], state: "open" }); if (!card) return; card.chosen = true; card.area = area;
   if (area) mark(...area); // drawn as a frame: the words in it, or the frame itself
@@ -1822,13 +1962,13 @@ function becomes(type) {
 }
 const kindSwitch = () => card.row.how !== "new" || !(card.sel.length || card.boxes.length) ? null : el("div", { class: "fset what1" }, ...choices().map(t => el("button", { type: "button", class: "fl" + (t === K.type ? " on" : ""), onclick: () => becomes(t) }, CALLED[t])));
 function marked1() { if (!DESK || !card || card.row.how !== "new" || card.chosen || !card.boxes.length) return; const to = card.sel.length ? guessKind() : K.type; if (to !== K.type) becomes(to); else { card.chosen = true; drawDesk(); } }
-/* All frames of the tab: two colours by turns, one for each thing. */
+/* All frames of the tab in the colour of its kind. The chosen one is drawn last, on top; done is paler and has a sign, never another colour. */
 function paintDesk() {
   for (const r of document.querySelectorAll("#sheets .mk")) r.remove();
-  const gone = card ? [idOf(card.row), card.join && idOf(card.join)] : [], rows = inTab().flatMap((t, n) => pieces(t).filter(x => x.item.row.state !== "none" && x.item.marks.length && !gone.includes(x.id) && x.role !== "cells").map(x => ({ x, n }))), all = [...rows.flatMap(({ x }) => x.item.marks), ...(card ? card.boxes : [])];
-  for (const { x, n } of rows) { const f = KINDS[x.item.kind.type], lit = !card && hot && hotId === x.id; shape(x.item.marks, `m${n % 2}${lit ? " hot" : isOpen(x) ? "" : " past"}${f.pages ? " area" : ""}`, f.pages ? [] : all); }
-  for (const { x } of rows) if (!isOpen(x)) seal(x.item.row);
-  if (card) { const k = KINDS[K.type]; shape(card.boxes, "pick" + (k.pages ? " area" : ""), all); if (k.frame) card.boxes.forEach(grips); if (card.second && !card.second.known) shape(card.second.marks, "m0 hot", all); if (card.first && card.first.word) shape([[card.first.page, ...card.first.word.slice(0, 4)]], "pick"); }
+  const gone = card ? [idOf(card.row), card.join && idOf(card.join)] : [], rows = inTab().flatMap(t => pieces(t).filter(x => x.item.row.state !== "none" && x.item.marks.length && !gone.includes(x.id) && x.role !== "cells").map(x => ({ x, part: t.part, lit: !card && !!hot && hotId === x.id }))).sort((a, b) => a.lit - b.lit), all = [...rows.flatMap(({ x }) => x.item.marks), ...(card ? card.boxes : [])];
+  for (const { x, part, lit } of rows) { const f = KINDS[x.item.kind.type]; shape(x.item.marks, `k-${part}${lit ? " lit" : isOpen(x) ? "" : " done"}${f.pages ? " area" : ""}`, f.pages ? [] : all); }
+  for (const { x } of rows) if (!isOpen(x)) seal(x.item.row); $("sheets").classList.toggle("somechosen", !!card || rows.some(r => r.lit));
+  if (card) { const k = KINDS[K.type]; shape(card.boxes, `k-${TAB} pick${k.pages ? " area" : ""}`, all); if (k.frame) card.boxes.forEach(grips); if (card.second && !card.second.known) shape(card.second.marks, `k-${TAB} lit`, all); if (card.first && card.first.word) shape([[card.first.page, ...card.first.word.slice(0, 4)]], `k-${TAB} pick`); }
 }
 const size1 = m => m.reduce((a, b) => a + (b[3] - b[1]) * (b[4] - b[2]), 0);
 function hitDesk(page, [x, y]) { return inTab().flatMap(pieces).filter(p => p.role !== "cells" && p.item.row.state !== "none" && p.item.marks.some(m => m[0] === page && inside([x, y, x, y], m))).sort((a, b) => size1(a.item.marks) - size1(b.item.marks))[0] || null; }

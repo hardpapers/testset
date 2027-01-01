@@ -1,0 +1,15 @@
+/* One colour for each kind of thing: the only place where they stand. Used by the page that shows a paper, by the page that checks it, and by the site.
+   --g-KIND: signs, lines under a tab, the edge of a card; lighter in the dark. --p-KIND: what is drawn on a page of a paper: paper is white in the dark too. A colour says what a thing is, never how far one is. --card-main: the grey of the card of a figure, Zotero's own (fill-quinary). */
+:root { --g-paper: #5b6068; --g-structure: #b07400; --g-figures: #b5305f; --g-tables: #33691e; --g-equations: #6a2fb5; --g-references: #245e91; --p-paper: #5b6068; --p-structure: #ad4a00; --p-figures: #b5305f; --p-tables: #33691e; --p-equations: #6a2fb5; --p-references: #245e91; --card-main: #0000000d; }
+@media (prefers-color-scheme: dark) { :root { --g-paper: #aeb3ba; --g-structure: #fbbf24; --g-figures: #f58fb0; --g-tables: #93cf6b; --g-equations: #c4a5ff; --g-references: #7db3e3; --card-main: #ffffff0f; } }
+.k-paper { --k: var(--g-paper); --p: var(--p-paper); } .k-structure { --k: var(--g-structure); --p: var(--p-structure); } .k-figures { --k: var(--g-figures); --p: var(--p-figures); }
+.k-tables { --k: var(--g-tables); --p: var(--p-tables); } .k-equations { --k: var(--g-equations); --p: var(--p-equations); } .k-references { --k: var(--g-references); --p: var(--p-references); }
+/* a frame on a page: thin and nearly clear, so that neighbours stay apart; the chosen one is thick and filled; what is done is paler */
+.mk[class*="k-"] { stroke: var(--p); stroke-width: 1.2; stroke-opacity: .8; stroke-linejoin: round; fill: var(--p); fill-opacity: .07; vector-effect: non-scaling-stroke; }
+.mk[class*="k-"].done { stroke-opacity: .4; fill-opacity: .025; } .mk[class*="k-"].lit { stroke-width: 2.6; stroke-opacity: 1; fill-opacity: .2; }
+/* while one is chosen the others keep a thin, pale line (.somechosen: the pane of the pages); what is pointed at is lit, on both sides */
+.somechosen .mk[class*="k-"]:not(.lit) { stroke-width: 1; stroke-opacity: .38; fill-opacity: 0; } .mk[class*="k-"].near:not(.lit), .mk[class*="k-"]:hover:not(.lit) { stroke-width: 2; stroke-opacity: 1; fill-opacity: .12; }
+.thing[class*="k-"].near { outline: 1.5px solid var(--k); outline-offset: -1px; }
+/* a card has an edge of its colour; chosen, it is outlined in it */
+.thing[class*="k-"] { border-left: 4px solid var(--k); } .thing[class*="k-"]:has(.lit) { outline-color: var(--k); }
+.parttabs [class*="k-"][aria-current] { border-bottom-color: var(--k); } .parttabs [class*="k-"] .fill { background: var(--k); }

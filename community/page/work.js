@@ -8,27 +8,29 @@ const WORK = (() => {
   const paperOf = id => id.split("-")[0], bare = id => id.replace(PLACE, "");
   const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   const counted = s => [...Object.values(s.done), ...Object.values(s.own).flat()].filter(Boolean);
-  const unsent = s => counted(s).filter(r => !r.sent).length;
+  /* How many answers: the place of a table and its cells are one answer of the data, said in two steps. */
+  const number = (s, ok = () => true) => new Set(Object.entries(s.done).filter(([, r]) => r && ok(r)).map(([id]) => bare(id))).size + Object.values(s.own).flat().filter(r => r && ok(r)).length;
+  const unsent = s => number(s, r => !r.sent);
   const load = paper => { try { const x = JSON.parse(localStorage.getItem(PRE + paper)); return x && x.state ? { ...fresh(), ...x.state } : null; } catch { return null; } };
-  const save = (paper, state, by = "") => localStorage.setItem(PRE + paper, JSON.stringify({ by, waiting: unsent(state), state }));
+  const save = (paper, state, by = "") => { localStorage.setItem(PRE + paper, JSON.stringify({ by, waiting: unsent(state), state })); dispatchEvent(new Event("mywork")); };  // the number in the bar follows
   const papers = () => { const out = []; try { for (let i = 0; i < localStorage.length; i++) if (localStorage.key(i).startsWith(PRE)) out.push(localStorage.key(i).slice(PRE.length)); } catch { /* this browser keeps nothing */ } return out.sort(); };
 
-  /* The lines of the saved file. only: just what was not sent yet, with the own answers it points to (again: true: they were sent before). */
-  function lines(s, head, { only = false, practice = () => false, who, tool = {} } = {}) {
-    const out = [head], about = id => id.endsWith(PLACE) ? { about: "place" } : {}, wanted = r => r && (!only || !r.sent), pr = p => practice(p) ? { practice: true } : {};
-    for (const { start, end, last, guessed, idle, sent } of s.sittings) if (!idle && !(only && sent)) out.push({ type: "sitting", start, end: end || last || start, ...(guessed || !end ? { guessed: true } : {}) });
+  /* The lines of the saved file. only: just what was not sent yet, with the own answers it points to (again: true: they were sent before). timing: how long one read; the public pages leave it out. */
+  function lines(s, head, { only = false, practice = () => false, who, tool = {}, timing = true } = {}) {
+    const untimed = ({ seconds, ...r }) => timing ? { seconds, ...r } : r, out = [head], about = id => id.endsWith(PLACE) ? { about: "place" } : {}, wanted = r => r && (!only || !r.sent), pr = p => practice(p) ? { practice: true } : {};
+    if (timing) for (const { start, end, last, guessed, idle, sent } of s.sittings) if (!idle && !(only && sent)) out.push({ type: "sitting", start, end: end || last || start, ...(guessed || !end ? { guessed: true } : {}) });
     const pointed = new Set(), point = c => { for (const t of [...(c && c.to || []), c && c.caption]) if (/^own:/.test(t || "")) pointed.add(t); };
     if (only) { for (const r of Object.values(s.done)) if (wanted(r)) point(r.content); for (let n = -1; n < pointed.size;) { n = pointed.size; for (const [key, l] of Object.entries(s.own)) l.forEach((a, i) => { if (a && (wanted(a) || pointed.has(`own:${key.split("/")[1]}:${i + 1}`))) point(a.content); }); } }
     for (const [key, l] of Object.entries(s.own)) {
       const [paper, kind] = key.split("/"), base = { paper, of: kind === "table-place" ? "table" : kind, ...(kind === "table-place" ? { about: "place" } : {}), ...pr(paper) };
-      l.forEach((a, i) => { if (!a) return; const again = only && a.sent && pointed.has(`own:${kind}:${i + 1}`); if (!wanted(a) && !again) return; const { marks, later, sent, ...rest } = a; out.push({ type: "answer", ...base, n: i + 1, saw: a.saw || (later ? "draft" : "nothing"), ...(later ? { later } : {}), ...rest, ...(again ? { again: true } : {}), ...(!only && sent ? { sent } : {}) }); });
+      l.forEach((a, i) => { if (!a) return; const again = only && a.sent && pointed.has(`own:${kind}:${i + 1}`); if (!wanted(a) && !again) return; const { marks, later, sent, ...rest } = a; out.push({ type: "answer", ...base, n: i + 1, saw: a.saw || (later ? "draft" : "nothing"), ...(later ? { later } : {}), ...untimed(rest), ...(again ? { again: true } : {}), ...(!only && sent ? { sent } : {}) }); });
     }
     for (const [id, d] of Object.entries(s.done)) {
       if (!wanted(d)) continue;
-      out.push({ type: "vote", item: bare(id), ...about(id), rev: d.rev, vote: d.vote, who, ...tool, saw: "draft", at: d.at, seconds: d.seconds || 0, ...(d.together ? { together: d.together } : {}), ...pr(paperOf(id)), ...(d.remark ? { remark: d.remark } : {}), ...(!only && d.sent ? { sent: d.sent } : {}) });
+      out.push({ type: "vote", item: bare(id), ...about(id), rev: d.rev, vote: d.vote, who, ...tool, saw: "draft", at: d.at, ...(timing ? { seconds: d.seconds || 0 } : {}), ...(d.together ? { together: d.together } : {}), ...pr(paperOf(id)), ...(d.remark ? { remark: d.remark } : {}), ...(!only && d.sent ? { sent: d.sent } : {}) });
       if (d.vote === "wrong") out.push({ type: "correction", item: bare(id), ...about(id), rev: d.rev + 1, ...(d.verdict ? { verdict: d.verdict } : { content: d.content }), ...(d.regions ? { regions: d.regions } : {}), ...pr(paperOf(id)) });
     }
-    for (const [key, l] of Object.entries(s.lists)) { if (!l || only && l.sent) continue; const [paper, kind] = key.split("/"), { sent, ...rest } = l; out.push({ type: "list", paper, of: kind === "table-place" ? "table" : kind, ...(kind === "table-place" ? { about: "place" } : {}), ...pr(paper), ...rest, ...(!only && sent ? { sent } : {}) }); }
+    for (const [key, l] of Object.entries(s.lists)) { if (!l || only && l.sent) continue; const [paper, kind] = key.split("/"), { sent, ...rest } = l; out.push({ type: "list", paper, of: kind === "table-place" ? "table" : kind, ...(kind === "table-place" ? { about: "place" } : {}), ...pr(paper), ...untimed(rest), ...(!only && sent ? { sent } : {}) }); }
     return out;
   }
 
@@ -71,6 +73,6 @@ const WORK = (() => {
   }
   /* After "it is sent": everything here belongs to that issue. */
   function markSent(s, sent) { for (const r of [...counted(s), ...Object.values(s.lists), ...s.sittings]) if (r && !r.sent) r.sent = sent; }
-  return { PRE, FORMAT, PLACE, fresh, paperOf, bare, counted, unsent, load, save, papers, lines, read, merge, markSent };
+  return { PRE, FORMAT, PLACE, fresh, paperOf, bare, counted, number, unsent, load, save, papers, lines, read, merge, markSent };
 })();
 if (typeof module !== "undefined") module.exports = WORK;

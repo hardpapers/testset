@@ -5,9 +5,9 @@ One HTML file for each reader. It holds the pictures of the pages, the questions
 ## For the reader
 
 1. Open the practice page first (a file of its own, three invented papers). It is not counted and saves no file. Then open your reading page in a browser.
-2. At the top, one tab for each group of parts, with how much of it is done. At the left every page small: a click goes there. In the middle the page of the paper, on the right the list of what was taken from it, one line each. Every line has its colour on the page: **yellow is still to look at, green is done; what has no colour was not taken.**
+2. At the top, one tab for each group of parts, with how much of it is done. At the left every page small: a click goes there. In the middle the page of the paper, on the right the list of what was taken from it, one line each. Every line has its frame on the page, in one colour for each kind of thing: references and citations blue, figures rose, tables green, equations violet, structure amber, what is about the paper grey. **A tick and a paler frame: done. A pencil: corrected. What has no frame was not taken.**
 3. **All right?** One button (or the key A) for the lines of one page, never for a whole paper. One line alone: click it, then “It is right”.
-4. **Something wrong?** Click the line, or its colour on the page. Then click the first and the last word it should have; what is taken changes as you click. A piece that stands elsewhere, as on the next page, is added when you mark it. Or: split in two, join with the next, not a reference at all, edit the text, I cannot tell.
+4. **Something wrong?** Click the line, or its frame on the page. Then click the first and the last word it should have; what is taken changes as you click. A piece that stands elsewhere, as on the next page, is added when you mark it. Or: split in two, join with the next, not a reference at all, edit the text, I cannot tell.
 5. **Something missing?** Click its first and its last word on the page. Start at the number if it has one: it goes into its own box.
 6. Pages on which nothing was taken come last, in one step: is that right?
 7. In some parts **no list is shown**, on purpose: mark everything yourself, in the same way.
@@ -111,7 +111,7 @@ In the browser only, under `hardpapers-work/1/<paper>`: one record for each pape
 
 ## The saved file (`testset-reading/1`)
 
-One JSON object a line: a header with the reader's number and the program they work on, the sittings, then the lines below. On a public page the header also says whether the person wants to be thanked by name: `"thanks": false`, or `"thanks": {"name": ..., "github": ..., "tool": ...}` with a name or a GitHub user name, or both.
+One JSON object a line: a header with the reader's number and the program they work on, the sittings, then the lines below. The public pages write no sittings and no `seconds`: how long somebody reads is not asked there. On a public page the header also says whether the person wants to be thanked by name: `"thanks": false`, or `"thanks": {"name": ..., "github": ..., "tool": ...}` with a name or a GitHub user name, or both.
 
 | `type` | Holds |
 |---|---|

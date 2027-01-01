@@ -15,17 +15,30 @@ def letters(text):
     return "".join(c for c in unicodedata.normalize("NFKD", text).lower() if c.isalnum())
 
 
-# Places that our pictures and word lists do not show: paper, page, box of the picture (origin top left), words in its place.
+# Places that our pictures and word lists do not show: paper, page, box of the picture (origin top left), lines in its place.
+# The first line says that it is ours, the others what is covered: only what really stands there.
 # The change is made in memory; the PDF that we pass on stays as published. The note of the paper says so.
-COVERED = [("exa005", 8, (304, 401, 546, 592), "Authors' biographies: see the PDF")]
+COVERED = [("exa005", 8, (304, 401, 546, 592), ("Covered by Hard Papers, not in the original.", "Under it: portraits, year and month of birth,", "e-mail addresses of two authors. They are in the PDF."))]
 
 
 def cover(pdf, name):
-    for paper, n, box, words in COVERED:
+    for paper, n, box, lines in COVERED:
         if paper == name:
-            pdf[n - 1].add_redact_annot(fitz.Rect(box), fill=(.91, .91, .91))
+            pdf[n - 1].add_redact_annot(fitz.Rect(box), fill=(1, 1, 1))
             pdf[n - 1].apply_redactions(images=fitz.PDF_REDACT_IMAGE_REMOVE)
-            pdf[n - 1].insert_textbox(fitz.Rect(box) + (0, (box[3] - box[1]) / 2 - 8, 0, 0), words, fontsize=10, align=fitz.TEXT_ALIGN_CENTER)
+            pdf[n - 1].draw_rect(fitz.Rect(box) + (1, 1, -1, -1), color=(.35, .42, .5), fill=(.96, .97, .98), width=.8, dashes="[4 3] 0")
+            pdf[n - 1].show_pdf_page(fitz.Rect(box), label(box[2] - box[0], box[3] - box[1], lines), 0)
+
+
+def label(width, height, lines):
+    """Our own words, in a plain type that is not the paper's. Drawn as outlines: nobody can take them for words of the paper."""
+    sheet = fitz.open()
+    page = sheet.new_page(width=width, height=height)
+    size, step = 9.5, 15
+    for k, line in enumerate(lines):
+        font = "hebo" if k == 0 else "helv"
+        page.insert_text(((width - fitz.get_text_length(line, font, size)) / 2, height / 2 + size / 3 + (k - (len(lines) - 1) / 2) * step), line, fontname=font, fontsize=size, color=(.16, .2, .25))
+    return fitz.open("pdf", fitz.open("svg", page.get_svg_image(text_as_path=True).encode("utf-8")).convert_to_pdf())
 
 
 AT = re.compile(r"""[^\s"'<>()\[\],;:⋆*†‡]*[@\uff20][^\s"'<>()\[\],;:⋆*†‡]*""")

@@ -10,6 +10,7 @@
   {"release": "0.1.5", "data": "0.2", "rules": "0.2", "scorer": "0.2", "date": "2027-01-01", "say": "website only: three ways to take part, one form, light and dark"},
   {"release": "0.1.6", "data": "0.3", "rules": "0.3", "scorer": "0.3", "date": "2027-01-01", "say": "a new checking page that keeps your answers; a paper in Chinese; one kind of paper; choices written into the rules; answers looked at a second time"},
   {"release": "0.1.7", "data": "0.3", "rules": "0.4", "scorer": "0.4", "date": "2027-01-01", "say": "Results of tools, provisional; the card begins with a few lines; a link may name a scheme; the printed number of a reference has a row of its own"},
-  {"release": "0.1.8", "data": "0.4", "rules": "0.5", "scorer": "0.5", "date": "2027-01-01", "say": "Title page field by field, keywords, mentions without a number"}
+  {"release": "0.1.8", "data": "0.4", "rules": "0.5", "scorer": "0.5", "date": "2027-01-01", "say": "Title page field by field, keywords, mentions without a number"},
+  {"release": "0.1.9", "data": "0.4", "rules": "0.5", "scorer": "0.5", "date": "2027-01-01", "say": "website only: one colour for each kind, one number for a paper"}
  ]
 }

@@ -1,8 +1,8 @@
 # Hard Papers
 
-**Test how well a tool reads scientific papers.** Difficult PDFs with the right answers, shared by everyone. Run your tool, see every mistake, and add the papers it finds hard. Website: <https://hardpapers.github.io/testset/>
+**A shared test set, so that tools read scientific papers better.** Difficult PDFs are collected with the right answer for each part of a paper, open to all, so that every tool can find its mistakes and improve. It is made together: everyone can add a paper, check an answer or test a tool. Website: <https://hardpapers.github.io/testset/>
 
-> **Version 0.1.8, first preview. Nothing here is validated yet**: 6 papers, 688 draft answers, 0 checked by people. A card made now says "Provisional".
+> **Version 0.1.9, first preview. Nothing here is validated yet**: 6 papers, 688 draft answers, 0 checked by people. A card made now says "Provisional".
 
 For any program that reads scientific PDFs: reference managers and their plugins, reference and metadata extractors, PDF converters, AI models and assistants, tools of publishers and libraries, accessibility tools. The same hard papers, checked answers and one scorer for all.
 

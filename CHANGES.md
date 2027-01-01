@@ -2,6 +2,15 @@
 
 Which answers changed from one version of the data to the next: `data/changes.jsonl`, explained in [versions](docs/versions.md).
 
+## 0.1.9, 1 January 2027: the website only, data 0.4 as before
+
+- Start page: it begins with the goal of the test set and how it is made together. The three ways to contribute come first. The five examples stand lower, as one block with tabs; each says why it is hard and which papers we look for, and shows under both pictures the text that one gets.
+- One colour for each kind of thing, the same on the page, in the list and on the tabs. What you choose is shown whole.
+- The card of a figure, a table or an equation shows everything at once: its picture, the whole caption and every place that mentions it.
+- Look and Check keep your place when you change from one to the other. A pencil on each item leads from Look to its correction.
+- "Checked" means the same on every page: two people have said that an answer is right, of a table both its place and its cells. What one person has checked so far is said beside it.
+- The part of a Chinese paper that we cover in our pictures now says that the cover is ours, and what is under it.
+
 ## 0.1.8, 1 January 2027: data 0.4, rules 0.5, scorer 0.5
 
 - The title page field by field (title, journal, dates, licence, abstract and more) and the keywords: new answers and rows of their own. A field that is not printed is named as such and not counted.
