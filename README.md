@@ -1,0 +1,53 @@
+# Hard Papers
+
+**A shared test set for programs that read scientific PDFs.** Website: <https://hardpapers.github.io/testset/>
+
+> **Version 0.1.0, first preview. Nothing here is validated yet**: 4 papers, 102 draft answers, 0 checked by people. Do not publish a score made with it.
+
+For any program that reads scientific PDFs: reference managers and their plugins, reference and metadata extractors, PDF converters, AI models and assistants, tools of publishers and libraries, accessibility tools. The same hard papers, checked answers and one scorer for all.
+
+## Does your program read something that others get wrong? Add it
+
+The set grows by the places that are hard. **A DOI alone is a full contribution.**
+
+- **By hand**: [fill in the form](https://hardpapers.github.io/testset/contribute.html), or open an [issue](https://github.com/hardpapers/testset/issues) with the DOI.
+- **With an AI**: give it [AGENTS.md](AGENTS.md). It prepares a file, you read it and send it.
+
+A case is welcome *because* your program solves it. It counts once two people who do not work on your program have confirmed the answer on the page.
+
+## Score your own program
+
+A program is scored **only on what it does**: references alone, headings alone, anything. What it does not do is printed as "no such feature", never as a zero. Matching to a library of records is one optional task; the library is a plain file of records, tied to no reference manager.
+
+1. Run your program on the PDFs in [data/pdfs](data/pdfs).
+2. Write one line for each paper, in the [output format](docs/format.md#output-of-a-program). The smallest example, headings only: [examples/minimal](examples/minimal/headings-only.jsonl).
+3. Check and score it. Python 3.9 or later, nothing to install, no connection:
+
+```
+python3 testset.py check --output my-A.jsonl --answers data/answers.jsonl
+python3 testset.py score --answers data/answers.jsonl --count-drafts --to card/ my-A.jsonl
+```
+
+`--count-drafts` is for trying it out: the answers are drafts, and the card says so.
+
+**We publish no ranking and no score of anybody's program.** Authors publish the card of their own program, if they wish.
+
+## What is here
+
+| Folder | Holds |
+|---|---|
+| [data/](data) | the papers, the draft answers, the licence of each paper |
+| [docs/](docs) | [what the right answer is](docs/definitions/00-common.md) for each kind, the [files](docs/format.md), the [scoring](docs/scoring.md), the [kinds of difficulty](docs/kinds-of-difficulty.md) |
+| [docs/adapters/](docs/adapters/README.md) | from a program's own output to this format; yours is welcome |
+| [examples/](examples) | invented papers: a small complete edition with libraries, votes and answers |
+| [schema/](schema) | the form of each file |
+| [testset.py](testset.py), testset_tools/, [tests/](tests) | check and score |
+| [CHANGES.md](CHANGES.md) | what changed in each version |
+
+## Who made this
+
+It was started by the author of a program that it can test. So the rules are public, no answer may come from a program that can be scored, and an answer counts only after people have confirmed it. The draft answers were written by a language model (Claude Opus 5.6) that looked at the pages. A program that uses the same family of models may not call its card independent of these drafts.
+
+## Licences
+
+The licences of the code and of the answers are [being settled](LICENCE-TO-COME.md). Planned: MIT for the code, CC BY 4.0 for answers and texts. Until then you may read, run and try everything here. Each paper keeps its own licence and its authors: [data/PAPERS.md](data/PAPERS.md).

@@ -1,0 +1,156 @@
+{
+ "id": "practice",
+ "reader": "c0000",
+ "title": "Reading page: practice",
+ "lessons": {
+  "pra001-com-0001": {
+   "answer": "no",
+   "why": "One was missing on this page.",
+   "expect": {
+    "page": 2,
+    "label": "5",
+    "text": "Prior S. A note on coffee rings. Inv Rev Lett. 2014;110:204501."
+   }
+  },
+  "pra001-ref-0001": {
+   "answer": "yes",
+   "why": "Authors, title, journal, year and pages are there, and nothing else."
+  },
+  "pra001-ref-0002": {
+   "answer": "no",
+   "why": "Two references were joined. Keep only the one with this number; the other has its own line.",
+   "expect": {
+    "label": "2",
+    "text": "Dane P. Films and threads. 2nd ed. Invented Press; 1994."
+   }
+  },
+  "pra001-ref-0003": {
+   "answer": "yes",
+   "why": "It holds the book it stands in, too: that is printed about this work."
+  },
+  "pra001-ref-0004": {
+   "answer": "no",
+   "why": "It goes on at the top of the next page: mark that piece too. The header of that page does not belong to it.",
+   "expect": {
+    "label": "4",
+    "text": "Voss T, Aldenham R, Prior S. On what becomes of a drop when the glass is cooled from below. J Invented Fluids. 2012;6:40-52. doi:10.99999/jif.2012.0040"
+   }
+  },
+  "pra001-ref-0006": {
+   "answer": "yes",
+   "why": "An institution is an author, and “accessed” belongs to the entry."
+  },
+  "pra001-ref-0007": {
+   "answer": "no",
+   "why": "“How to cite” describes this paper itself. It is no reference: “Not a reference” in its card."
+  },
+  "pra003-ref-0001": {
+   "answer": "yes",
+   "why": "As printed."
+  },
+  "pra003-ref-0002": {
+   "answer": "yes",
+   "why": "As printed."
+  },
+  "pra003-ref-0003": {
+   "answer": "yes",
+   "why": "As printed."
+  },
+  "pra003-ref-0004": {
+   "answer": "yes",
+   "why": "As printed."
+  },
+  "pra003-ref-0005": {
+   "answer": "yes",
+   "why": "As printed."
+  },
+  "pra003-ref-0006": {
+   "answer": "yes",
+   "why": "As printed."
+  },
+  "pra003-ref-0007": {
+   "answer": "yes",
+   "why": "As printed."
+  },
+  "pra003-ref-0008": {
+   "answer": "yes",
+   "why": "As printed."
+  },
+  "pra003-ref-0009": {
+   "answer": "no",
+   "why": "Its second line was left out.",
+   "expect": {
+    "label": "9",
+    "text": "Imre Z. On tea leaves in a stirred cup. Invented Kitchen Phys. 2007;4:12-6."
+   }
+  },
+  "pra003-ref-0010": {
+   "answer": "yes",
+   "why": "As printed."
+  },
+  "pra003-ref-0011": {
+   "answer": "yes",
+   "why": "As printed."
+  },
+  "pra003-ref-0012": {
+   "answer": "yes",
+   "why": "As printed."
+  }
+ },
+ "papers": [
+  {
+   "id": "pra001",
+   "pdf": "practice-1.pdf",
+   "practice": true,
+   "kinds": [
+    {
+     "type": "ref",
+     "way": "draft"
+    }
+   ]
+  },
+  {
+   "id": "pra002",
+   "pdf": "practice-2.pdf",
+   "practice": true,
+   "kinds": [
+    {
+     "type": "ref",
+     "way": "blind",
+     "right": [
+      {
+       "text": "Dane, P. (1994) Films and threads. Invented Press, Southport."
+      },
+      {
+       "text": "Vale, M. (2004a) Who owns the rain? Invented Law Review 7, 101-115."
+      },
+      {
+       "text": "Vale, M. (2004b) Rivers and their owners. Invented University Press. https://www.example.org/rivers"
+      }
+     ]
+    },
+    {
+     "type": "caption",
+     "way": "blind",
+     "right": [
+      {
+       "label": "1",
+       "text": "Fig. 1. Length of the thread against time. (a) In air. (b) In oil. Photo: L. Rousset, CC BY."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pra003",
+   "pdf": "practice-3.pdf",
+   "practice": true,
+   "kinds": [
+    {
+     "type": "ref",
+     "way": "draft"
+    }
+   ]
+  }
+ ]
+}

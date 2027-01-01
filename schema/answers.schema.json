@@ -1,0 +1,309 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Answers, format testset-answers/1: one JSON object a line",
+  "description": "Lines of the same type stand in reading order. The identifier says nothing about the order.",
+  "oneOf": [
+    {"$ref": "#/$defs/header"}, {"$ref": "#/$defs/paper"}, {"$ref": "#/$defs/complete"},
+    {"$ref": "#/$defs/ref"}, {"$ref": "#/$defs/match"}, {"$ref": "#/$defs/citation"},
+    {"$ref": "#/$defs/heading"}, {"$ref": "#/$defs/caption"}, {"$ref": "#/$defs/link"},
+    {"$ref": "#/$defs/pagelabel"}, {"$ref": "#/$defs/equation"}, {"$ref": "#/$defs/note"},
+    {"$ref": "#/$defs/metadata"}, {"$ref": "#/$defs/table"}, {"$ref": "#/$defs/fieldsof"},
+    {"$ref": "#/$defs/author"}, {"$ref": "#/$defs/affiliation"}
+  ],
+  "$defs": {
+    "paperid": {"type": "string", "pattern": "^[a-z]{1,8}[0-9]{3,5}$"},
+    "itemid": {"type": "string", "pattern": "^[a-z]{1,8}[0-9]{3,5}-(com|ref|mat|cit|hea|cap|lnk|pag|equ|not|met|tab|fie|aut|aff)-[0-9]{4}$"},
+    "partname": {"type": "string", "pattern": "^[a-z]{1,2}$"},
+    "rev": {"type": "integer", "minimum": 1},
+    "page": {"type": "integer", "minimum": 1},
+    "verdict": {"enum": ["required", "optional", "none"]},
+    "status": {"enum": ["draft", "confirmed", "validated", "disputed", "as-read"]},
+    "source": {"type": "string", "description": "where the draft came from: publisher file, LaTeX, model and version, person"},
+    "text": {"type": "string", "minLength": 1},
+    "texts": {"type": "array", "items": {"type": "string", "minLength": 1}, "description": "other accepted texts"},
+    "regions": {
+      "type": "array", "minItems": 1,
+      "description": "[page, x1, y1, x2, y2]; page of the file from 1; PDF user space of that page, before rotation",
+      "items": {"type": "array", "minItems": 5, "maxItems": 5, "items": {"type": "number"}}
+    },
+    "keys": {"type": "array", "items": {"type": "string", "pattern": "^[A-Z0-9]{8}$"}},
+    "side": {
+      "type": "object", "additionalProperties": false, "required": ["same", "version", "book"],
+      "properties": {"same": {"$ref": "#/$defs/keys"}, "version": {"$ref": "#/$defs/keys"}, "book": {"$ref": "#/$defs/keys"}}
+    },
+    "header": {
+      "type": "object", "additionalProperties": false, "required": ["type", "format", "edition", "date", "groups"],
+      "properties": {
+        "type": {"const": "header"}, "format": {"const": "testset-answers/1"},
+        "edition": {"type": "string", "minLength": 1}, "date": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+        "groups": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/group"}},
+        "note": {"type": "string"}
+      }
+    },
+    "group": {
+      "type": "object", "additionalProperties": false, "required": ["id", "kind", "shared"],
+      "description": "Each group of papers has its own results; there is never a common total.",
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z][a-z0-9-]{0,30}$"},
+        "kind": {"enum": ["drawn", "contributed", "development", "example"],
+          "description": "drawn: chosen without looking at any program; contributed: proposed by people; development: papers a named program was built on; example: chosen by hand to show how the set works, never in a published score"},
+        "program": {"type": "string", "minLength": 1, "description": "development only: the program built on these papers"},
+        "shared": {"type": "boolean", "description": "false if the PDFs may not be passed on; such a group stays outside the public files"},
+        "note": {"type": "string"}
+      }
+    },
+    "paper": {
+      "type": "object", "additionalProperties": false,
+      "required": ["type", "id", "group", "title", "structure", "pages", "licence", "sha256"],
+      "properties": {
+        "type": {"const": "paper"}, "id": {"$ref": "#/$defs/paperid"},
+        "title": {"$ref": "#/$defs/text"}, "authors": {"type": "array", "items": {"$ref": "#/$defs/text"}},
+        "doi": {"type": "string"}, "url": {"type": "string"},
+        "language": {"type": "string"},
+        "level": {"enum": [1, 2, 3], "description": "always given for drawn papers"},
+        "group": {"type": "string", "description": "id of a group in the header"},
+        "core": {"type": "boolean", "description": "true if the paper stays in every edition"},
+        "structure": {"type": "boolean", "description": "true if citations, outline, captions, links and page labels are scored for this paper; the other kinds are scored wherever they are validated"},
+        "pages": {"$ref": "#/$defs/page"},
+        "kinds": {"type": "array", "items": {"type": "string"}},
+        "licence": {"enum": ["CC-BY-4.0", "CC-BY", "CC-BY-3.0", "CC-BY-2.5", "CC-BY-2.0", "CC-BY-3.0-IGO", "CC0-1.0", "PDM-1.0", "invented", "not-shared"]},
+        "licence_line": {"type": "string", "description": "the words read in the paper itself"},
+        "licence_from": {"enum": ["paper", "record"], "description": "paper if absent; record: only the archive's or publisher's own record of the article says it. Such a PDF is never passed on"},
+        "licence_record": {"type": "object", "additionalProperties": false, "required": ["url", "words", "read_at"], "properties": {"url": {"$ref": "#/$defs/text"}, "words": {"$ref": "#/$defs/text"}, "read_at": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}"}}},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "sha256_c1": {"type": "string", "pattern": "^[0-9a-f]{64}$", "description": "of the copy without bookmarks, inner links and page labels"},
+        "sha256_c2": {"type": "string", "pattern": "^[0-9a-f]{64}$", "description": "of the copy that has no structure tree either"},
+        "tagged": {"type": "boolean", "description": "true if the PDF as published has a structure tree; false: run C2 leaves the paper out"},
+        "note": {"type": "string"}
+      }
+    },
+    "complete": {
+      "type": "object", "additionalProperties": false,
+      "required": ["type", "id", "paper", "rev", "verdict", "status", "of"],
+      "description": "Says that nothing of this type is missing for this paper.",
+      "properties": {
+        "type": {"const": "complete"}, "id": {"$ref": "#/$defs/itemid"}, "paper": {"$ref": "#/$defs/paperid"},
+        "rev": {"$ref": "#/$defs/rev"}, "verdict": {"$ref": "#/$defs/verdict"}, "status": {"$ref": "#/$defs/status"},
+        "of": {"enum": ["ref", "citation", "heading", "caption", "link", "equation", "note", "table", "author", "affiliation"]},
+        "note": {"type": "string"}
+      }
+    },
+    "ref": {
+      "type": "object", "additionalProperties": false,
+      "required": ["type", "id", "paper", "rev", "verdict", "status", "text"],
+      "properties": {
+        "type": {"const": "ref"}, "id": {"$ref": "#/$defs/itemid"}, "paper": {"$ref": "#/$defs/paperid"},
+        "rev": {"$ref": "#/$defs/rev"}, "verdict": {"$ref": "#/$defs/verdict"}, "status": {"$ref": "#/$defs/status"},
+        "source": {"$ref": "#/$defs/source"}, "note": {"type": "string"}, "kinds": {"type": "array", "items": {"type": "string"}},
+        "page": {"$ref": "#/$defs/page"}, "regions": {"$ref": "#/$defs/regions"},
+        "list": {"type": "string", "description": "name of the list, when the paper has several"},
+        "label": {"type": "string", "minLength": 1},
+        "text": {"$ref": "#/$defs/text"}, "texts": {"$ref": "#/$defs/texts"},
+        "parts": {
+          "type": "array", "minItems": 2,
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["part", "text"],
+            "properties": {"part": {"$ref": "#/$defs/partname"}, "text": {"$ref": "#/$defs/text"}, "fields": {"$ref": "#/$defs/fields"}}
+          }
+        },
+        "dois": {"type": "array", "items": {"type": "string", "pattern": "^10\\."}},
+        "urls": {"type": "array", "items": {"$ref": "#/$defs/text"}},
+        "doi_doubt": {"type": "boolean"},
+        "stands_for": {"$ref": "#/$defs/itemid"},
+        "fields": {"$ref": "#/$defs/fields"}
+      }
+    },
+    "person": {"type": "object", "additionalProperties": false, "properties": {
+          "family": {"type": "string"}, "given": {"type": "string"}, "name": {"type": "string", "description": "an institution or a group; not together with family"}}},
+    "author": {
+      "type": "object", "additionalProperties": false,
+      "description": "One author, in the printed order, with the affiliations the page gives.",
+      "required": ["type", "id", "paper", "rev", "verdict", "status", "name", "to"],
+      "properties": {
+        "type": {"const": "author"}, "id": {"$ref": "#/$defs/itemid"}, "paper": {"$ref": "#/$defs/paperid"},
+        "rev": {"$ref": "#/$defs/rev"}, "verdict": {"$ref": "#/$defs/verdict"}, "status": {"$ref": "#/$defs/status"},
+        "source": {"$ref": "#/$defs/source"}, "note": {"type": "string"},
+        "page": {"$ref": "#/$defs/page"}, "regions": {"$ref": "#/$defs/regions"}, "name": {"$ref": "#/$defs/person"},
+        "marks": {"type": "string", "description": "as printed: a,b,*"},
+        "to": {"type": "array", "items": {"$ref": "#/$defs/itemid"}},
+        "to_optional": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/itemid"}, "description": "addresses that may be this author's: on leave from, or one of several the page does not settle; giving them or not costs nothing"},
+        "link": {"enum": ["unknown"], "description": "the page prints addresses, but not which one is this author's; `to` is empty"},
+        "corresponding": {"enum": [true, false, "unknown"], "description": "left out: no; unknown: a sign that nothing explains"},
+        "also": {"type": "array", "minItems": 1, "description": "the same author printed once more in another form, as in a second language", "items": {
+          "type": "object", "additionalProperties": false, "required": ["page", "name"],
+          "properties": {"language": {"type": "string"}, "page": {"$ref": "#/$defs/page"}, "regions": {"$ref": "#/$defs/regions"},
+            "name": {"$ref": "#/$defs/person"}, "marks": {"type": "string"}}}}
+      }
+    },
+    "affiliation": {
+      "type": "object", "additionalProperties": false,
+      "description": "One address as printed. No e-mail address is ever written down.",
+      "required": ["type", "id", "paper", "rev", "verdict", "status", "text"],
+      "properties": {"unsure": {"type": "array", "items": {"enum": ["institutions", "departments", "city", "country"]}, "description": "nobody has asked, or the page does not settle it: giving it or not costs nothing"},
+        "also": {"type": "array", "minItems": 1, "description": "the same address printed once more in another form: in a second language, or fuller", "items": {
+          "type": "object", "additionalProperties": false, "required": ["page", "text"],
+          "properties": {"language": {"type": "string"}, "page": {"$ref": "#/$defs/page"}, "regions": {"$ref": "#/$defs/regions"},
+            "mark": {"type": "string", "minLength": 1}, "text": {"$ref": "#/$defs/text"}, "texts": {"$ref": "#/$defs/texts"}, "parts": {"$ref": "#/$defs/addressparts"}}}},
+        "type": {"const": "affiliation"}, "id": {"$ref": "#/$defs/itemid"}, "paper": {"$ref": "#/$defs/paperid"},
+        "rev": {"$ref": "#/$defs/rev"}, "verdict": {"$ref": "#/$defs/verdict"}, "status": {"$ref": "#/$defs/status"},
+        "source": {"$ref": "#/$defs/source"}, "note": {"type": "string"},
+        "kinds": {"type": "array", "items": {"type": "string"}},
+        "page": {"$ref": "#/$defs/page"}, "regions": {"$ref": "#/$defs/regions"},
+        "mark": {"type": "string", "minLength": 1}, "text": {"$ref": "#/$defs/text"}, "texts": {"$ref": "#/$defs/texts"},
+        "parts": {"$ref": "#/$defs/addressparts"}
+      }
+    },
+    "addressparts": {
+      "type": "object", "additionalProperties": false, "description": "Only what is printed; a country that everybody knows but is not there is absent.",
+      "properties": {"institutions": {"$ref": "#/$defs/texts"}, "departments": {"$ref": "#/$defs/texts"}, "city": {"$ref": "#/$defs/text"}, "country": {"$ref": "#/$defs/text"}}
+    },
+    "fieldsof": {
+      "type": "object", "additionalProperties": false,
+      "description": "The fields of one entry, or of one part of it, checked apart from the entry.",
+      "required": ["type", "id", "paper", "rev", "verdict", "status", "ref", "fields"],
+      "properties": {
+        "type": {"const": "fields"}, "id": {"$ref": "#/$defs/itemid"}, "paper": {"$ref": "#/$defs/paperid"},
+        "rev": {"$ref": "#/$defs/rev"}, "verdict": {"$ref": "#/$defs/verdict"}, "status": {"$ref": "#/$defs/status"},
+        "source": {"$ref": "#/$defs/source"}, "note": {"type": "string"},
+        "ref": {"$ref": "#/$defs/itemid"}, "part": {"$ref": "#/$defs/partname"}, "fields": {"$ref": "#/$defs/fields"},
+        "unsure": {"type": "array", "items": {"enum": ["authors", "title", "container", "year", "volume", "issue", "first_page", "last_page", "publisher"]}, "description": "nobody has asked, or the page does not settle it: giving it or not costs nothing"}
+      }
+    },
+    "fields": {
+      "type": "object", "additionalProperties": false,
+      "description": "Inside a reference they are only an unchecked help to place marks; those that are scored stand in an item of their own.",
+      "properties": {
+        "authors": {"type": "array", "items": {"$ref": "#/$defs/person"}},
+        "more_authors": {"type": "boolean"},
+        "title": {"type": "string"}, "container": {"type": "string"}, "year": {"type": "string"},
+        "volume": {"type": "string"}, "issue": {"type": "string"}, "first_page": {"type": "string"}, "last_page": {"type": "string"},
+        "publisher": {"type": "string"},
+        "kind": {"enum": ["article", "book", "chapter", "conference", "thesis", "report", "web", "software", "data", "law", "preprint", "patent", "other"]}
+      }
+    },
+    "match": {
+      "type": "object", "additionalProperties": false,
+      "required": ["type", "id", "paper", "rev", "verdict", "status", "ref", "group"],
+      "properties": {
+        "type": {"const": "match"}, "id": {"$ref": "#/$defs/itemid"}, "paper": {"$ref": "#/$defs/paperid"},
+        "rev": {"$ref": "#/$defs/rev"}, "verdict": {"$ref": "#/$defs/verdict"}, "status": {"$ref": "#/$defs/status"},
+        "source": {"$ref": "#/$defs/source"}, "note": {"type": "string"},
+        "ref": {"$ref": "#/$defs/itemid"}, "part": {"$ref": "#/$defs/partname"},
+        "group": {"enum": ["ordinary", "lookalike", "damaged", "other"]},
+        "trap": {"enum": ["same-author-year", "near-title", "preprint-published", "chapter-book", "no-title-neighbour", "yearly-report", "about-the-work", "other-edition", "other-language-or-short-title"]},
+        "A": {"$ref": "#/$defs/side", "description": "left out: nobody has asked for this library"}, "B": {"$ref": "#/$defs/side"}
+      }
+    },
+    "citation": {
+      "type": "object", "additionalProperties": false,
+      "required": ["type", "id", "paper", "rev", "verdict", "status", "page", "text", "to"],
+      "properties": {
+        "type": {"const": "citation"}, "id": {"$ref": "#/$defs/itemid"}, "paper": {"$ref": "#/$defs/paperid"},
+        "rev": {"$ref": "#/$defs/rev"}, "verdict": {"$ref": "#/$defs/verdict"}, "status": {"$ref": "#/$defs/status"},
+        "source": {"$ref": "#/$defs/source"}, "note": {"type": "string"},
+        "page": {"$ref": "#/$defs/page"}, "regions": {"$ref": "#/$defs/regions"}, "text": {"$ref": "#/$defs/text"},
+        "to": {"type": "array", "items": {"$ref": "#/$defs/itemid"}},
+        "to_optional": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/itemid"}, "description": "targets the page does not settle; giving them or not costs nothing"}
+      }
+    },
+    "link": {
+      "type": "object", "additionalProperties": false,
+      "required": ["type", "id", "paper", "rev", "verdict", "status", "page", "text", "to"],
+      "properties": {
+        "type": {"const": "link"}, "id": {"$ref": "#/$defs/itemid"}, "paper": {"$ref": "#/$defs/paperid"},
+        "rev": {"$ref": "#/$defs/rev"}, "verdict": {"$ref": "#/$defs/verdict"}, "status": {"$ref": "#/$defs/status"},
+        "source": {"$ref": "#/$defs/source"}, "note": {"type": "string"},
+        "page": {"$ref": "#/$defs/page"}, "regions": {"$ref": "#/$defs/regions"}, "text": {"$ref": "#/$defs/text"},
+        "to": {"type": "array", "items": {"$ref": "#/$defs/itemid"}},
+        "to_optional": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/itemid"}, "description": "targets the page does not settle; giving them or not costs nothing"}
+      }
+    },
+    "heading": {
+      "type": "object", "additionalProperties": false,
+      "required": ["type", "id", "paper", "rev", "verdict", "status", "title"],
+      "properties": {
+        "type": {"const": "heading"}, "id": {"$ref": "#/$defs/itemid"}, "paper": {"$ref": "#/$defs/paperid"},
+        "rev": {"$ref": "#/$defs/rev"}, "verdict": {"$ref": "#/$defs/verdict"}, "status": {"$ref": "#/$defs/status"},
+        "source": {"$ref": "#/$defs/source"}, "note": {"type": "string"}, "kinds": {"type": "array", "items": {"type": "string"}},
+        "page": {"$ref": "#/$defs/page"}, "regions": {"$ref": "#/$defs/regions"},
+        "label": {"type": "string", "minLength": 1}, "title": {"$ref": "#/$defs/text"}, "titles": {"$ref": "#/$defs/texts"},
+        "level": {"type": "integer", "minimum": 1}
+      }
+    },
+    "caption": {
+      "type": "object", "additionalProperties": false,
+      "required": ["type", "id", "paper", "rev", "verdict", "status", "kind", "text"],
+      "properties": {
+        "type": {"const": "caption"}, "id": {"$ref": "#/$defs/itemid"}, "paper": {"$ref": "#/$defs/paperid"},
+        "rev": {"$ref": "#/$defs/rev"}, "verdict": {"$ref": "#/$defs/verdict"}, "status": {"$ref": "#/$defs/status"},
+        "source": {"$ref": "#/$defs/source"}, "note": {"type": "string"},
+        "page": {"$ref": "#/$defs/page"}, "regions": {"$ref": "#/$defs/regions"},
+        "kind": {"enum": ["figure", "table", "scheme", "plate", "box", "algorithm", "video", "other"]},
+        "label": {"type": "string", "minLength": 1}, "text": {"$ref": "#/$defs/text"}, "texts": {"$ref": "#/$defs/texts"}
+      }
+    },
+    "pagelabel": {
+      "type": "object", "additionalProperties": false,
+      "required": ["type", "id", "paper", "rev", "verdict", "status", "page"],
+      "properties": {
+        "type": {"const": "pagelabel"}, "id": {"$ref": "#/$defs/itemid"}, "paper": {"$ref": "#/$defs/paperid"},
+        "rev": {"$ref": "#/$defs/rev"}, "verdict": {"$ref": "#/$defs/verdict"}, "status": {"$ref": "#/$defs/status"},
+        "source": {"$ref": "#/$defs/source"}, "note": {"type": "string"},
+        "page": {"$ref": "#/$defs/page"}, "label": {"type": "string", "minLength": 1}, "labels": {"$ref": "#/$defs/texts"}
+      }
+    },
+    "equation": {
+      "type": "object", "additionalProperties": false,
+      "required": ["type", "id", "paper", "rev", "verdict", "status"],
+      "properties": {
+        "type": {"const": "equation"}, "id": {"$ref": "#/$defs/itemid"}, "paper": {"$ref": "#/$defs/paperid"},
+        "rev": {"$ref": "#/$defs/rev"}, "verdict": {"$ref": "#/$defs/verdict"}, "status": {"$ref": "#/$defs/status"},
+        "source": {"$ref": "#/$defs/source"}, "note": {"type": "string"},
+        "page": {"$ref": "#/$defs/page"}, "regions": {"$ref": "#/$defs/regions"},
+        "label": {"type": "string", "minLength": 1}, "latex": {"type": "string"}, "chemical": {"type": "boolean"}
+      }
+    },
+    "note": {
+      "type": "object", "additionalProperties": false,
+      "required": ["type", "id", "paper", "rev", "verdict", "status", "where", "text"],
+      "properties": {
+        "type": {"const": "note"}, "id": {"$ref": "#/$defs/itemid"}, "paper": {"$ref": "#/$defs/paperid"},
+        "rev": {"$ref": "#/$defs/rev"}, "verdict": {"$ref": "#/$defs/verdict"}, "status": {"$ref": "#/$defs/status"},
+        "source": {"$ref": "#/$defs/source"}, "note": {"type": "string"},
+        "page": {"$ref": "#/$defs/page"}, "regions": {"$ref": "#/$defs/regions"},
+        "mark": {"type": "string"}, "called": {"$ref": "#/$defs/page", "description": "the page where the mark stands in the text"}, "where": {"enum": ["foot", "end", "table", "author"]},
+        "says": {"enum": ["corresponding", "contact", "present-address", "deceased", "equal-contribution", "other"], "description": "only with where: author"},
+        "authors": {"type": "array", "items": {"$ref": "#/$defs/itemid"}, "description": "the authors meant; only with where: author"}, "text": {"$ref": "#/$defs/text"}
+      }
+    },
+    "metadata": {
+      "type": "object", "additionalProperties": false,
+      "required": ["type", "id", "paper", "rev", "verdict", "status"],
+      "properties": {
+        "type": {"const": "metadata"}, "id": {"$ref": "#/$defs/itemid"}, "paper": {"$ref": "#/$defs/paperid"},
+        "rev": {"$ref": "#/$defs/rev"}, "verdict": {"$ref": "#/$defs/verdict"}, "status": {"$ref": "#/$defs/status"},
+        "source": {"$ref": "#/$defs/source"}, "note": {"type": "string"},
+        "title": {"type": "string"}, "subtitle": {"type": "string"}, "other_titles": {"$ref": "#/$defs/texts"},
+        "doi": {"type": "string"}, "year": {"type": "string"},
+        "container": {"type": "string"}, "volume": {"type": "string"}, "issue": {"type": "string"}, "pages": {"type": "string"},
+        "abstracts": {"$ref": "#/$defs/texts"}, "keywords": {"type": "array", "items": {"type": "string"}},
+        "unsure": {"type": "array", "items": {"enum": ["title", "doi"]}, "description": "nobody has asked, or the page does not settle it: giving it or not costs nothing"}
+      }
+    },
+    "table": {
+      "type": "object", "additionalProperties": false,
+      "required": ["type", "id", "paper", "rev", "verdict", "status"],
+      "properties": {
+        "type": {"const": "table"}, "id": {"$ref": "#/$defs/itemid"}, "paper": {"$ref": "#/$defs/paperid"},
+        "rev": {"$ref": "#/$defs/rev"}, "verdict": {"$ref": "#/$defs/verdict"}, "status": {"$ref": "#/$defs/status"},
+        "source": {"$ref": "#/$defs/source"}, "note": {"type": "string"},
+        "page": {"$ref": "#/$defs/page"}, "regions": {"$ref": "#/$defs/regions"},
+        "caption": {"$ref": "#/$defs/itemid"}, "picture": {"type": "boolean"},
+        "rows": {"type": "array", "items": {"type": "array", "items": {
+          "type": "object", "additionalProperties": false, "required": ["text"],
+          "properties": {"text": {"type": "string"}, "header": {"type": "boolean"},
+            "colspan": {"type": "integer", "minimum": 1}, "rowspan": {"type": "integer", "minimum": 1}}}}}
+      }
+    }
+  }
+}

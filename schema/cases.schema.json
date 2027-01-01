@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Contributed cases, format testset-cases/1: one JSON object a line, first the header, then one line for each case",
+  "oneOf": [{"$ref": "#/$defs/header"}, {"$ref": "#/$defs/case"}],
+  "$defs": {
+    "text": {"type": "string", "minLength": 1},
+    "header": {
+      "type": "object", "additionalProperties": false, "required": ["format", "program", "ai"],
+      "properties": {
+        "format": {"const": "testset-cases/1"},
+        "by": {"type": "string", "description": "a name or pseudonym for the list of contributors; left out: nobody is named"},
+        "program": {"type": "string", "minLength": 1, "description": "the program for reading PDFs that the contributor works on, or none"},
+        "ai": {"type": "string", "minLength": 1, "description": "the AI (name and version) that prepared the cases, or none"},
+        "date": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+        "note": {"type": "string"}
+      }
+    },
+    "case": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "doi": {"type": "string", "pattern": "^10\\.[0-9]{4,}/"}, "url": {"type": "string", "pattern": "^https?://"},
+        "title": {"$ref": "#/$defs/text", "description": "title of the paper"},
+        "licence": {"enum": ["CC-BY", "CC-BY-2.0", "CC-BY-2.5", "CC-BY-3.0", "CC-BY-3.0-IGO", "CC-BY-4.0", "CC0-1.0", "PDM-1.0", "other", "unknown"]},
+        "licence_line": {"$ref": "#/$defs/text", "description": "the words printed in the paper itself"},
+        "page": {"type": "integer", "minimum": 1, "description": "page of the PDF file, counted from 1"},
+        "kind": {"enum": ["reference", "citation", "link", "heading", "caption", "equation", "note", "page-number", "author", "affiliation", "other"]},
+        "hard": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/text"}, "description": "names from docs/kinds-of-difficulty.md, or new ones"},
+        "why": {"$ref": "#/$defs/text", "description": "one or two sentences: what is hard here"},
+        "read_from": {"enum": ["page image", "text of the file", "not looked at"]},
+        "answer": {
+          "type": "object", "additionalProperties": false,
+          "properties": {
+            "text": {"$ref": "#/$defs/text"}, "label": {"$ref": "#/$defs/text"}, "doi": {"type": "string", "pattern": "^10\\."},
+            "works": {"type": "array", "minItems": 2, "items": {"$ref": "#/$defs/text"}, "description": "a reference that holds several works: each one alone"},
+            "ends_on_page": {"type": "integer", "minimum": 1},
+            "points_to": {"type": "array", "items": {"$ref": "#/$defs/text"}, "description": "empty: it points to nothing in this paper"},
+            "title": {"$ref": "#/$defs/text"}, "level": {"type": "integer", "minimum": 1},
+            "of": {"enum": ["figure", "table", "scheme", "plate", "box", "algorithm", "video", "other"]},
+            "mark": {"$ref": "#/$defs/text"}, "printed": {"$ref": "#/$defs/text"}, "name": {"$ref": "#/$defs/text"},
+            "affiliations": {"type": "array", "items": {"$ref": "#/$defs/text"}},
+            "nothing_here": {"const": true}, "cannot_tell": {"$ref": "#/$defs/text", "description": "why the page does not settle it"}
+          }
+        }
+      }
+    }
+  }
+}

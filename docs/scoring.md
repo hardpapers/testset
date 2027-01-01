@@ -1,0 +1,134 @@
+# Scoring
+
+```
+python3 testset.py score --answers answers.jsonl --info info.json --to card/ my-A.jsonl my-B.jsonl my-C.jsonl
+```
+
+It needs Python 3.9 or later and nothing else, opens no connection, and gives the same bytes every time. It writes:
+
+- `card.md`, the card to publish, always with the same rows;
+- `card.json`, the same for machines, with all counts;
+- `faults.tsv`, every single fault with the answer's identifier, to look at or to contest.
+
+With a run missing, the card says PARTIAL. Each [group of papers](format.md#groups-of-papers) has its own table, and no figure adds up two groups.
+
+## How things are paired
+
+Each kind is paired **one to one**: as many pairs as possible, and among those the best total likeness. So the order of a program's list does not matter, and two near twins cannot both take the same answer. A thing can only be paired with the answer it is most like, so a repeated entry does not stand for a missing twin.
+
+| Kind | May be a pair if | Preferred |
+|---|---|---|
+| References | similarity 0.80 or more (0.70 and 0.90 for the side figures); an entry with several works: all its parts, else the whole | the more similar, then same page, then same number |
+| Headings | title similarity 0.80 or more | same or near page |
+| Captions | same kind and number on the same page, or text similarity 0.80 or more | same number, then same page |
+| Citations and links | same page and same target | same printed words first |
+| Equations | same number, or same place | number and page, then place |
+| Notes | text similarity 0.80 or more | the more similar, then page, mark, place of the mark |
+| Authors | same family name, initials among the printed ones | same place among the names around |
+| Affiliations | text similarity 0.50 or more | the more similar, then same mark, then same page |
+| Tables | same page, and same number or common cells | same number, then more common cells |
+
+Similarity and cleaning are defined in [the common page](definitions/00-common.md). The distance is counted with whole numbers, so no computer rounds differently.
+
+**Why 0.80.** GROBID's evaluation uses the same distance, relative to the longer of the two texts, with 0.80 ([`minLevenshteinDistance` in its code](https://github.com/kermitt2/grobid/blob/master/grobid-trainer/src/main/java/org/grobid/trainer/evaluation/EndToEndEvaluation.java), read 29 December 2026). With 0.70 and 0.90 beside it, everybody sees how much hangs on the choice.
+
+Items with the verdict `none` are paired last, with what the real ones leave ([the rules](definitions/00-common.md#verdict-is-it-one-or-not)). A printed number or a place that fits both means the real one, unless the mark names the very page of the other.
+
+All marks on one badly read entry are taken together: once a mark has shown which entry it is, the others count there too.
+
+## What becomes of each thing a program gives
+
+- **right**: paired with a required, validated item;
+- **wrong**: paired with text known to be no such thing, or with nothing while the list is validated as complete;
+- **set aside**: paired with an optional item or one that is not validated yet, or with nothing while completeness is not validated. Set-aside things are taken out of "shown".
+
+## The rows
+
+| Row | Top | Bottom |
+|---|---|---|
+| References read correctly | entries paired at 0.80, or given in all their parts | required entries |
+| Shown but not a correct reference | wrong entries: pieces, glued entries, repeated ones, invented ones | shown minus set aside |
+| Printed DOIs (addresses) right | the same DOI | DOIs printed in the entries that were read |
+| DOIs (addresses) given that are not the printed ones | broken or added ones | all given in the entries that were read |
+| Works found when present | right marks | works present in that library |
+| Wrong record when present | marks on another record | the same |
+| False marks when absent | marks | the same works, in the other library, where they are absent and their entry was read |
+| The same three rows for look-alikes and for damaged records | | |
+| False marks on other absent works | marks | works confirmed as absent from both libraries |
+| Marks on text that is no reference | marks | all marks |
+| Headings found; page, level, parent right | | required headings; those found |
+| Captions right | number, page and text all right | required captions |
+| Citation targets right / wrong | | targets whose entry was read / targets shown |
+| Citation targets (links) left out | targets whose entry (caption) was not read | all targets |
+| Page labels right | | pages with a printed label |
+| Links to equations and sections right / wrong | | such targets / targets shown |
+| Numbered equations found; place right | same number and page | numbered equations; those found where both sides give a place |
+| Notes found; mark, page, place of the mark right | | foot- and endnotes; those found |
+| Title, authors, DOI of the paper itself right; given but not the printed one | | those printed; those given |
+| Corresponding authors right; given but not the printed one | those the page leaves unknown, and authors not read | those printed; those given |
+| Affiliations found; text (0.80), mark, page right | | printed affiliations; those found |
+| Authors joined to their affiliations; to a wrong one | pairs | pairs whose author and affiliation were read; all pairs given between them |
+| Affiliation parts right; given but not printed | | parts printed in the affiliations found; parts given there |
+| Reference fields right, one row for each field; given but not the printed ones | | fields printed in entries that were read; all given there |
+| Tables found | | printed tables |
+| Neighbouring cells right / wrong | pairs of neighbours | pairs in the tables found / pairs given |
+
+A cell of the card holds a figure, or one of: "none" (nothing of this kind printed in these papers), "no validated items yet", "exists, not run", "no such feature", "not stated".
+
+Matching adds runs A and B. "Exact work" and "any version, or the book" are always both printed.
+
+**No overall score, no penalty weight.** What a wrong mark costs a user is a matter of taste, so found and false stand side by side.
+
+**Level 1 and level 2** have one column each, with a 95 % interval from 10 papers up: papers are drawn again 2,000 times with a fixed seed. **Level 3** has one column for each main kind (the first kind in the paper's list), only counts and shares, no interval.
+
+A crash is not a right silence: in a failed paper, present works count as missed, and absent works are left out of the false-mark rows. So are absent works whose entry the program did not read. The number of failed papers is on the card.
+
+## Comparing two outputs of one program
+
+```
+python3 testset.py compare --answers answers.jsonl --before old-A.jsonl --after new-A.jsonl [--to result.json]
+```
+
+For authors who want to be told when a change breaks something that worked. It names every answer that was right before and is wrong now, and every new thing that is wrong and belongs to no answer (an invented entry, a wrong link).
+
+| Exit code | |
+|---|---|
+| 0 | nothing lost |
+| 1 | something lost, or a new fault |
+| 2 | nothing was judged: the files cannot be compared (another program, run, mode or edition), or anything went wrong |
+
+The code stays the same if nobody reads the printed lines to the end (`| head`).
+
+- It uses all answers that are not disputed, also drafts and those with status `as-read`. So it gives **no rate and no card**: it does not measure how good a program is.
+- What only hangs on a loss is counted but not named: if an entry is lost, its DOI and the citations to it are not listed again.
+- A wrong text that was there before is not new because it is now cut, joined or called in another way. One more copy of it is new.
+- A citation whose own link is gone is lost, even if another citation of the same entry still stands on the page.
+- If two entries are glued together, both are lost, and the glued text is a new fault as well: one event, three lines.
+- A paper without output is named once.
+- A paper that a program could not read before is a gain, whatever is in it.
+
+## Baselines
+
+`python3 testset.py baseline ...` makes three outputs **from the answers**, not from the PDFs:
+
+| Name | Does | Shows |
+|---|---|---|
+| `perfect` | gives the answers | the ceiling: everything right |
+| `nothing` | reads every entry, marks none | no false mark, no work found |
+| `nearest-title` | reads every entry, always marks the record with the nearest title | many works found, every absent one marked |
+
+A useful program finds nearly as many works as the last with nearly as few false marks as the second.
+
+## `info.json`
+
+What the author states; anything left out is printed as "not stated":
+`link`, `released`, `run_date`, `host`, `settings`, `services`, `tuned`, `full_runs`, `draft_model`, `raw_output`, `route`, `limits`.
+
+## Known limits of the scorer
+
+- An entry with up to a fifth of foreign text still counts as read (0.80). The 0.90 row shows it.
+- For citations whose printed words differ from the answer's, only page and entry are compared: two wrong targets that change places on one page would cancel out.
+- A web address that a program changes only by "www." or a final "/" counts as right.
+- An equation is right by its number, page and place; the formula is not compared.
+- Neighbouring cells do not show a table whose rows were all given in another order as badly as it deserves.
+- Anybody can write an output by hand. A card is what its author states.

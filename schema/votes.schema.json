@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Votes, format testset-votes/1: one JSON object a line; lines are only added, never changed",
+  "type": "object", "additionalProperties": false,
+  "required": ["item", "rev", "vote", "who", "program", "saw", "at"],
+  "properties": {
+    "item": {"type": "string", "pattern": "^[a-z]{1,8}[0-9]{3,5}-[a-z]{3}-[0-9]{4}$"},
+    "rev": {"type": "integer", "minimum": 1, "description": "the revision this vote is about; a person who corrects votes same for the new revision"},
+    "vote": {"enum": ["same", "wrong", "cannot tell"]},
+    "who": {"type": "string", "pattern": "^c[0-9]{4}$", "description": "contributor number; the name or pseudonym is in the contributors' list only"},
+    "program": {"type": "string", "minLength": 1, "description": "the tested program this person works on, or none"},
+    "saw": {"enum": ["nothing", "draft", "votes"], "description": "what was shown before the answer"},
+    "at": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+    "seconds": {"type": "integer", "minimum": 0},
+    "together": {"type": "integer", "minimum": 2, "description": "so many lines were confirmed with one click"}
+  }
+}

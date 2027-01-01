@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Output of a program, format testset-output/1: one JSON object a line, first the header, then one line a paper",
+  "oneOf": [{"$ref": "#/$defs/header"}, {"$ref": "#/$defs/paper"}],
+  "$defs": {
+    "page": {"type": "integer", "minimum": 1},
+    "printed": {"anyOf": [{"type": "string"}, {"type": "array", "items": {"type": "string"}}]},
+    "feature": {"enum": ["run", "exists, not run", "no such feature"]},
+    "box": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "number"}},
+    "person": {"anyOf": [{"type": "string"}, {"type": "object", "additionalProperties": false, "properties": {
+      "family": {"type": "string"}, "given": {"type": "string"}, "name": {"type": "string"}}}]},
+    "author": {"anyOf": [{"type": "string"}, {"type": "object", "additionalProperties": false, "properties": {
+      "family": {"type": "string"}, "given": {"type": "string"}, "name": {"type": "string"}, "corresponding": {"type": "boolean"},
+      "affiliations": {"type": "array", "items": {"type": "string"}, "description": "ids of this output's affiliations"}}}]},
+    "cell": {"anyOf": [{"type": "string"}, {"type": "object", "additionalProperties": false, "required": ["text"],
+      "properties": {"text": {"type": "string"}, "header": {"type": "boolean"},
+        "colspan": {"type": "integer", "minimum": 1}, "rowspan": {"type": "integer", "minimum": 1}}}]},
+    "header": {
+      "type": "object", "additionalProperties": false,
+      "required": ["format", "edition", "run", "mode", "program", "version", "features"],
+      "properties": {
+        "format": {"const": "testset-output/1"}, "edition": {"type": "string", "minLength": 1},
+        "run": {"enum": ["A", "B", "C1", "C2"]}, "mode": {"enum": ["offline", "online"]},
+        "program": {"type": "string", "minLength": 1}, "version": {"type": "string", "minLength": 1},
+        "features": {
+          "type": "object", "additionalProperties": false,
+          "required": ["references", "matching", "citations", "outline", "captions", "links", "page_labels"],
+          "properties": {
+            "references": {"$ref": "#/$defs/feature"}, "matching": {"$ref": "#/$defs/feature"},
+            "citations": {"$ref": "#/$defs/feature"}, "outline": {"$ref": "#/$defs/feature"},
+            "captions": {"$ref": "#/$defs/feature"}, "links": {"$ref": "#/$defs/feature"},
+            "page_labels": {"$ref": "#/$defs/feature"}, "part_links": {"$ref": "#/$defs/feature"},
+            "equations": {"$ref": "#/$defs/feature"}, "notes": {"$ref": "#/$defs/feature"}, "metadata": {"$ref": "#/$defs/feature"},
+            "affiliations": {"$ref": "#/$defs/feature"},
+            "fields": {"$ref": "#/$defs/feature"}, "tables": {"$ref": "#/$defs/feature"}
+          }
+        },
+        "note": {"type": "string"}
+      }
+    },
+    "paper": {
+      "type": "object", "additionalProperties": false, "required": ["paper", "status"],
+      "properties": {
+        "paper": {"type": "string", "pattern": "^[a-z]{1,8}[0-9]{3,5}$"},
+        "status": {"enum": ["ok", "failed"]}, "message": {"type": "string"},
+        "refs": {"type": "array", "items": {
+          "type": "object", "additionalProperties": false, "required": ["id", "text"],
+          "properties": {
+            "id": {"type": "string", "minLength": 1}, "text": {"type": "string"}, "label": {"type": "string"},
+            "page": {"$ref": "#/$defs/page"},
+            "doi": {"$ref": "#/$defs/printed", "description": "the DOI printed in the entry, if the program reads it apart from the text; a list if there are several; empty if it finds none"},
+            "url": {"$ref": "#/$defs/printed", "description": "the same for an address"},
+            "fields": {"type": "object", "additionalProperties": false, "properties": {
+              "authors": {"type": "array", "items": {"$ref": "#/$defs/person"}},
+              "title": {"type": "string"}, "year": {"type": "string"}, "container": {"type": "string"}, "volume": {"type": "string"}, "issue": {"type": "string"},
+              "first_page": {"type": "string"}, "last_page": {"type": "string"}, "publisher": {"type": "string"}}}
+          }}},
+        "marks": {"type": "array", "items": {
+          "type": "object", "additionalProperties": false, "required": ["items"],
+          "description": "placed by exactly one of: ref; number (with page if the paper has several lists); page and box",
+          "properties": {
+            "ref": {"type": "string"}, "number": {"type": "string"}, "page": {"$ref": "#/$defs/page"},
+            "box": {"$ref": "#/$defs/box"},
+            "items": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^[A-Z0-9]{8}$"}},
+            "said": {"enum": ["work", "version", "book"], "description": "what the user is told; work if absent"}
+          }}},
+        "outline": {"type": "array", "items": {
+          "type": "object", "additionalProperties": false, "required": ["title", "level", "page"],
+          "properties": {"title": {"type": "string"}, "label": {"type": "string"},
+            "level": {"type": "integer", "minimum": 1}, "page": {"anyOf": [{"$ref": "#/$defs/page"}, {"type": "null"}]}}}},
+        "captions": {"type": "array", "items": {
+          "type": "object", "additionalProperties": false, "required": ["id", "kind", "page", "text"],
+          "properties": {"id": {"type": "string", "minLength": 1}, "kind": {"enum": ["figure", "table", "scheme", "plate", "box", "algorithm", "video", "other"]}, "label": {"type": "string"},
+            "page": {"$ref": "#/$defs/page"}, "text": {"type": "string"}}}},
+        "links": {"type": "array", "description": "citations and links to figures, tables and other parts", "items": {
+          "type": "object", "additionalProperties": false, "required": ["page", "text", "to"],
+          "properties": {"page": {"$ref": "#/$defs/page"}, "text": {"type": "string"},
+            "to": {"type": "array", "minItems": 1, "items": {"anyOf": [
+              {"type": "string", "description": "id of an entry or a caption of this output"},
+              {"type": "object", "additionalProperties": false, "required": ["kind", "label"],
+                "properties": {"kind": {"enum": ["figure", "table", "equation", "section", "note"]}, "label": {"type": "string"},
+                               "page": {"$ref": "#/$defs/page", "description": "where the target stands, if the same number or title occurs twice"}}}]}}}}},
+        "page_labels": {"type": "array", "description": "one for each page of the file; null if the program finds none",
+          "items": {"anyOf": [{"type": "string"}, {"type": "null"}]}},
+        "equations": {"type": "array", "items": {
+          "type": "object", "additionalProperties": false, "required": ["page"],
+          "properties": {"page": {"$ref": "#/$defs/page"}, "label": {"type": "string"}, "box": {"$ref": "#/$defs/box"}, "latex": {"type": "string"}}}},
+        "notes": {"type": "array", "items": {
+          "type": "object", "additionalProperties": false, "required": ["page", "text"],
+          "properties": {"page": {"$ref": "#/$defs/page"}, "mark": {"type": "string"}, "text": {"type": "string"},
+            "called": {"$ref": "#/$defs/page", "description": "the page where the mark stands in the text"}}}},
+        "tables": {"type": "array", "items": {
+          "type": "object", "additionalProperties": false, "required": ["page", "rows"],
+          "properties": {"page": {"$ref": "#/$defs/page"}, "label": {"type": "string"},
+            "rows": {"type": "array", "items": {"type": "array", "items": {"$ref": "#/$defs/cell"}}}}}},
+        "metadata": {"type": "object", "additionalProperties": false,
+          "properties": {"title": {"type": "string"}, "authors": {"type": "array", "items": {"$ref": "#/$defs/author"}}, "doi": {"type": "string"}}},
+        "affiliations": {"type": "array", "items": {
+          "type": "object", "additionalProperties": false, "required": ["id", "text"],
+          "properties": {"id": {"type": "string", "minLength": 1}, "text": {"type": "string"}, "mark": {"type": "string"}, "page": {"$ref": "#/$defs/page"},
+            "box": {"$ref": "#/$defs/box"}, "kind": {"enum": ["affiliation", "present address", "other"], "description": "affiliation if absent"},
+            "parts": {"type": "object", "additionalProperties": false, "properties": {
+              "institutions": {"type": "array", "items": {"type": "string"}}, "departments": {"type": "array", "items": {"type": "string"}},
+              "city": {"type": "string"}, "country": {"type": "string"}}}}}}
+      }
+    }
+  }
+}

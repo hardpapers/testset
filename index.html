@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file: data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer">
+<title>Hard Papers: a shared test set for programs that read scientific PDFs</title><link rel="icon" href="data:,"><style>:root{--bg:#fff;--fg:#1b2126;--soft:#56616a;--line:#d5dbe0;--panel:#f4f6f8;--go:#0b5c7a;--gofg:#fff;--warn:#fff4d6;--warnfg:#5b4300;--ref:#0b66a8;--heading:#a33a1f;--caption:#3b7d23;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#14181b;--fg:#e7ebee;--soft:#a5b0b8;--line:#394249;--panel:#1e2428;--go:#7cc4de;--gofg:#0c1a20;--warn:#3a2f10;--warnfg:#ffe2a0}}
+*{box-sizing:border-box}html{scroll-padding-top:12px}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}
+a{color:var(--go)}main{max-width:1060px;margin:0 auto;padding:0 20px 60px}.wide main{max-width:none}
+.top{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:baseline;padding:10px 20px;border-bottom:1px solid var(--line)}.name{font-weight:700;font-size:18px;text-decoration:none;color:var(--fg)}
+nav{display:flex;flex-wrap:wrap;gap:4px 18px}nav a{padding:4px 0}.state{margin:0;padding:6px 20px;background:var(--warn);color:var(--warnfg);font-size:14px}
+h1{font-size:30px;line-height:1.2;margin:28px 0 8px}h2{font-size:22px;line-height:1.3;margin:44px 0 8px}h3{font-size:18px;margin:0 0 6px}p{margin:8px 0 12px}.lead{font-size:19px;max-width:46em}.text{max-width:46em}
+.soft{color:var(--soft);font-size:14px}.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:9px;border:1px solid var(--line)}.draft{background:var(--warn);color:var(--warnfg);border-color:transparent}
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:14px 0}.card{border:1px solid var(--line);border-radius:10px;padding:18px;background:var(--panel)}
+button,.button{font:inherit;font-weight:600;display:inline-block;padding:9px 16px;min-height:44px;border-radius:8px;border:1px solid var(--go);background:var(--go);color:var(--gofg);text-decoration:none;cursor:pointer}.second{background:transparent;color:var(--go)}
+input[type=text],input[type=number],textarea,select{font:inherit;width:100%;padding:9px 10px;min-height:44px;border:1px solid var(--soft);border-radius:8px;background:var(--bg);color:var(--fg)}textarea{min-height:96px}
+label{display:block;margin:12px 0 4px}label.b{font-weight:600}:focus-visible{outline:3px solid var(--go);outline-offset:2px}
+.row{display:flex;gap:10px;align-items:end;flex-wrap:wrap}.row>input{flex:1 1 220px;width:auto}.err{color:#b3261e;font-weight:600}@media(prefers-color-scheme:dark){.err{color:#ffb4ab}}
+.papers{display:grid;grid-template-columns:1fr 1fr;gap:18px}.paper{display:flex;gap:14px;color:var(--fg);text-decoration:none}.paper:hover{border-color:var(--go)}.paper img{width:104px;height:146px;object-fit:cover;object-position:top;border:1px solid var(--line);background:#fff;flex:none}.paper>span{display:flex;flex-direction:column;gap:5px;align-items:flex-start;min-width:0}.paper strong{color:var(--go)}
+pre{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px;overflow:auto;font-size:14px;line-height:1.45}code{font-size:.92em;overflow-wrap:anywhere}.scroll{overflow-x:auto}table{border-collapse:collapse;margin:10px 0}td,th{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.steps{padding-left:22px;max-width:46em}.steps li{margin:6px 0}details{margin:14px 0}summary{cursor:pointer;font-weight:600;padding:8px 0}.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0 16px}.checks label{margin:0;padding:7px 0}
+.ai{max-height:420px;white-space:pre-wrap;overflow-wrap:anywhere}.doc{max-width:60em;overflow-wrap:anywhere}.doc td,.doc th{overflow-wrap:normal}.doc h1{margin-top:24px}.sub{margin-left:22px}blockquote{margin:12px 0;padding:6px 14px;border-left:3px solid var(--line);color:var(--soft)}ul.plain{max-width:46em}.plain li{margin:5px 0}
+.papertop h1{font-size:23px;margin:6px 0}.papertop p{margin:5px 0}.crumb{padding-top:8px}.reader{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(320px,1fr);gap:18px;height:calc(100vh - 24px);margin-top:12px}.sheets,.side{overflow:auto;border:1px solid var(--line);border-radius:8px}.sheets{background:var(--panel);padding:12px}.side{padding:0 12px 12px}
+.sheet{position:relative;margin:0 0 16px}.sheet img{display:block;width:100%;height:auto;background:#fff}.sheet svg{position:absolute;left:0;top:0;width:100%;height:auto}.sheet figcaption{font-size:13px;color:var(--soft)}
+rect{fill:transparent;stroke-width:1;vector-effect:non-scaling-stroke;cursor:pointer}rect.ref{stroke:#0b66a8;fill:#0b66a814}rect.heading{stroke:#a33a1f;fill:#a33a1f14}rect.caption{stroke:#3b7d23;fill:#3b7d2314}rect.on{stroke-width:3;fill-opacity:1;fill:#ffd54a55}
+.chips{position:sticky;top:0;background:var(--bg);padding:10px 0 6px;display:flex;flex-wrap:wrap;gap:8px;z-index:1}.chips button{min-height:40px;padding:6px 12px;font-weight:400;background:transparent;color:var(--fg);border-color:var(--line)}.chips button[aria-pressed=true]{border-color:var(--go);box-shadow:inset 0 0 0 1px var(--go);font-weight:600}
+#list{list-style:none;margin:0;padding:0}#list li.p{font-size:13px;color:var(--soft);padding:10px 0 2px}#list button{all:unset;box-sizing:border-box;display:block;width:100%;padding:7px 8px 7px 10px;border-left:4px solid var(--line);margin:3px 0;cursor:pointer;font-size:15px;line-height:1.4;overflow-wrap:anywhere}#list button.ref{border-color:#2f8bcd}#list button.heading{border-color:#cf5f42}#list button.caption{border-color:#5ba33f}#list button:hover,#list button.on{background:var(--panel)}#list button.on{box-shadow:inset 0 0 0 2px var(--go)}#list button:focus-visible{outline:3px solid var(--go)}#list b{margin-right:6px}#list i{font-style:normal;color:var(--soft);font-size:13px;margin-left:6px}
+@media(max-width:760px){main{padding:0 14px 40px}.top,.state{padding-left:14px;padding-right:14px}h1{font-size:25px}.doors,.papers{grid-template-columns:minmax(0,1fr)}.reader{display:flex;flex-direction:column;height:auto;gap:0}.sheets{height:52vh;position:sticky;top:0;z-index:2;padding:6px}.side{overflow:visible;border:0;padding:0}.chips{position:static}}
+</style></head>
+<body><header class="top"><a class="name" href="index.html">Hard Papers</a>
+<nav><a href="contribute.html">Add a case</a><a href="index.html#papers">Papers</a><a href="index.html#score">Score</a><a href="https://github.com/hardpapers/testset">GitHub</a></nav></header>
+<p class="state">Version 0.1.0, first preview: nothing is validated yet.</p>
+<main><h1>Hard Papers</h1>
+<p class="lead">A shared test set for programs that read scientific PDFs: the places that are hard to read, the right answers, and one scorer for all.</p>
+
+<h2 id="add">Does your program read something that others get wrong? Add it.</h2>
+<p class="text">A case is welcome <strong>because your program solves it</strong>. Others see what they miss, and every reader of papers gains.</p>
+<div class="doors">
+<section class="card"><h3>By hand</h3><p>The DOI of the paper is enough. Everything else is optional.</p>
+<label class="b" for="doi">DOI or open address</label><div class="row"><input type="text" id="doi" placeholder="10.1234/example" autocomplete="off" spellcheck="false"><button type="button" id="go">Go on</button></div></section>
+<section class="card"><h3>With an AI</h3><p>Copy the instructions, give them to your AI with a paper. It prepares a file with the right answers; you read it and send it.</p>
+<p><a class="button" href="contribute.html#ai">Instructions for your AI</a></p></section>
+</div>
+<p class="text"><strong>What happens then:</strong> we look at the licence of the paper and prepare draft answers. A case counts once two people, who do not work on your program, have confirmed the answer on the page.</p>
+
+<h2>For any program that reads scientific PDFs</h2>
+<p class="text">Reference managers and their plugins, reference and metadata extractors, PDF converters, AI models and assistants, tools of publishers and libraries, accessibility tools.</p>
+<p class="text">Each task stands alone: references, citations in the text, headings, captions, links, page numbers, equations, notes, authors and addresses, tables. Matching to a library of records is one optional task. <strong>A program is scored only on what it does</strong>; the rest is printed as “no such feature”, never as a zero.</p>
+
+<h2 id="papers">The papers so far</h2>
+<p class="text">4 real papers, 102 answers: all drafts by a language model, <strong>0 checked by people</strong>. Open one to see its answers framed on the page.</p>
+<div class="papers"><a class="card paper" href="papers/exa001.html"><img src="papers/img/exa001-2.jpg" alt="" loading="lazy"><span><strong lang="en">The complete plastid genome of Camellia Octopetala (Theaceae)</strong>
+<span>A list without numbers; a very short paper.</span><span class="soft">2 pages, English. 18 answers, 10 of them references.</span><span class="tag draft">Draft, 0 checked</span></span></a>
+<a class="card paper" href="papers/exa002.html"><img src="papers/img/exa002-5.jpg" alt="" loading="lazy"><span><strong lang="en">Self-similar solutions for fuzzy dark matter</strong>
+<span>Numbered equations; a list over two pages; a full stop inside a title.</span><span class="soft">6 pages, English. 32 answers, 17 of them references.</span><span class="tag draft">Draft, 0 checked</span></span></a>
+<a class="card paper" href="papers/exa003.html"><img src="papers/img/exa003-2.jpg" alt="" loading="lazy"><span><strong lang="pt">Treinamento Resistido de Intensidade Moderada Melhora o Estresse Oxidativo no Coração</strong>
+<span>Headings not in English; a very short paper.</span><span class="soft">2 pages, Portuguese. 17 answers, 15 of them references.</span><span class="tag draft">Draft, 0 checked</span></span></a>
+<a class="card paper" href="papers/exa004.html"><img src="papers/img/exa004-6.jpg" alt="" loading="lazy"><span><strong lang="en">Intercepting the Gold-Catalysed Meyer–Schuster Rearrangement by Controlled Protodemetallation: A Regioselective Hydration of Propargylic Alcohols</strong>
+<span>Several works under one number; references without titles; a reference that goes on in the next column or page; remarks that stand in the list and are no references.</span><span class="soft">7 pages, English. 35 answers, 21 of them references.</span><span class="tag draft">Draft, 0 checked</span></span></a></div>
+
+<h2>Correct an answer</h2>
+<p class="text">This is how people will confirm and correct the answers. Try it on three invented papers, with mistakes put in on purpose. Practice: your answers are not kept.</p>
+<p><a class="button second" href="correct/practice.html">Practise correcting</a></p>
+
+<h2 id="score">Score your own program</h2>
+<p class="text">Write what your program reads, one line for each paper. The smallest example, for a program that finds headings only:</p>
+<pre>{&quot;format&quot;: &quot;testset-output/1&quot;, &quot;edition&quot;: &quot;0.1&quot;, &quot;run&quot;: &quot;A&quot;, &quot;mode&quot;: &quot;offline&quot;, &quot;program&quot;: &quot;My program&quot;, &quot;version&quot;: &quot;1.0&quot;, &quot;features&quot;: {&quot;references&quot;: &quot;no such feature&quot;, &quot;matching&quot;: &quot;no such feature&quot;, &quot;citations&quot;: &quot;no such feature&quot;, &quot;outline&quot;: &quot;run&quot;, &quot;captions&quot;: &quot;no such feature&quot;, &quot;links&quot;: &quot;no such feature&quot;, &quot;page_labels&quot;: &quot;no such feature&quot;}}
+{&quot;paper&quot;: &quot;exa001&quot;, &quot;status&quot;: &quot;ok&quot;, &quot;outline&quot;: [{&quot;title&quot;: &quot;Abstract&quot;, &quot;level&quot;: 1, &quot;page&quot;: 1}, {&quot;title&quot;: &quot;Funding&quot;, &quot;level&quot;: 1, &quot;page&quot;: 2}, {&quot;title&quot;: &quot;References&quot;, &quot;level&quot;: 1, &quot;page&quot;: 2}]}</pre>
+<p class="text">Then check and score it. Python 3.9 or later, nothing to install, no connection:</p>
+<pre>python3 testset.py check --output my-A.jsonl --answers data/answers.jsonl
+python3 testset.py score --answers data/answers.jsonl --count-drafts --to card/ my-A.jsonl</pre>
+<p class="text">You get a card for your program and a list of every fault. It is yours to publish. <strong>We publish no ranking and no score of anybody’s program.</strong></p>
+<p class="text soft">As long as the answers are drafts, a card only shows how scoring works. It is not a result.</p>
+
+<h2 id="files">Files</h2>
+<p><a class="button second" href="hardpapers-0.1.0.zip">Download everything (zip)</a></p>
+<ul class="plain">
+<li><a href="data/answers.jsonl">Answers</a>, and <a href="data/PAPERS.html">the papers with authors and licences</a></li>
+<li>What the right answer is: <a href="docs/definitions/00-common.html">rules for every kind</a></li>
+<li><a href="docs/format.html">File formats</a> with their <a href="https://github.com/hardpapers/testset/tree/main/schema">schemas</a>, <a href="docs/scoring.html">scoring</a>, <a href="docs/kinds-of-difficulty.html">kinds of difficulty</a></li>
+<li>Invented example with <a href="examples/invented/library-a.jsonl">library A</a> and <a href="examples/invented/library-b.jsonl">library B</a>: plain files of records, tied to no reference manager</li>
+<li><a href="docs/adapters/README.html">Adapters</a> from other formats; yours is welcome</li>
+<li>Licences: <a href="LICENCE-TO-COME.html">being settled</a>. Planned: MIT for the code, CC BY 4.0 for answers and texts. Until then you may read, run and try everything here. Each paper keeps its own. <a href="CHANGES.html">What changed</a></li>
+</ul>
+
+<h2>Coming</h2>
+<ul class="plain"><li>Correcting the real papers on this website</li><li>A “Challenge” figure on the card, for the cases that people contributed</li><li>A list of contributors with the cases they gave</li><li>Answers confirmed by people</li></ul>
+
+<h2>Who made this</h2>
+<p class="text">It was started by the author of a program that it can test. So the rules are public, no answer may come from a program that can be scored, and an answer counts only after people have confirmed it.</p>
+<p class="text">What do you think? <a href="https://github.com/hardpapers/testset/issues/new?title=Feedback%20on%20the%20preview">Write it in an issue</a> (needs a GitHub account; issues are public). This website sets no cookies, counts no visitors and loads nothing from elsewhere.</p>
+</main>
+<script>const doi = document.getElementById('doi');
+document.getElementById('go').onclick = () => { location.href = 'contribute.html' + (doi.value.trim() ? '?doi=' + encodeURIComponent(doi.value.trim()) : ''); };
+doi.onkeydown = e => { if (e.key === 'Enter') document.getElementById('go').click(); };
+</script></body></html>

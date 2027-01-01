@@ -1,0 +1,98 @@
+# The reading page
+
+One HTML file for each reader. It holds the pictures of the pages, the questions and the proposals that this reader may see. It needs a browser and nothing else: no server, no account, no connection (a rule inside the page forbids every connection).
+
+## For the reader
+
+1. Open the practice page first (a file of its own, three invented papers). It is not counted and saves no file. Then open your reading page in a browser.
+2. The page of the paper is on the left; on the right the list of what was taken from it, one line each. Every line has its colour on the page. **What has no colour was not taken.**
+3. **All right?** One button (or the key A) for the lines of one page, never for a whole paper. One line alone: the circle at its end, or the key Y.
+4. **Something wrong?** Click the line, or its colour on the page. Then click the first and the last word it should have; what is taken changes as you click. A piece that stands elsewhere, as on the next page, is added when you mark it. Or: split in two, join with the next, not a reference at all, edit the text, I cannot tell.
+5. **Something missing?** Click its first and its last word on the page. Start at the number if it has one: it goes into its own box.
+6. Pages on which nothing was taken come last, in one step: is that right?
+7. In some parts **no list is shown**, on purpose: mark everything yourself, in the same way.
+8. **Stop for today** says what the file holds and offers it. The browser also keeps the answers by itself, down to a half-written correction. Come back with the same browser on the same computer, or open the saved file elsewhere.
+9. When everything is done, give the last saved file to the maintainer.
+
+Keys: A all right, Y this line, arrows up and down, Enter open a line or keep the change, Escape leave it.
+
+After a paper the page may say that a few mistakes had been put into its lists on purpose. It does not say which.
+
+Keep the page in one window. A browser that forgets everything when it is closed (a private window) keeps no answers: the page says so, and the saved file is then the only copy.
+
+## For the maintainer
+
+Making a page (needs [PyMuPDF](https://pymupdf.readthedocs.io), tried with 1.27.1; the page itself does not):
+
+```
+python3 community/build_page.py plan.json --answers answers.jsonl --pdfs FOLDER --out reading-R1.html
+```
+
+The **plan** names the reader's number, the papers, and for each paper the kinds of question:
+
+```
+{"id":"trial-R1","reader":"c0001","title":"Reading page","papers":[
+  {"id":"tri001","pdf":"PMC1.pdf","place":"T1","kinds":[{"type":"ref","way":"draft"}]},
+  {"id":"tri006","pdf":"PMC6.pdf","place":"T6","kinds":[{"type":"ref","way":"blind","blind_first":20}]}]}
+```
+
+| Part of the plan | Meaning |
+|---|---|
+| `way` | `draft`: the proposal is shown. `blind`: it is not |
+| `blind_first` | the first so many without a proposal, the rest with it |
+| `count` | for the fields of references: how many |
+| `beside` | one more sentence for the reader, such as "only the first 60 entries" |
+| `pages` | which pages are shown, if not all |
+| `outside` | what to say when the paper is not in the page |
+| `practice` | the answers are left out of everything |
+| `planted` | so many lines of this paper are made wrong on purpose (needs `--key`) |
+| `back` | for the whole page: `{"href": "../index.html", "text": "All papers"}`, a link back to another page |
+
+- **A proposal that the reader must not see first is not in the file at all**, so nobody can find it by looking at the source of the page. The builder stops if a visible proposal points to a hidden one.
+- **A paper whose licence stands only in a record** has no picture in the page, because its PDF is never passed on. The reader opens it at its own address.
+- The checksum of each PDF must be the one in the answers.
+
+**Planted mistakes.** People confirm what they are shown too easily, and a whole page at once makes that worse. So a few lines of each list are made wrong: a reference cut or joined with the next, a heading on another level, a citation or link with another target. The page holds the wrong line and no sign of it; which ones they are stands only in the key:
+
+```
+python3 community/build_page.py plan-R1.json --answers answers.jsonl --pdfs FOLDER --out reading-R1.html --key planted-R1.jsonl
+```
+
+Keep the key away from readers, and out of the repository while anybody reads. `take-in --planted planted-R1.jsonl` then counts how many were found. A planted line that was confirmed gives no vote; one that was put right gives a vote for the true line.
+
+Taking the files in:
+
+```
+python3 testset.py take-in --answers answers.jsonl --votes votes.jsonl --to new/ reading-R1.jsonl reading-R2.jsonl
+```
+
+It writes four files into `new/` and changes nothing else:
+
+| File | Holds |
+|---|---|
+| `answers.jsonl` | with the corrections (one revision more), what readers added, and each status worked out again |
+| `votes.jsonl` | the old votes and the new ones |
+| `differences.jsonl` | what the third reader has to settle |
+| `remarks.jsonl` | what the readers wrote about unclear rules |
+| `planted.jsonl` | with `--planted`: each planted mistake, found or not |
+
+and prints minutes for each kind, with and without a proposal.
+
+**How an answer without a proposal becomes a vote.** It is joined to the answer on file that is most like it (citations: same page, same words, in their order). Alike in every part that is scored: `same`. Letters and digits are compared, not spaces, hyphens or line ends. Anything else: `wrong`, and a line in `differences.jsonl`. An answer on file that the reader did not give gets `wrong` too, one that is not on file is added with one vote. All of them are votes with `saw: nothing`.
+
+**The clock** runs from the moment a page's list is shown to the click; the time of lines confirmed together is shared among them, and each vote says how many they were (`together`). It stands still after 5 minutes without a movement. Changing an answer adds its time.
+
+**Not made yet:** the page for the third reader, who sees both answers. It can only be tried when there are differences.
+
+## The saved file (`testset-reading/1`)
+
+One JSON object a line: a header with the reader's number and the program they work on, the sittings, then
+
+| `type` | Holds |
+|---|---|
+| `vote` | a line of [votes](../schema/votes.schema.json) |
+| `correction` | the corrected content of the item before it, or the verdict `none`; `regions` in the PDF's own units |
+| `answer` | what the reader gave without a proposal, or added; `own:ref:3` in a target means the reader's own reference 3 |
+| `list` | "nothing is missing" |
+
+No name and no e-mail address: the page refuses an answer that holds an e-mail address.
