@@ -6,7 +6,7 @@ One HTML file for each reader. It holds the pictures of the pages, the questions
 
 1. Open the practice page first (a file of its own, three invented papers). It is not counted and saves no file. Then open your reading page in a browser.
 2. The page of the paper is on the left; on the right the list of what was taken from it, one line each. Every line has its colour on the page. **What has no colour was not taken.**
-3. **All right?** One button (or the key A) for the lines of one page, never for a whole paper. One line alone: the circle at its end, or the key Y.
+3. **All right?** One button (or the key A) for the lines of one page, never for a whole paper. One line alone: click it, then “It is right”.
 4. **Something wrong?** Click the line, or its colour on the page. Then click the first and the last word it should have; what is taken changes as you click. A piece that stands elsewhere, as on the next page, is added when you mark it. Or: split in two, join with the next, not a reference at all, edit the text, I cannot tell.
 5. **Something missing?** Click its first and its last word on the page. Start at the number if it has one: it goes into its own box.
 6. Pages on which nothing was taken come last, in one step: is that right?
@@ -14,7 +14,7 @@ One HTML file for each reader. It holds the pictures of the pages, the questions
 8. **Stop for today** says what the file holds and offers it. The browser also keeps the answers by itself, down to a half-written correction. Come back with the same browser on the same computer, or open the saved file elsewhere.
 9. When everything is done, give the last saved file to the maintainer.
 
-Keys: A all right, Y this line, arrows up and down, Enter open a line or keep the change, Escape leave it.
+Keys: A all right, arrows up and down, Enter open a line or keep the change, Escape close it without a change.
 
 After a paper the page may say that a few mistakes had been put into its lists on purpose. It does not say which.
 
@@ -47,6 +47,7 @@ The **plan** names the reader's number, the papers, and for each paper the kinds
 | `practice` | the answers are left out of everything |
 | `planted` | so many lines of this paper are made wrong on purpose (needs `--key`) |
 | `back` | for the whole page: `{"href": "../index.html", "text": "All papers"}`, a link back to another page |
+| `public` | for the whole page: `{"issue": "https://github.com/.../issues/new?title=..."}`. Anybody may correct: a short start, and at the end one button copies the answers and opens that address. The person pastes and sends them; the page sends nothing |
 
 - **A proposal that the reader must not see first is not in the file at all**, so nobody can find it by looking at the source of the page. The builder stops if a visible proposal points to a hidden one.
 - **A paper whose licence stands only in a record** has no picture in the page, because its PDF is never passed on. The reader opens it at its own address.

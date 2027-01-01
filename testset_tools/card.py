@@ -1,7 +1,7 @@
 """The card: always the same rows, in the same order; nothing can be taken out."""
 import random
 
-from . import VERSION
+from . import VERSION, challenge
 from .files import only_group
 from .score import GROUPS, WAYS
 
@@ -145,7 +145,7 @@ def interval(pairs, seed):
 
 ABOUT = {"example": "Examples chosen by hand to show how the set works. Nothing counted on them is a result.",
          "drawn": "Papers drawn by fixed rules, without looking at any program.",
-         "contributed": "Papers proposed by people, often because a program failed on them. They are not a sample of anything.",
+         "contributed": "Papers that people gave, because something in them is hard. They are not a sample of anything.",
          "development": "Development cases: papers on which {program} was built. They show whether what was solved stays solved, "
                         "not how any program does on new papers."}
 
@@ -214,12 +214,13 @@ def make(answers, results, outputs, stated, prints, accept):
     """results: {run: Result}; outputs: {run: Output}; prints: fingerprints of the files."""
     first = outputs[sorted(outputs)[0]].header
     given = {pid for o in outputs.values() for pid in o.papers}
+    given_cases = challenge.make(answers, results, first, accept)
     return {"card": "testset-card/1", "scorer": VERSION, "edition": answers.header["edition"], "self_reported": True,
             "partial": sorted({"A", "B", "C1", "C2"} - set(results)), "statuses_counted": list(accept),
             "program": first["program"], "version": first["version"], "mode": first["mode"],
             "stated": {k: stated.get(k, "not stated") for k, _ in STATED},
             "groups": [_group(g, only_group(answers, g["id"]), results, first["features"], given, accept) for g in answers.header["groups"]],
-            "fingerprints": prints}
+            **({"challenge": given_cases} if given_cases else {}), "fingerprints": prints}
 
 
 def _cell(cell):
@@ -260,6 +261,8 @@ def markdown(card):
                         f"any version, or the book {x['wide']['right']} of {x['wide']['of']}."]
             if g["marks_without_place"]:
                 out += ["", f"{g['marks_without_place']} marks were given by place in papers where no places are written down; those papers are left out of the matching rows."]
+    if "challenge" in card:
+        out += challenge.markdown(card["challenge"])
     out += ["", "In brackets: 95 % interval over papers, from 10 papers up. Level 3 has no overall figure and no interval. The groups are never added up.", ""]
     out += FIXED + ["", "Fingerprints (SHA-256):", ""] + [f"- {k}: `{x}`" for k, x in card["fingerprints"].items()]
     return "\n".join(out) + "\n"

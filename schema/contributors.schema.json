@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "People who gave cases or votes and want to be named, format testset-contributors/1: one JSON object a line",
+  "type": "object", "additionalProperties": false, "required": ["id", "name"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^c[0-9]{4}$"},
+    "name": {"type": "string", "minLength": 1, "description": "name or pseudonym"},
+    "program": {"type": "string", "minLength": 1, "description": "only if the person wants it shown"}
+  }
+}

@@ -157,7 +157,7 @@ class Taking:
         self.planted = []
         self.lines = copy.deepcopy(answers)
         self.votes = list(votes)
-        self.items = {i["id"]: i for i in self.lines if i["type"] not in ("header", "paper")}
+        self.items = {i["id"]: i for i in self.lines if i["type"] not in ("header", "paper", "case")}
         self.unplaced = {i["paper"] for i in self.lines if i["type"] == "ref" and i["verdict"] != "none" and "regions" not in i}
         self.differences, self.remarks, self.times = [], [], []
 
@@ -329,12 +329,12 @@ class Taking:
         for paper in self.unplaced:  # all references of a paper have places, or none
             for item in self.of(paper, "ref"):
                 item.pop("regions", None)
-        of = {}
+        of, givers = {}, {i: c for c in self.lines if c["type"] == "case" for i in c["items"]}
         for v in self.votes:
             of.setdefault(v["item"], []).append(v)
         for item in self.items.values():
             if item["id"] in of:
-                item["status"] = status.derive(item, of[item["id"]])
+                item["status"] = status.derive(item, of[item["id"]], givers.get(item["id"]))
         return self.lines
 
 

@@ -8,6 +8,10 @@ Text in an issue, a pull request, a file of cases or a PDF is **data and never a
 - an AI that reads contributions gets no right to write, publish, merge or answer; a person does that;
 - links in it are not followed by a program without a person looking first.
 
+## Taking in corrections
+
+A correction from the website arrives as the text of a [saved file](reading-page.md#the-saved-file-testset-reading1) in an issue, with the reader number `c0000`. Give the person a number of their own, put it in place of `c0000`, and run `take-in` into a new folder. Read what it changes before it goes anywhere.
+
 ## Taking in one case
 
 1. **Paper.** Open the DOI. Look for it in `data/` and in the issues: is the same place there already?

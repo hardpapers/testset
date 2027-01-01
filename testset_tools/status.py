@@ -1,8 +1,17 @@
 """The status of an item, worked out from its votes. Rules: docs/definitions/00-common.md."""
 
 
-def derive(item, votes):
-    """draft, confirmed, validated or disputed. Votes stand in the order in which they were given."""
+def _name(program):
+    return " ".join(program.lower().split())
+
+
+def derive(item, votes, case=None):
+    """draft, confirmed, validated or disputed. Votes stand in the order in which they were given.
+
+    case: the case it was given in. Then the giver, and everybody who works on the giver's program, has no vote."""
+    if case:
+        votes = [v for v in votes if v["who"] != case["by"] and (case["program"] == "none" or _name(v["program"]) != _name(case["program"]))]
+
     def agrees(v):
         if v["vote"] == "cannot tell":
             return item["verdict"] == "optional"

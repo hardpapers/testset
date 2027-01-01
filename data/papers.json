@@ -1,0 +1,327 @@
+{
+ "papers": [
+  {
+   "id": "exa001",
+   "title": "The complete plastid genome of Camellia Octopetala (Theaceae)",
+   "authors": [
+    "Baojian Ye",
+    "Xiongde Tu",
+    "Dingkun Liu",
+    "Shipin Chen",
+    "Hui Chen"
+   ],
+   "year": 2019,
+   "journal": "Mitochondrial DNA Part B",
+   "language": {
+    "code": "en",
+    "name": "English"
+   },
+   "pages": 2,
+   "doi": "10.1080/23802359.2019.1664951",
+   "licence": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "group": "examples",
+   "difficulties": [
+    {
+     "id": "unnumbered-list",
+     "name": "a list without numbers"
+    },
+    {
+     "id": "very-short",
+     "name": "a very short paper"
+    }
+   ],
+   "hardest": {
+    "page": 2,
+    "picture": "papers/img/exa001-hard.jpg",
+    "width": 653,
+    "height": 213,
+    "why": "The list has no numbers: where one reference ends must be read from the layout."
+   },
+   "answers": {
+    "total": 18,
+    "confirmed": 0,
+    "by_kind": {
+     "References": 10,
+     "Headings": 7,
+     "Captions": 1
+    }
+   },
+   "cases": 0,
+   "giver": null,
+   "with_ai": false,
+   "state": "draft",
+   "pdf": "data/pdfs/exa001.pdf",
+   "page": "papers/exa001.html",
+   "correct": "correct/exa001.html"
+  },
+  {
+   "id": "exa002",
+   "title": "Self-similar solutions for fuzzy dark matter",
+   "authors": [
+    "Raquel Galazo-Garcia",
+    "Philippe Brax",
+    "Patrick Valageas"
+   ],
+   "year": 2023,
+   "journal": "SciPost Physics Proceedings",
+   "language": {
+    "code": "en",
+    "name": "English"
+   },
+   "pages": 6,
+   "doi": "10.21468/SciPostPhysProc.12.060",
+   "licence": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "group": "examples",
+   "difficulties": [
+    {
+     "id": "numbered-equations",
+     "name": "numbered equations"
+    },
+    {
+     "id": "split-list",
+     "name": "a list over two pages"
+    },
+    {
+     "id": "stop-inside-title",
+     "name": "a full stop inside a title"
+    }
+   ],
+   "hardest": {
+    "page": 6,
+    "picture": "papers/img/exa002-hard.jpg",
+    "width": 1061,
+    "height": 214,
+    "why": "The title itself holds a full stop: “… interactions. I. Analytical results”."
+   },
+   "answers": {
+    "total": 32,
+    "confirmed": 0,
+    "by_kind": {
+     "References": 17,
+     "Headings": 13,
+     "Captions": 2
+    }
+   },
+   "cases": 0,
+   "giver": null,
+   "with_ai": false,
+   "state": "draft",
+   "pdf": "data/pdfs/exa002.pdf",
+   "page": "papers/exa002.html",
+   "correct": "correct/exa002.html"
+  },
+  {
+   "id": "exa003",
+   "title": "Treinamento Resistido de Intensidade Moderada Melhora o Estresse Oxidativo no Coração",
+   "authors": [
+    "Marcelo Diarcadia Mariano Cezar",
+    "Silvio Assis de Oliveira-Junior",
+    "Ricardo Luiz Damatto"
+   ],
+   "year": 2021,
+   "journal": "Arquivos Brasileiros de Cardiologia",
+   "language": {
+    "code": "pt",
+    "name": "Portuguese"
+   },
+   "pages": 2,
+   "doi": "10.36660/abc.20200561",
+   "licence": {
+    "name": "CC BY (no version printed)",
+    "url": null
+   },
+   "group": "examples",
+   "difficulties": [
+    {
+     "id": "heading-not-english",
+     "name": "headings not in English"
+    },
+    {
+     "id": "very-short",
+     "name": "a very short paper"
+    }
+   ],
+   "hardest": {
+    "page": 2,
+    "picture": "papers/img/exa003-hard.jpg",
+    "width": 624,
+    "height": 213,
+    "why": "The list begins under “Referências”: the heading is not in English."
+   },
+   "answers": {
+    "total": 17,
+    "confirmed": 0,
+    "by_kind": {
+     "References": 15,
+     "Headings": 2
+    }
+   },
+   "cases": 0,
+   "giver": null,
+   "with_ai": false,
+   "state": "draft",
+   "pdf": "data/pdfs/exa003.pdf",
+   "page": "papers/exa003.html",
+   "correct": "correct/exa003.html"
+  },
+  {
+   "id": "exa004",
+   "title": "Intercepting the Gold-Catalysed Meyer–Schuster Rearrangement by Controlled Protodemetallation: A Regioselective Hydration of Propargylic Alcohols",
+   "authors": [
+    "Matthew N. Pennell",
+    "Michael P. Kyle",
+    "Samantha M. Gibson",
+    "Louise Male",
+    "Peter G. Turner",
+    "Richard S. Grainger",
+    "Tom D. Sheppard"
+   ],
+   "year": 2016,
+   "journal": "Advanced Synthesis & Catalysis",
+   "language": {
+    "code": "en",
+    "name": "English"
+   },
+   "pages": 7,
+   "doi": "10.1002/adsc.201600101",
+   "licence": {
+    "name": "CC BY (no version printed)",
+    "url": null
+   },
+   "group": "examples",
+   "difficulties": [
+    {
+     "id": "several-works-in-one-entry",
+     "name": "several works under one number"
+    },
+    {
+     "id": "no-title",
+     "name": "references without titles"
+    },
+    {
+     "id": "split-entry",
+     "name": "a reference that goes on in the next column or page"
+    },
+    {
+     "id": "remarks-in-the-list",
+     "name": "remarks that stand in the list and are no references"
+    }
+   ],
+   "hardest": {
+    "page": 6,
+    "picture": "papers/img/exa004-hard.jpg",
+    "width": 624,
+    "height": 275,
+    "why": "Seven works without titles under one number; the entry goes on in the next column."
+   },
+   "answers": {
+    "total": 35,
+    "confirmed": 0,
+    "by_kind": {
+     "References": 21,
+     "Headings": 3,
+     "Captions": 11
+    }
+   },
+   "cases": 0,
+   "giver": null,
+   "with_ai": false,
+   "state": "draft",
+   "pdf": "data/pdfs/exa004.pdf",
+   "page": "papers/exa004.html",
+   "correct": "correct/exa004.html"
+  },
+  {
+   "id": "con001",
+   "title": "Visible light-induced 1,2-alkoxy shift of α-diazoacetates for Wolff rearrangements – access to oxyketenes",
+   "authors": [
+    "Yang Liu",
+    "Zi-Yi Xie",
+    "Lennard Kloene",
+    "Cong-Lun Xu",
+    "Jian-Peng Tai",
+    "Yu Zhu",
+    "Bao-Gui Cai",
+    "Chongqing Pan",
+    "Rene M. Koenigs",
+    "Jun Xuan"
+   ],
+   "year": 2025,
+   "journal": "Chemical Science",
+   "language": {
+    "code": "en",
+    "name": "English"
+   },
+   "pages": 6,
+   "doi": "10.1039/d5sc08263c",
+   "licence": {
+    "name": "CC BY 3.0",
+    "url": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "group": "contributed",
+   "difficulties": [
+    {
+     "id": "several-works-in-one-entry",
+     "name": "several works under one number"
+    },
+    {
+     "id": "split-entry",
+     "name": "a reference that goes on in the next column or page"
+    },
+    {
+     "id": "range-mention",
+     "name": "a range of citations such as 10–12"
+    }
+   ],
+   "hardest": {
+    "page": 6,
+    "picture": "papers/img/con001-hard.jpg",
+    "width": 637,
+    "height": 322,
+    "why": "Ten works under one number, with sentences between them; the entry goes on in the next column."
+   },
+   "answers": {
+    "total": 8,
+    "confirmed": 0,
+    "by_kind": {
+     "References": 6,
+     "Citations": 1,
+     "Links": 1
+    }
+   },
+   "cases": 5,
+   "giver": "Test of the AI instructions",
+   "with_ai": true,
+   "state": "waiting",
+   "pdf": "data/pdfs/con001.pdf",
+   "page": "papers/con001.html",
+   "correct": "correct/con001.html"
+  }
+ ],
+ "difficulties": {
+  "split-entry": "a reference that goes on in the next column or page",
+  "several-works-in-one-entry": "several works under one number",
+  "no-title": "references without titles",
+  "broken-doi": "DOI or address cut by a line end",
+  "unnumbered-list": "a list without numbers",
+  "refs-in-notes": "references only in footnotes",
+  "range-mention": "a range of citations such as 10–12",
+  "how-to-cite-box": "looks like one and is none",
+  "heading-of-two-lines": "unusual heading",
+  "script": "another language or script",
+  "scan": "old scan",
+  "affiliations": "authors and their addresses",
+  "numbered-equations": "numbered equations",
+  "split-list": "a list over two pages",
+  "stop-inside-title": "a full stop inside a title",
+  "heading-not-english": "headings not in English",
+  "remarks-in-the-list": "remarks that stand in the list and are no references",
+  "very-short": "a very short paper"
+ }
+}

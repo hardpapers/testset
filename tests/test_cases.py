@@ -67,6 +67,9 @@ class Cases(unittest.TestCase):
         self.names("stands alone", HEADER, {**GOOD, "answer": {"cannot_tell": "blurred", "text": "x"}})
         self.names("does not stand in its `text`", HEADER, {**GOOD, "answer": {"text": "Voss 2012", "doi": "10.99999/other"}})
         self.assertEqual(check(HEADER, {**GOOD, "answer": {"cannot_tell": "the print is blurred"}}), [])
+        two = {"text": "(a) X, doi:10.99999/a; (b) Y, doi:10.99999/b.", "doi": ["10.99999/a", "10.99999/b"]}
+        self.assertEqual(check(HEADER, {**GOOD, "answer": two}), [])
+        self.names("does not stand in its `text`", HEADER, {**GOOD, "answer": {**two, "doi": ["10.99999/a", "10.99999/c"]}})
 
     def test_command(self):
         with tempfile.TemporaryDirectory() as d:

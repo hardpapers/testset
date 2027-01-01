@@ -35,3 +35,12 @@ The PDFs are the publishers' files, unchanged. The website shows their pages as 
 - Note: No version number of the licence is printed. The text inside the PDF has wrong letters in names (ó, é, ö): the printed page counts.
 - File: [pdfs/exa004.pdf](pdfs/exa004.pdf), as published, unchanged. SHA-256 `ac690f6e33c431161696eafcf26112d4b831d9b42d3c5abf704fd83729385de9`
 - Status: 35 draft answers, 0 checked by a person. This paper will never be in a scored draw.
+
+## con001: Visible light-induced 1,2-alkoxy shift of α-diazoacetates for Wolff rearrangements – access to oxyketenes
+
+- Authors: Yang Liu, Zi-Yi Xie, Lennard Kloene, Cong-Lun Xu, Jian-Peng Tai, Yu Zhu, Bao-Gui Cai, Chongqing Pan, Rene M. Koenigs, Jun Xuan
+- DOI: [10.1039/d5sc08263c](https://doi.org/10.1039/d5sc08263c)
+- Licence: [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), read in the PDF: "This article is licensed under a Creative Commons Attribution 3.0 Unported Licence."
+- Note: The licence is printed sideways in the margin of the first page.
+- File: [pdfs/con001.pdf](pdfs/con001.pdf), as published, unchanged. SHA-256 `2ff0bb332eb8211c3d53b6caacba34276b28c16ee006c7eea29fdea9121b2ae3`
+- Status: 8 draft answers, 0 checked by a person; 5 of them given as cases. This paper will never be in a scored draw.

@@ -105,6 +105,6 @@ def _sense(x):
              "caption": ("of", "text"), "equation": ("label",), "note": ("text",), "page-number": ("printed",), "affiliation": ("text",),
              "author": ("name",), "other": ("text",)}.get(x.get("kind"), ())
     found += [f"an answer of the kind {x['kind']} needs `{k}`. See the example of this kind" for k in needs if k not in answer]
-    if x.get("kind") == "reference" and answer.get("doi") and clean.letters(answer["doi"]) not in clean.letters(answer.get("text", "")):
-        found.append("the `doi` of the answer does not stand in its `text`. Give only a DOI that is printed in the entry, and keep it in the text too")
+    if x.get("kind") == "reference" and any(clean.letters(d) not in clean.letters(answer.get("text", "")) for d in _texts(answer.get("doi", []))):
+        found.append("a `doi` of the answer does not stand in its `text`. Give only a DOI that is printed in the entry, and keep it in the text too")
     return found

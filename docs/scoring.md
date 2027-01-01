@@ -83,6 +83,31 @@ Matching adds runs A and B. "Exact work" and "any version, or the book" are alwa
 
 A crash is not a right silence: in a failed paper, present works count as missed, and absent works are left out of the false-mark rows. So are absent works whose entry the program did not read. The number of failed papers is on the card.
 
+## Challenge: cases that people gave
+
+People give [cases](format.md#answers) that are hard, often because their own program reads them well. The card has one figure for them, apart from all tables:
+
+1. **Only confirmed cases count**: two people who do not work on the giver's program have confirmed the answer. The giver's own cases count for the giver too, once confirmed.
+2. **A case is solved** if everything that is judged on its answers is right: for a reference its text, its printed DOI and its address; for a heading also page, level and parent. A case "this is no reference" is solved if the program does not give it, whole or in pieces. In a failed paper nothing is solved.
+3. **Every giver weighs the same**, however many cases they gave: first the share of solved cases for each giver, then the mean of these shares. Ten more cases of one giver do not give that giver more weight. People who work on one program are one giver.
+4. **Two figures, always together**: "all confirmed cases" and "only cases given by others", without those of the program that is scored.
+5. Left out, and their number printed: cases that wait or are disputed, and cases about something the program does not do ("no such feature"). "Exists, not run" is not left out: it is not solved.
+
+Example: Alder gave 2 cases and solves both, Birch gave 2 and Alder solves 1 of them. All cases: (100 % + 50 %) / 2 = 75 %. Given by others: 50 %.
+
+**Weak points of this rule**
+
+- With few givers the figure jumps. With two givers, half of it is one's own cases.
+- One person could give under several names, or name the program differently. People who take contributions in have to look; nothing in the files proves it.
+- Two people who confirm could be friends of the giver.
+- Easy cases lift everybody. Nothing measures yet how hard a case is.
+- A giver can choose cases that one rival fails. That is allowed: the rival sees the case and can learn it.
+- The cases are public. A program can be tuned to them, and that is their purpose; the figure says nothing about new papers.
+- At 0.80 a reference with a small fault still counts as right. A case about a small fault needs more than its text, such as a printed DOI.
+- "No such feature" is the author's word.
+
+`python3 testset.py credits --answers answers.jsonl --contributors contributors.jsonl` lists the people who gave cases, with the number of confirmed cases and what was hard in them. It is a list of gifts and holds no result of any program.
+
 ## Comparing two outputs of one program
 
 ```

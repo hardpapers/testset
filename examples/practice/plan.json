@@ -5,7 +5,7 @@
  "lessons": {
   "pra001-com-0001": {
    "answer": "no",
-   "why": "One was missing on this page.",
+   "why": "one reference on this page has no colour: it was missing.",
    "expect": {
     "page": 2,
     "label": "5",
@@ -18,7 +18,7 @@
   },
   "pra001-ref-0002": {
    "answer": "no",
-   "why": "Two references were joined. Keep only the one with this number; the other has its own line.",
+   "why": "It held two references, [2] and [3].",
    "expect": {
     "label": "2",
     "text": "Dane P. Films and threads. 2nd ed. Invented Press; 1994."
@@ -30,7 +30,7 @@
   },
   "pra001-ref-0004": {
    "answer": "no",
-   "why": "It goes on at the top of the next page: mark that piece too. The header of that page does not belong to it.",
+   "why": "Its last part, at the top of page 2, was left out.",
    "expect": {
     "label": "4",
     "text": "Voss T, Aldenham R, Prior S. On what becomes of a drop when the glass is cooled from below. J Invented Fluids. 2012;6:40-52. doi:10.99999/jif.2012.0040"
@@ -42,7 +42,7 @@
   },
   "pra001-ref-0007": {
    "answer": "no",
-   "why": "“How to cite” describes this paper itself. It is no reference: “Not a reference” in its card."
+   "why": "It says how to cite this paper itself: that is not a reference."
   },
   "pra003-ref-0001": {
    "answer": "yes",

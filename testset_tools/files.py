@@ -21,6 +21,7 @@ class Paper:
     def __init__(self, info):
         self.info = info
         self.items = {t: [] for t in CODES}
+        self.cases = []
 
 
 class Answers:
@@ -71,7 +72,9 @@ def make_answers(lines):
         elif x["type"] == "paper":
             papers[x["id"]] = Paper(x)
     for x in lines:
-        if x["type"] not in ("header", "paper"):
+        if x["type"] == "case":
+            papers[x["paper"]].cases.append(x)
+        elif x["type"] not in ("header", "paper"):
             if x["type"] in PLACED:  # a "none" may speak of the whole paper, and a draft may not know its page yet
                 x = {"page": NO_PAGE, **({"level": 1} if x["type"] == "heading" else {}), **x}
             papers[x["paper"]].items[x["type"]].append(x)
@@ -172,7 +175,7 @@ def problems_in_answers(lines, votes=None, libraries=None):
     """Problems of sense in the answers. Their form is checked before."""
     found = []
     papers = {x["id"]: x for x in lines if x["type"] == "paper"}
-    items = {}
+    items, cases = {}, []
     if [x["type"] for x in lines].count("header") != 1:
         found.append("there must be exactly one header")
     for x in lines:
@@ -181,8 +184,11 @@ def problems_in_answers(lines, votes=None, libraries=None):
             found.append(f"{name}: an e-mail address is written down; write [e-mail]")
         if x["type"] in ("header", "paper"):
             continue
-        if name in items:
+        if name in items or any(name == c["id"] for c in cases):
             found.append(f"{name}: identifier used twice")
+        if x["type"] == "case":
+            cases.append(x)
+            continue
         items[name] = x
     if len(papers) != sum(x["type"] == "paper" for x in lines):
         found.append("a paper identifier is used twice")
@@ -205,6 +211,27 @@ def problems_in_answers(lines, votes=None, libraries=None):
             found.append(f"{pid}: a licence from a record needs `licence_record` (address, words, date), and only such a one has it")
         if paper.get("licence_from") == "record" and "url" not in paper:
             found.append(f"{pid}: the PDF of a paper whose licence stands only in a record is not passed on, so its address (`url`) is needed")
+    givers = {}  # answer -> the case it belongs to
+    for c in cases:
+        name, paper = c["id"], papers.get(c["paper"])
+        if paper is None:
+            found.append(f"{name}: there is no paper {c['paper']}")
+            continue
+        if not name.startswith(c["paper"] + "-cas-"):
+            found.append(f"{name}: the identifier does not fit the paper")
+        if groups.get(paper["group"], {}).get("kind") != "contributed":
+            found.append(f"{name}: cases are only for papers of a contributed group")
+        for i in c["items"]:
+            x = items.get(i)
+            if x is None:
+                found.append(f"{name}: {i} does not exist")
+            elif x["paper"] != c["paper"]:
+                found.append(f"{name}: {i} belongs to another paper")
+            elif x["type"] == "complete" or x["verdict"] == "optional" or x["verdict"] == "none" and x["type"] != "ref":
+                found.append(f"{name}: {i} has no definite answer that can be scored")
+            if i in givers:
+                found.append(f"{name}: {i} belongs to {givers[i]['id']} already")
+            givers.setdefault(i, c)
     keys = {side: {r["key"] for r in records} for side, records in (libraries or {}).items()}
     by_item = {}
     for v in votes or []:
@@ -347,7 +374,7 @@ def problems_in_answers(lines, votes=None, libraries=None):
             if x["group"] == "lookalike" and "trap" not in x:
                 found.append(f"{name}: a look-alike without the name of its kind")
         if votes is not None:
-            derived = status.derive(x, by_item.get(name, []))
+            derived = status.derive(x, by_item.get(name, []), givers.get(name))
             if derived != x["status"] and (derived, x["status"]) != ("draft", "as-read"):
                 found.append(f"{name}: the status is {x['status']}, but the votes say {derived}")
     found += [f"{pid}: some references have regions and some have not" for pid, some in placed.items() if len(some) == 2]

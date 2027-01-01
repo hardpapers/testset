@@ -7,6 +7,8 @@ All files are text in UTF-8 with **one JSON object a line** (JSON Lines). One li
 | `answers.jsonl` | the test set | [answers](../schema/answers.schema.json) |
 | `votes.jsonl` | the test set, from contributions | [votes](../schema/votes.schema.json) |
 | `library-a.jsonl`, `library-b.jsonl` | the test set | [library](../schema/library.schema.json) |
+| `contributors.jsonl` | the test set: people who want to be named | [contributors](../schema/contributors.schema.json) |
+| `cases.jsonl` | people who give cases; it becomes answers and `case` lines after somebody has looked | [cases](../schema/cases.schema.json), [how](../AGENTS.md) |
 | `<program>-A.jsonl`, `-B`, `-C` | the author of a program | [output](../schema/output.schema.json) |
 
 Check any of them with `python3 testset.py check ...`. It names the line and the fault.
@@ -25,7 +27,8 @@ One database can hold several **groups**. The header of `answers.jsonl` names th
 | `kind` | Papers | On the card |
 |---|---|---|
 | `drawn` | drawn by fixed rules, without looking at any program | levels, intervals |
-| `contributed` | proposed by people, often because a program failed on them | counts and shares, no interval |
+| `contributed` | given by people because something in them is hard, often because their own program reads it well | counts and shares, no interval, and the [Challenge figure](scoring.md#challenge-cases-that-people-gave) |
+| `example` | chosen by hand to show how the set works | never a result |
 | `development` | the papers on which one named `program` was built | the same, with the program's name |
 
 - **Each group has its own table. There is never a common total**: a program does better on the papers it was built on, and proposed papers are no sample.
@@ -85,6 +88,18 @@ First a header, then one line for each paper, then the items. Items of one type 
 ```
 
 `fields` inside a reference are allowed too, but only as an unchecked help to place marks. They are never scored.
+
+**`case`** says who gave what. It stands beside the answers of its paper and has no status of its own:
+
+```
+{"type":"case","id":"con001-cas-0001","paper":"con001","by":"c0101","program":"Alder","at":"2027-01-01",
+ "hard":["split-entry"],"why":"The entry goes on at the top of the next column.","items":["con001-ref-0002"]}
+```
+
+- Only for papers of a `contributed` group. An answer belongs to one case at most.
+- `program` is the program the giver works on, or `none`. `ai` names the AI that prepared the case, if one did.
+- Each answer of a case must be definite: `required`, or a reference with the verdict `none`.
+- A case is **confirmed** when all its answers are validated. **The votes of the giver, and of everybody who works on the giver's program, do not count for them**: two other people must agree. Until then it is waiting for confirmation.
 
 ## Votes and status
 

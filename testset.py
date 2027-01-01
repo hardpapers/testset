@@ -21,7 +21,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from testset_tools import baselines, card, cases, compare, convert, files, reading, score  # noqa: E402
+from testset_tools import baselines, card, cases, challenge, compare, convert, files, reading, score  # noqa: E402
 
 
 def stop(problems):
@@ -221,6 +221,19 @@ def take_in(args):
         show(f"  {t['who']}: sitting {t['start']} to {t['end']}" + (" (end guessed)" if t.get("guessed") else ""))
 
 
+def make_credits(args):
+    answers, _ = read_all(args.answers, [])
+    problems = well_formed(args.contributors, "contributors")
+    if problems:
+        stop(problems)
+    people = challenge.credits(answers, files.read_lines(args.contributors))
+    if args.to:
+        save(args.to, json.dumps(people, ensure_ascii=False, indent=1) + "\n")
+    show("\n".join(["| Who | Confirmed cases | Waiting | What was hard |", "|---|---|---|---|",
+                    *(f"| {x['name']}{' (' + x['program'] + ')' if 'program' in x else ''} | {x['confirmed']} | {x['waiting']} | {', '.join(x['kinds'])} |" for x in people)]))
+    return 0
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -256,6 +269,11 @@ def main():
     p.add_argument("--to", required=True, help="folder for the new files; nothing is overwritten outside it")
     p.set_defaults(do=take_in)
 
+    p = sub.add_parser("credits", help="the list of people who gave cases, with what they gave; no result of any program")
+    p.add_argument("--answers", required=True)
+    p.add_argument("--contributors", required=True)
+    p.add_argument("--to", help="write the list as JSON too")
+    p.set_defaults(do=make_credits)
     p = sub.add_parser("convert", help="turn files of the second draft (December 2026) into this format; see docs/convert.md")
     p.add_argument("outputs", nargs="*", help="outputs of a program for those answers")
     p.add_argument("--answers", required=True)

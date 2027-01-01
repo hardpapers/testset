@@ -42,6 +42,7 @@ Each reference, heading, caption and so on is one **item**. An item has:
 | `as-read` | nobody has checked it: it only says what a program gave on one day. Only for development cases (see [groups](../format.md#groups-of-papers)); never in a score |
 
 - People who work on the same program count as one person.
+- An answer that was given as a [case](../format.md#answers) needs two people who do not work on the giver's program; the giver's own vote does not count.
 - A look-alike case of the library (see [matching](matching.md)) needs at least one person who works on no tested program.
 - A dispute is settled by a further person, who may see the earlier answers.
 - "Cannot tell" is a vote for `optional`.
