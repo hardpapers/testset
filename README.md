@@ -2,7 +2,7 @@
 
 **A shared test set for programs that read scientific PDFs.** Website: <https://hardpapers.github.io/testset/>
 
-> **Version 0.1.4, first preview. Nothing here is validated yet**: 5 papers, 427 draft answers, 0 checked by people. A card made now says "draft answers, not a result".
+> **Version 0.1.5, first preview. Nothing here is validated yet**: 5 papers, 427 draft answers, 0 checked by people. A card made now says "draft answers, not a result".
 
 For any program that reads scientific PDFs: reference managers and their plugins, reference and metadata extractors, PDF converters, AI models and assistants, tools of publishers and libraries, accessibility tools. The same hard papers, checked answers and one scorer for all.
 

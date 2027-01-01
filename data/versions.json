@@ -6,6 +6,7 @@
   {"release": "0.1.1", "data": "0.1.1", "rules": "0.1", "scorer": "0.1", "date": "2027-01-01", "say": "first given cases"},
   {"release": "0.1.2", "data": "0.1.1", "rules": "0.1", "scorer": "0.1", "date": "2027-01-01", "say": "website only"},
   {"release": "0.1.3", "data": "0.1.3", "rules": "0.1", "scorer": "0.1", "date": "2027-01-01", "say": "whole structure of five papers"},
-  {"release": "0.1.4", "data": "0.2", "rules": "0.2", "scorer": "0.2", "date": "2027-01-01", "say": "figures and the place of tables"}
+  {"release": "0.1.4", "data": "0.2", "rules": "0.2", "scorer": "0.2", "date": "2027-01-01", "say": "figures and the place of tables"},
+  {"release": "0.1.5", "data": "0.2", "rules": "0.2", "scorer": "0.2", "date": "2027-01-01", "say": "website only: three ways to take part, one form, light and dark"}
  ]
 }

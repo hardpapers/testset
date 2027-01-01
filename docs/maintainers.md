@@ -31,4 +31,4 @@ A PDF that somebody attaches is not used: take the paper from its publisher or a
 
 ## A tool that wants to be listed
 
-Only if the person who asks works on it: the issue says so, and the account or the page fits. Their account goes into `people`. Write it into `data/tools.json` with the address of the issue in `asked`, run `python3 testset.py check --tools data/tools.json`, and open both links once. No figure, no remark about the results, no order but the alphabet. Who asks to be taken out is taken out.
+Only if the person who asks works on it: the issue says so, and the account or the page fits. Their account goes into `people`. Write it into `data/tools.json` with the address of the issue in `asked`, run `python3 testset.py check --tools data/tools.json`, and open both links once. No figure, no remark about the results, no order but the alphabet. If the author of a tool also works on this test set, `note` says so. Who asks to be taken out is taken out.

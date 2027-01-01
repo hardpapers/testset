@@ -2,6 +2,16 @@
 
 Which answers changed from one version of the data to the next: `data/changes.jsonl`, explained in [versions](docs/versions.md).
 
+## 0.1.5, 1 January 2027: the website only, data 0.2 as before
+
+- Three ways to take part, named by what they are for: add a hard paper, check answers, bring your tool. An AI is only a tool for the first.
+- The page "Add a paper": one form, for a DOI alone, for answers by hand, or for answers that your AI prepared.
+- The overview's outline says what stands behind each line, the tabs stay in view, and there is a switch for light and dark.
+- The pages for checking a paper are the same as in 0.1.4, so that nobody's answers kept in the browser disappear. They follow the browser's light or dark, not the switch.
+- Every page says which site and which data you are looking at ("Site 0.1.5 · Data 0.2"), except the pages for checking a paper; those get it with 0.1.6.
+- The first tool stands in the list, at its author's request, as any other would. A tool without results says "none yet".
+- Repaired: the smallest sample file on the page "Score" named data 0.1.1, so the check refused it with the answers of 0.1.4.
+
 ## 0.1.4, 1 January 2027: data 0.2, rules 0.2, scorer 0.2
 
 - Checking a paper starts at once, without a start screen and without questions about you.

@@ -1,1 +1,39 @@
-{"format": "testset-tools/1", "tools": []}
+{
+ "format": "testset-tools/1",
+ "tools": [
+  {
+   "name": "Weavero",
+   "link": "https://github.com/mjthoraval/Weavero",
+   "parts": {
+    "reference_list": {
+     "reads": "yes"
+    },
+    "fields": {
+     "reads": "in part"
+    },
+    "citations": {
+     "reads": "yes"
+    },
+    "matching": {
+     "reads": "yes"
+    },
+    "figure_links": {
+     "reads": "yes"
+    },
+    "table_links": {
+     "reads": "yes"
+    },
+    "outline": {
+     "reads": "yes"
+    }
+   },
+   "edition": "0.2",
+   "date": "2027-01-01",
+   "people": [
+    "mjthoraval"
+   ],
+   "note": "Its author also started this test set.",
+   "asked": "https://github.com/hardpapers/testset/issues/1"
+  }
+ ]
+}
