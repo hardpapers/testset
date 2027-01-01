@@ -246,65 +246,65 @@ const short = (t, n = 90) => t.length > n ? t.slice(0, n - 1) + "…" : t;
 const squeeze = t => t.trim().replace(/\s+/g, " ");
 
 /* ---------- the kinds ---------- */
-const T = (k, label, more = {}) => ({ k, label, t: "text", ...more });
-const PAGE = T("page", "Page of the file", { t: "int", need: true, hint: "fills itself when you mark the place" });
+const FIELD = (k, label, more = {}) => ({ k, label, t: "text", ...more });
+const PAGE = FIELD("page", "Page of the file", { t: "int", need: true, hint: "fills itself when you mark the place" });
 const KINDS = {
   ref: { one: "reference", many: "references", ask: "Is this reference cut in the right place?", legend: "Is it complete, with nothing else in it?", main: "text",
-    fields: [T("label", "Number or label in front, if there is one"), T("text", "The reference, as printed", { t: "big", need: true }),
-      T("parts", "Several works in it: one on each line, as “a) text”", { t: "parts", hint: "leave empty for one work", when: /;|\b[ab]\)/ }),
-      T("dois", "Printed DOI", { t: "lines", hint: "one on each line, as printed, without gaps", when: /10\.\s?\d{4}|doi/i }),
-      T("urls", "Printed web address", { t: "lines", hint: "one on each line", when: /https?:|www\./i }), PAGE],
+    fields: [FIELD("label", "Number or label in front, if there is one"), FIELD("text", "The reference, as printed", { t: "big", need: true }),
+      FIELD("parts", "Several works in it: one on each line, as “a) text”", { t: "parts", hint: "leave empty for one work", when: /;|\b[ab]\)/ }),
+      FIELD("dois", "Printed DOI", { t: "lines", hint: "one on each line, as printed, without gaps", when: /10\.\s?\d{4}|doi/i }),
+      FIELD("urls", "Printed web address", { t: "lines", hint: "one on each line", when: /https?:|www\./i }), PAGE],
     help: ["Everything printed about that work: authors, title, journal, pages, DOI, address, “in Russian”, “accessed 3 May 2021”.", "Not the number in front, and not the header or footer of the page if the entry runs over two pages.", "One printed entry is one reference, also if it holds several works: a) … b) … go into the parts.", "In a footnote: words that lead to the work (“See”, “but cf”) are left out, the place cited (“at 45”) belongs to it. “Ibid.” and short forms: “I cannot tell”.", "Not a reference: “How to cite this article”, “Reprinted from …” under a figure."] },
   citation: { one: "citation", many: "citations", ask: "Does this place in the text point to these references?", legend: "Are these the references meant, no more and no fewer?", main: "text",
-    fields: [T("text", "The citation, as printed", { need: true }), T("to", "Points to", { t: "to", of: ["ref"] }), PAGE],
+    fields: [FIELD("text", "The citation, as printed", { need: true }), FIELD("to", "Points to", { t: "to", of: ["ref"] }), PAGE],
     help: ["[2-5] is one citation that points to 2, 3, 4 and 5.", "“(Vale 1998; Orlo and Dane 2003)” points to both.", "Two brackets with words between them are two citations.", "A number whose entry does not exist points to nothing: leave the list empty.", "Not a citation: x², an equation number, a year in brackets."] },
   heading: { one: "heading", many: "headings", ask: "Is this a heading, with the right level?", legend: "Are its words, number, level and page right?", main: "title",
-    fields: [T("label", "Number in front, if there is one"), T("title", "The heading, as printed", { need: true }), T("level", "Level (1 = highest)", { t: "int", need: true }), PAGE],
+    fields: [FIELD("label", "Number in front, if there is one"), FIELD("title", "The heading, as printed", { need: true }), FIELD("level", "Level (1 = highest)", { t: "int", need: true }), PAGE],
     help: ["A heading on its own line that opens a part. Abstract, References and Acknowledgements too.", "The title of the paper is not level 1; the sections are.", "The level comes from the number (2.1 is one below 2), else from the print.", "Not a heading: “Theorem 2”, a caption, the header of the page, “Research article”.", "A heading run in at the start of a paragraph: “I cannot tell”."] },
   caption: { one: "caption", many: "captions", shown: "Captions (figures and tables)", ask: "Is this caption whole?", legend: "Are its kind, number and text right?", main: "text",
-    fields: [T("kind", "Kind", { t: "pick", of: ["figure", "table", "scheme", "plate", "box", "algorithm", "video", "other"], need: true }), T("label", "Number (“Fig. 3.” → 3)"), T("text", "The whole caption, from its number to the end", { t: "big", need: true }), PAGE],
+    fields: [FIELD("kind", "Kind", { t: "pick", of: ["figure", "table", "scheme", "plate", "box", "algorithm", "video", "other"], need: true }), FIELD("label", "Number (“Fig. 3.” → 3)"), FIELD("text", "The whole caption, from its number to the end", { t: "big", need: true }), PAGE],
     help: ["From the label to the end, credit line included.", "The notes under a table are not part of its caption.", "Words inside the figure are not part of it."] },
   link: { one: "mention", many: "mentions", shown: "Mentions in the text", ask: "Does this place in the text point there?", legend: "Is that what is meant?", main: "text",
-    fields: [T("text", "The words, as printed", { need: true }), T("to", "Points to", { t: "to", of: ["caption", "equation", "heading", "note", "table"] }), PAGE],
+    fields: [FIELD("text", "The words, as printed", { need: true }), FIELD("to", "Points to", { t: "to", of: ["caption", "equation", "heading", "note", "table"] }), PAGE],
     help: ["“Figs. 2 and 3” points to both, “Fig. 3a” to figure 3.", "“Fig. 3 of Vale (1998)” is a figure of another paper: it points to nothing, leave the list empty.", "“Figure 3” at the start of the caption itself is not a mention."] },
   pagelabel: { one: "page number", many: "page numbers", ask: "Is this the number printed on the page?", legend: "Is it the printed one?", main: "label", each: "page",
-    fields: [T("label", "Number printed on this page", { hint: "as printed, without words or dashes: “Page 3 of 12” → 3" }), T("labels", "Another number that is right too", { t: "lines", hint: "two numbers on one page" })],
+    fields: [FIELD("label", "Number printed on this page", { hint: "as printed, without words or dashes: “Page 3 of 12” → 3" }), FIELD("labels", "Another number that is right too", { t: "lines", hint: "two numbers on one page" })],
     help: ["The number that is printed on the page, not the count of the file.", "No number printed: choose “I cannot tell”."] },
   equation: { one: "numbered equation", many: "numbered equations", ask: "Is this equation marked in the right place, with the right number?", legend: "Are its number and place right?", main: "label", frame: true,
-    fields: [T("label", "Its number, without brackets", { need: true }), PAGE],
+    fields: [FIELD("label", "Its number, without brackets", { need: true }), PAGE],
     help: ["Only formulas on a line of their own that carry a number.", "Several numbers in one block, (4a) and (4b): one for each number.", "Draw a frame round the formula; its number may be in the frame or not."] },
   figure: { one: "figure", many: "figures", shown: "Figures (the pictures)", ask: "Is the frame round the whole picture?", legend: "Are its frame, number and caption right?", main: "label", frame: true, pages: true,
-    fields: [T("kind", "Kind", { t: "pick", of: ["figure", "scheme", "plate", "box", "algorithm", "video", "other"], need: true }), T("label", "Number (“Fig. 3.” → 3)"), T("caption", "Its caption", { t: "one", of: ["caption"] }), PAGE],
+    fields: [FIELD("kind", "Kind", { t: "pick", of: ["figure", "scheme", "plate", "box", "algorithm", "video", "other"], need: true }), FIELD("label", "Number (“Fig. 3.” → 3)"), FIELD("caption", "Its caption", { t: "one", of: ["caption"] }), PAGE],
     help: ["The frame holds the whole picture with its axes, legend and letters a, b, c, but not its caption.", "All panels of one figure on a page stand in one frame.", "It goes on on another page: one frame on each page."] },
   "table-place": { one: "table", many: "tables", shown: "Tables (their place)", ask: "Is the frame round the whole table?", legend: "Are its frame, number and caption right?", main: "label", frame: true, pages: true,
-    fields: [T("label", "Number (“Table 2.” → 2)"), T("caption", "Its caption", { t: "one", of: ["caption"] }), PAGE],
+    fields: [FIELD("label", "Number (“Table 2.” → 2)"), FIELD("caption", "Its caption", { t: "one", of: ["caption"] }), PAGE],
     help: ["The frame holds all rows and columns, but not the caption.", "It goes on on another page: one frame on each page.", "Its cells are a question of their own."] },
   note: { one: "note", many: "notes", ask: "Is this note whole, and joined to its mark?", legend: "Are its mark, pages and text right?", main: "text",
-    fields: [T("mark", "Its mark (3, *, †)"), T("text", "The whole note, without its mark", { t: "big", need: true }), T("where", "Where it stands", { t: "pick", of: ["foot", "end", "table", "figure", "author"], need: true }), PAGE, T("called", "Page where its mark stands in the text", { t: "int" })],
+    fields: [FIELD("mark", "Its mark (3, *, †)"), FIELD("text", "The whole note, without its mark", { t: "big", need: true }), FIELD("where", "Where it stands", { t: "pick", of: ["foot", "end", "table", "figure", "author"], need: true }), PAGE, FIELD("called", "Page where its mark stands in the text", { t: "int" })],
     help: ["Joined if it runs on to the next page.", "“author”: present address, “contributed equally”, contact line. An e-mail address is written [e-mail], a telephone number [number].", "“table”: a note under a table. “figure”: a note under or inside a figure."] },
   metadata: { one: "title page", many: "title page", ask: "Is this what the paper prints about itself?", legend: "Is every line right, and nothing missing?", main: "title", single: true,
-    fields: [T("title", "Title", { need: true }), T("subtitle", "Subtitle, if printed as such"), T("doi", "The paper’s own DOI, if printed"), T("year", "Year"), T("container", "Journal or book, as printed"), T("volume", "Volume"), T("issue", "Issue"), T("pages", "Pages or article number")],
+    fields: [FIELD("title", "Title", { need: true }), FIELD("subtitle", "Subtitle, if printed as such"), FIELD("doi", "The paper’s own DOI, if printed"), FIELD("year", "Year"), FIELD("container", "Journal or book, as printed"), FIELD("volume", "Volume"), FIELD("issue", "Issue"), FIELD("pages", "Pages or article number")],
     help: ["Only what is printed in this file. What is not printed stays empty.", "The authors have their own questions."] },
   author: { one: "author", many: "authors", ask: "Is this author joined to the right addresses?", legend: "Are the name, the marks and the addresses right?", main: "name",
-    fields: [T("name", "Name", { t: "person", need: true, hint: "Family name, given name" }), T("marks", "Marks beside the name (a,b,*)"), T("to", "Addresses", { t: "to", of: ["affiliation"] }), T("corresponding", "Named as the one to write to", { t: "yes" }), PAGE],
+    fields: [FIELD("name", "Name", { t: "person", need: true, hint: "Family name, given name" }), FIELD("marks", "Marks beside the name (a,b,*)"), FIELD("to", "Addresses", { t: "to", of: ["affiliation"] }), FIELD("corresponding", "Named as the one to write to", { t: "yes" }), PAGE],
     help: ["As printed, without degrees and marks.", "The marks decide, not what is likely.", "One address and no mark: all authors belong to it."] },
   affiliation: { one: "address", many: "addresses of the authors", ask: "Is this address whole?", legend: "Are its mark, text and parts right?", main: "text",
-    fields: [T("mark", "Its mark (a, 1, *)"), T("text", "The whole address, as printed", { t: "big", need: true }), T("institutions", "Institutions in it", { t: "lines", hint: "one on each line" }), T("departments", "Faculties, departments, laboratories", { t: "lines", hint: "one on each line" }), T("city", "Town, if printed"), T("country", "Country, if printed"), PAGE],
+    fields: [FIELD("mark", "Its mark (a, 1, *)"), FIELD("text", "The whole address, as printed", { t: "big", need: true }), FIELD("institutions", "Institutions in it", { t: "lines", hint: "one on each line" }), FIELD("departments", "Faculties, departments, laboratories", { t: "lines", hint: "one on each line" }), FIELD("city", "Town, if printed"), FIELD("country", "Country, if printed"), PAGE],
     help: ["Without the mark, “Address:”, telephone, e-mail and web page.", "The same address printed under several authors is one address.", "The address of the publisher or an editor does not count.", "A present address (“Now at …”) is a note, not an address."] },
   table: { one: "table", many: "tables", shown: "Tables (their cells)", ask: "Are the cells of this table right?", legend: "Is every cell right and in its place?", main: "rows",
-    fields: [T("to", "Its caption", { t: "to", of: ["caption"] }), T("rows", "One line for each row, cells parted by |", { t: "rows", need: true, hint: "a cell over 2 columns: text {cols 2}; over 2 rows: text {rows 2}, and nothing is written below it" }), PAGE],
+    fields: [FIELD("to", "Its caption", { t: "to", of: ["caption"] }), FIELD("rows", "One line for each row, cells parted by |", { t: "rows", need: true, hint: "a cell over 2 columns: text {cols 2}; over 2 rows: text {rows 2}, and nothing is written below it" }), PAGE],
     help: ["An empty cell is written as nothing between two |.", "The units (“mm”) are a row of the head.", "Signs count: −1.2 is not 1.2.", "The notes under the table are not part of it."] },
   fields: { one: "reference in fields", many: "references in fields", ask: "Are the parts of this reference told apart rightly?", legend: "Is every line right, and nothing missing?", main: "title", each: "ref",
-    fields: [T("authors", "Authors", { t: "people", hint: "one on each line: family name, given name" }), T("more_authors", "“et al.” is printed", { t: "yes" }), T("title", "Title"), T("container", "Journal, book or conference"), T("year", "Year"), T("volume", "Volume"), T("issue", "Issue"), T("first_page", "First page or article number"), T("last_page", "Last page"), T("publisher", "Publisher")],
+    fields: [FIELD("authors", "Authors", { t: "people", hint: "one on each line: family name, given name" }), FIELD("more_authors", "“et al.” is printed", { t: "yes" }), FIELD("title", "Title"), FIELD("container", "Journal, book or conference"), FIELD("year", "Year"), FIELD("volume", "Volume"), FIELD("issue", "Issue"), FIELD("first_page", "First page or article number"), FIELD("last_page", "Last page"), FIELD("publisher", "Publisher")],
     help: ["Only what is printed; what is not printed stays empty.", "“2nd ed.” or “Part 2” is not a volume."] },
 };
 
 /* The title page, one answer for each field (data 0.4): the form is that of the field. An older file holds title and DOI together. */
 const FIELDWISE = PACK.papers.some(p => p.kinds.some(k => k.type === "metadata" && k.items.some(i => i.content.field)));
-const ABSENT = T("absent", "Not printed in this file", { t: "yes" });
+const ABSENT = FIELD("absent", "Not printed in this file", { t: "yes" });
 const fieldsOf = (kind, c) => kind !== "metadata" || !c || !c.field ? KINDS[kind].fields : [
-  ...(c.field === "email" ? [T("value", "An e-mail address beside this author (never copy it)", { t: "pick", of: ["printed"] })] : [T("value", (PACK.fields || {})[c.field] || c.field, { t: c.field === "keywords" ? "lines" : ["abstract", "licence", "title", "title_other"].includes(c.field) ? "big" : "text", ...(c.field === "keywords" ? { hint: "one on each line" } : {}) })]),
-  ...(["orcid", "email", "corresponding"].includes(c.field) ? [T("author", "Beside which author", { t: "one", of: ["author"] })] : []), { ...ABSENT, ...(c.field === "email" ? { label: "No e-mail address is printed" } : {}) }];
+  ...(c.field === "email" ? [FIELD("value", "An e-mail address beside this author (never copy it)", { t: "pick", of: ["printed"] })] : [FIELD("value", (PACK.fields || {})[c.field] || c.field, { t: c.field === "keywords" ? "lines" : ["abstract", "licence", "title", "title_other"].includes(c.field) ? "big" : "text", ...(c.field === "keywords" ? { hint: "one on each line" } : {}) })]),
+  ...(["orcid", "email", "corresponding"].includes(c.field) ? [FIELD("author", "Beside which author", { t: "one", of: ["author"] })] : []), { ...ABSENT, ...(c.field === "email" ? { label: "No e-mail address is printed" } : {}) }];
 if (FIELDWISE) Object.assign(KINDS.metadata, { one: "field of the title page", many: "title page", main: "value", ask: "Is this what the paper prints?", help: ["Only what is printed in this file.", "An e-mail address is never copied: only whether one is printed."] });
 
 /* Six groups on the surface, as on the site (data/parts.json). Captions and links stand under Figures: they are not told apart here. */

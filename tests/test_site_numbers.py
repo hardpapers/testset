@@ -16,9 +16,9 @@ def wrong(out):
     found = [] if edition == last["data"] else [f"data/answers.jsonl says {edition}, data/versions.json {last['data']}"]
     for p in sorted(out.rglob("*.html")):
         name = p.relative_to(out).as_posix()
-        if name == "community/page/reader.html":  # the empty form of the correction pages
+        if name in ("community/page/reader.html", "zh.html"):  # the empty form of the correction pages; an old address that leads on
             continue
-        shown = set(re.findall(r'<span class="numbers"><a [^>]*>Site ([^<]*)</a> · <a [^>]*>Data ([^<]*)</a></span>', p.read_text(encoding="utf-8")))
+        shown = set(re.findall(r'<span class="numbers"><a [^>]*>[^<\d]*([^<]*)</a> · <a [^>]*>[^<\d]*([^<]*)</a></span>', p.read_text(encoding="utf-8")))  # "Site" and "Data", in the language of the page
         if shown != {(last["release"], last["data"])}:
             found.append(f"{name} shows {sorted(shown) or 'no numbers'}")
     return found

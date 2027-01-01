@@ -2,7 +2,7 @@
 
 **A shared test set, so that tools read scientific papers better.** Difficult PDFs are collected with the right answer for each part of a paper, open to all, so that every tool can find its mistakes and improve. It is made together: everyone can add a paper, check an answer or test a tool. Website: <https://hardpapers.github.io/testset/>
 
-> **Version 0.1.10, first preview. Nothing here is validated yet**: 6 papers, 688 draft answers, 0 checked by people. A card made now says "Provisional".
+> **Version 0.1.11, first preview. Nothing here is validated yet**: 6 papers, 688 draft answers, 0 checked by people. A card made now says "Provisional".
 
 For any program that reads scientific PDFs: reference managers and their plugins, reference and metadata extractors, PDF converters, AI models and assistants, tools of publishers and libraries, accessibility tools. The same hard papers, checked answers and one scorer for all.
 

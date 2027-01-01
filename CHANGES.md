@@ -2,6 +2,10 @@
 
 Which answers changed from one version of the data to the next: `data/changes.jsonl`, explained in [versions](docs/versions.md).
 
+## 0.1.11, 2 January 2027: the website only, data 0.4 as before
+
+- The site in six languages: English, French, German, Spanish, Italian and Chinese. It follows the language of the browser; the menu with the globe changes it. Looking at a paper and checking it are still in English. Translated by a language model, not yet checked by speakers.
+
 ## 0.1.10, 1 January 2027: the website only, data 0.4 as before
 
 - Papers: every paper in one row, with its hard place, its difficulties and their pages, and the number of answers in each part. Filters stand in the heads of the columns.
