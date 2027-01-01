@@ -48,5 +48,5 @@ class Page(unittest.TestCase):
                 "stated": {"run_date": "2027-01-31"}, "groups": [], "fingerprints": {"answers": "00"}}
         text = card.web_page(made)
         self.assertNotIn("<script", text)
-        for part in ("&lt;script&gt;", "Edition 9", "scorer 0.1", "2027-01-31", "DRAFT ANSWERS", "default-src 'none'"):
+        for part in ("&lt;script&gt;", "Data 9", "scorer 0.1", "2027-01-31", "DRAFT ANSWERS", "default-src 'none'"):
             self.assertIn(part, text)

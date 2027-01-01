@@ -32,7 +32,8 @@
             "page_labels": {"$ref": "#/$defs/feature"}, "part_links": {"$ref": "#/$defs/feature"},
             "equations": {"$ref": "#/$defs/feature"}, "notes": {"$ref": "#/$defs/feature"}, "metadata": {"$ref": "#/$defs/feature"},
             "affiliations": {"$ref": "#/$defs/feature"},
-            "fields": {"$ref": "#/$defs/feature"}, "tables": {"$ref": "#/$defs/feature"}
+            "fields": {"$ref": "#/$defs/feature"}, "tables": {"$ref": "#/$defs/feature"},
+            "table_cells": {"$ref": "#/$defs/feature", "description": "as `tables` if left out"}, "figures": {"$ref": "#/$defs/feature"}
           }
         },
         "note": {"type": "string"}
@@ -89,9 +90,14 @@
           "type": "object", "additionalProperties": false, "required": ["page", "text"],
           "properties": {"page": {"$ref": "#/$defs/page"}, "mark": {"type": "string"}, "text": {"type": "string"},
             "called": {"$ref": "#/$defs/page", "description": "the page where the mark stands in the text"}}}},
+        "figures": {"type": "array", "items": {
+          "type": "object", "additionalProperties": false, "required": ["page", "box"],
+          "properties": {"page": {"$ref": "#/$defs/page"}, "label": {"type": "string"}, "box": {"$ref": "#/$defs/box"},
+            "caption": {"type": "string", "description": "id of a caption of this output; its number then counts as that of the figure"},
+            "kind": {"enum": ["figure", "scheme", "plate", "box", "algorithm", "video", "other"]}}}},
         "tables": {"type": "array", "items": {
-          "type": "object", "additionalProperties": false, "required": ["page", "rows"],
-          "properties": {"page": {"$ref": "#/$defs/page"}, "label": {"type": "string"},
+          "type": "object", "additionalProperties": false, "required": ["page"],
+          "properties": {"page": {"$ref": "#/$defs/page"}, "label": {"type": "string"}, "box": {"$ref": "#/$defs/box"},
             "rows": {"type": "array", "items": {"type": "array", "items": {"$ref": "#/$defs/cell"}}}}}},
         "metadata": {"type": "object", "additionalProperties": false,
           "properties": {"title": {"type": "string"}, "authors": {"type": "array", "items": {"$ref": "#/$defs/author"}}, "doi": {"type": "string"}}},

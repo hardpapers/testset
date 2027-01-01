@@ -102,9 +102,12 @@ def _sense(x):
             found.append("`nothing_here` needs `text`: the words that look like one and are none")
         return found
     needs = {"reference": ("text",), "citation": ("text", "points_to"), "link": ("text", "points_to"), "heading": ("title", "level"),
-             "caption": ("of", "text"), "equation": ("label",), "note": ("text",), "page-number": ("printed",), "affiliation": ("text",),
+             "caption": ("of", "text"), "figure": ("frame",), "table": ("frame",), "equation": ("label",), "note": ("text",), "page-number": ("printed",), "affiliation": ("text",),
              "author": ("name",), "other": ("text",)}.get(x.get("kind"), ())
     found += [f"an answer of the kind {x['kind']} needs `{k}`. See the example of this kind" for k in needs if k not in answer]
+    frame = answer.get("frame")
+    if frame is not None and not (isinstance(frame, list) and len(frame) == 4 and all(isinstance(n, (int, float)) and 0 <= n <= 1 for n in frame) and frame[0] < frame[2] and frame[1] < frame[3]):
+        found.append("`frame` must be [left, top, right, bottom], each a share of the page between 0 and 1, counted from the top left corner")
     if x.get("kind") == "reference" and any(clean.letters(d) not in clean.letters(answer.get("text", "")) for d in _texts(answer.get("doi", []))):
         found.append("a `doi` of the answer does not stand in its `text`. Give only a DOI that is printed in the entry, and keep it in the text too")
     return found

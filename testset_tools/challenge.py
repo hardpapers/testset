@@ -3,18 +3,22 @@
 A case is solved if everything that is judged on its answers is right. Each giver weighs the same, however many cases
 they gave; people who work on one program are one giver."""
 from . import clean
+from .score import stated
+from .status import program as status_program
 
 NEEDS = {"ref": ("references",), "match": ("matching",), "citation": ("citations",), "heading": ("outline",), "caption": ("captions",),
          "pagelabel": ("page_labels",), "equation": ("equations",), "note": ("notes",), "metadata": ("metadata",), "author": ("metadata",),
-         "affiliation": ("affiliations",), "fields": ("fields",), "table": ("tables",)}
+         "affiliation": ("affiliations",), "fields": ("fields",), "figure": ("figures",), "table": ("tables",)}
 
 
 def giver(case):
     """People of one program are one giver; somebody of no program stands alone."""
-    return ("program", " ".join(case["program"].lower().split())) if case["program"] != "none" else ("person", case["by"])
+    return ("program", status_program(case)) if status_program(case) else ("person", case["by"])
 
 
 def _needs(item):
+    if item["type"] == "table" and item.get("rows"):
+        return "tables", "table_cells"
     if item["type"] != "link":
         return NEEDS[item["type"]]
     return ("links",) if any("-cap-" in t for t in item["to"]) or not item["to"] else ("part_links",)
@@ -39,7 +43,7 @@ def _solved(item, results):
                         (fault[3] == item["id"] or not fault[3] and text and (clean.part_of(text, own) or clean.part_of(own, text))):
                     return False
             continue
-        ticks = {row: x for (p, row, i), x in r.items.items() if p == pid and i == item["id"] and not (row == "heading parent" and x == "unread")}
+        ticks = {row: x for (p, row, i), x in r.items.items() if p == pid and i == item["id"] and not (row in ("heading parent", "equation place") and x == "unread")}
         if "right" not in ticks.values() or set(ticks.values()) != {"right"}:
             return False
     return True
@@ -47,7 +51,7 @@ def _solved(item, results):
 
 def outcome(case, items, results, features):
     """solved, not solved, or why the case is left out."""
-    runs = []
+    runs, features = [], stated(features)
     for i in case["items"]:
         states = [features.get(f, "no such feature") for f in _needs(items[i])]
         if "no such feature" in states:
@@ -75,7 +79,10 @@ def _figure(judged):
 def make(answers, results, header, accept):
     """None if nobody has given a case."""
     cases, items = [], {}
+    examples = {g["id"] for g in answers.header["groups"] if g["kind"] == "example"}  # a case there only shows what a case is
     for p in answers.papers.values():
+        if p.info["group"] in examples:
+            continue
         cases += p.cases
         items.update({x["id"]: x for t in p.items.values() for x in t})
     if not cases:

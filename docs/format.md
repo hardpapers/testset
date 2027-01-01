@@ -56,9 +56,11 @@ First a header, then one line for each paper, then the items. Items of one type 
  "dois":["10.99999/invrevlett.108.204501"]}
 ```
 
-**Identifier**: paper, type, serial number. It never changes and is never used again, so corrections and votes can refer to it for ever. The type codes are `ref mat cit hea cap lnk pag equ not met tab fie aut aff`, and `com` for "the list is complete". It says nothing about the order.
+**Identifier**: paper, type, serial number. It never changes and is never used again, so corrections and votes can refer to it for ever. The type codes are `ref mat cit hea cap lnk pag equ not met fig tab fie aut aff`, and `com` for "the list is complete". It says nothing about the order.
 
 **Nothing is deleted.** An item that turns out to be no reference gets the verdict `none`; it then serves as a look-alike ([the rules](definitions/00-common.md#verdict-is-it-one-or-not)). Then `page`, and the `level` of a heading, may be left out. An author may always lack a page, and a reference or an affiliation while it is a `draft` or `as-read`, or outside the drawn papers.
+
+**Figures and tables.** A `figure` has `regions` (its frame; one on each page), `kind`, `label` and `caption`. A `table` has `regions`, `caption` and `rows`; where it stands may have votes of its own, and then `place` holds their revision and status. Such votes say `"about":"place"`.
 
 **`to_optional`** of a citation or a link: targets that the page does not settle. A program may give them or not. **`unsure`** of `metadata`, `fields` or an affiliation: names of what nobody has asked or the page does not settle ("title", "volume", "city"); it is never judged. A `match` may leave out `A` or `B`: then nobody has asked for that library.
 
@@ -97,7 +99,7 @@ First a header, then one line for each paper, then the items. Items of one type 
 ```
 
 - Only for papers of a `contributed` group. An answer belongs to one case at most.
-- `program` is the program the giver works on, or `none`. `ai` names the AI that prepared the case, if one did.
+- `program` is the listed tool on which the giver works; left out if nothing is known. Nobody is asked: see [the rule](definitions/00-common.md#status-how-far-has-it-been-checked). `ai` names the AI that prepared the case, if one did.
 - Each answer of a case must be definite: `required`, or a reference with the verdict `none`.
 - A case is **confirmed** when all its answers are validated. **The votes of the giver, and of everybody who works on the giver's program, do not count for them**: two other people must agree. Until then it is waiting for confirmation.
 
@@ -133,8 +135,9 @@ One file for each run. First the header, then **one line for each paper**. A pap
           {"page":2,"text":"Eq. (4)","to":[{"kind":"equation","label":"4"}]}],
  "page_labels":["i","ii",null,"1"],
  "equations":[{"page":4,"label":"4","box":[80,400,520,430]}],
+ "figures":[{"page":5,"label":"3","box":[80,470,520,720]}],
  "notes":[{"mark":"†","page":4,"called":4,"text":"..."}],
- "tables":[{"page":5,"label":"1","rows":[["Test","Speed"],["1",{"text":"3.5"}]]}],
+ "tables":[{"page":5,"label":"1","box":[80,90,520,210],"rows":[["Test","Speed"],["1",{"text":"3.5"}]]}],
  "metadata":{"title":"...","authors":["Mira Vale",{"family":"Voss","given":"T","affiliations":["a1"],"corresponding":true}],"doi":"10...."},
  "affiliations":[{"id":"a1","mark":"a","page":1,"text":"Invented University, Northtown","parts":{"institutions":["Invented University"],"city":"Northtown"}}]}
 ```
@@ -149,11 +152,12 @@ One file for each run. First the header, then **one line for each paper**. A pap
 - `said`: what the user is told about the record: `work`, another `version`, the `book`.
 - A mark is placed in one of three ways: by the program's own entry; by the printed number, with the page if the paper has several lists; by a place on the page. The last two are for programs that never hand out the text. Marks by place can only be judged in papers whose answers have `regions`; the matching of other papers is then left out.
 - Citations and links to figures share the list `links`; the target says which is which. A target named by kind and number may have a `page`, where it stands: needed if the same number or title occurs twice.
-- **Seven more features**, which may be left out of `features` (the card then says "not stated"): `part_links` (links to equations and sections), `equations`, `notes`, `metadata`, `affiliations`, `fields`, `tables`.
+- **Nine more features**, which may be left out of `features` (the card then says "not stated"): `part_links` (links to equations and sections), `equations`, `notes`, `metadata`, `affiliations`, `fields`, `figures`, `tables`, `table_cells` (as `tables` if left out: say `no such feature` if the program finds tables but does not read their cells).
 - Answers: an author or an affiliation may have `also`, the same thing in its other printed forms (a second language, a fuller address); see [affiliations](definitions/affiliations.md). A program gives the forms it reads as plain authors and affiliations. `link: "unknown"` and `corresponding: "unknown"` say that the page does not settle it, `to_optional` lists addresses an author may be joined to or not: none of these three is ever counted right or wrong.
 - An author's `affiliations` are ids of the output's own `affiliations`. One that is a present address says `"kind":"present address"`. `parts` are optional. Please leave e-mail addresses out.
 - `fields` of an entry: the same names as in the answers. A person is a text ("Vale, M.") or `family` and `given`.
-- `box` of an equation: x1, y1, x2, y2 in the PDF's own units, as `regions`; leave it out if the program has none.
+- `box` of an equation, a figure or a table: x1, y1, x2, y2 in the PDF's own units, as `regions` (y grows upwards). A figure needs one; the others may leave it out.
+- A figure gives its number as `label`, or names one of the output's own captions in `caption`.
 - `called` of a note: the page where its mark stands in the text.
 - A cell of a table is a text, or an object with `colspan` and `rowspan`.
 

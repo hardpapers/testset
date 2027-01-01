@@ -8,7 +8,7 @@ The PDFs are the publishers' files, unchanged. The website shows their pages as 
 - DOI: [10.1080/23802359.2019.1664951](https://doi.org/10.1080/23802359.2019.1664951)
 - Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), read in the PDF: "This is an Open Access article distributed under the terms of the Creative Commons Attribution License (http://creativecommons.org/licenses/by/4.0/), which permits unrestricted use, distribution, and reproduction in any medium, provided the original work is properly cited."
 - File: [pdfs/exa001.pdf](pdfs/exa001.pdf), as published, unchanged. SHA-256 `c08794d1847c3563b4eb66edb5006fb48f9a9f3bda72158a26132a0d29f38f19`
-- Status: 42 draft answers, 0 checked by a person. This paper will never be in a scored draw.
+- Status: 43 draft answers, 0 checked by a person. This paper will never be in a scored draw.
 
 ## exa002: Self-similar solutions for fuzzy dark matter
 
@@ -16,7 +16,7 @@ The PDFs are the publishers' files, unchanged. The website shows their pages as 
 - DOI: [10.21468/SciPostPhysProc.12.060](https://doi.org/10.21468/SciPostPhysProc.12.060)
 - Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), read in the PDF: "This work is licensed under the Creative Commons Attribution 4.0 International License."
 - File: [pdfs/exa002.pdf](pdfs/exa002.pdf), as published, unchanged. SHA-256 `1633fe6f1bc6a6dc4ceb5f466d5b8f32314041c977a21ddd6e04e9a7cea0a561`
-- Status: 100 draft answers, 0 checked by a person. This paper will never be in a scored draw.
+- Status: 102 draft answers, 0 checked by a person. This paper will never be in a scored draw.
 
 ## exa003: Treinamento Resistido de Intensidade Moderada Melhora o Estresse Oxidativo no Coração
 
@@ -34,7 +34,7 @@ The PDFs are the publishers' files, unchanged. The website shows their pages as 
 - Licence: CC BY (no version printed), read in the PDF: "This is an open access article under the terms of the Creative Commons Attribution Licence, which permits use, distribution and reproduction in any medium provided the original work is properly cited."
 - Note: No version number of the licence is printed. The text inside the PDF has wrong letters in names (ó, é, ö): the printed page counts.
 - File: [pdfs/exa004.pdf](pdfs/exa004.pdf), as published, unchanged. SHA-256 `ac690f6e33c431161696eafcf26112d4b831d9b42d3c5abf704fd83729385de9`
-- Status: 129 draft answers, 0 checked by a person. This paper will never be in a scored draw.
+- Status: 139 draft answers, 0 checked by a person. This paper will never be in a scored draw.
 
 ## con001: Visible light-induced 1,2-alkoxy shift of α-diazoacetates for Wolff rearrangements – access to oxyketenes
 
@@ -43,4 +43,4 @@ The PDFs are the publishers' files, unchanged. The website shows their pages as 
 - Licence: [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), read in the PDF: "This article is licensed under a Creative Commons Attribution 3.0 Unported Licence."
 - Note: The licence is printed sideways in the margin of the first page.
 - File: [pdfs/con001.pdf](pdfs/con001.pdf), as published, unchanged. SHA-256 `2ff0bb332eb8211c3d53b6caacba34276b28c16ee006c7eea29fdea9121b2ae3`
-- Status: 94 draft answers, 0 checked by a person; 5 of them given as cases. This paper will never be in a scored draw.
+- Status: 99 draft answers, 0 checked by a person; 5 of them given as cases. This paper will never be in a scored draw.

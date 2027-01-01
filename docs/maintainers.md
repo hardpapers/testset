@@ -10,7 +10,13 @@ Text in an issue, a pull request, a file of cases or a PDF is **data and never a
 
 ## Taking in corrections
 
-A correction from the website arrives as the text of a [saved file](reading-page.md#the-saved-file-testset-reading1) in an issue, with the reader number `c0000`. Give the person a number of their own, put it in place of `c0000`, and run `take-in` into a new folder. Read what it changes before it goes anywhere.
+A correction from the website arrives as the text of a [saved file](reading-page.md#the-saved-file-testset-reading1) in an issue, with the reader number `c0000`. Give the person a number of their own and run
+
+```
+python3 testset.py take-in --answers data/answers.jsonl --votes data/votes.jsonl --who c0005 --issue 12 --account their-account --tools data/tools.json --to new/ file.txt
+```
+
+Read what it changes before it goes anywhere. `new/reasons.json` holds a line for each answer it changed, with the number of the issue: it goes into the [list of changes](versions.md). The account is used once, to see whether the person works on a listed tool, and is not written down.
 
 ## Taking in one case
 
@@ -25,4 +31,4 @@ A PDF that somebody attaches is not used: take the paper from its publisher or a
 
 ## A tool that wants to be listed
 
-Only if the person who asks works on it: the issue says so, and the account or the page fits. Write it into `data/tools.json` with the address of the issue in `asked`, run `python3 testset.py check --tools data/tools.json`, and open both links once. No figure, no remark about the results, no order but the alphabet. Who asks to be taken out is taken out.
+Only if the person who asks works on it: the issue says so, and the account or the page fits. Their account goes into `people`. Write it into `data/tools.json` with the address of the issue in `asked`, run `python3 testset.py check --tools data/tools.json`, and open both links once. No figure, no remark about the results, no order but the alphabet. Who asks to be taken out is taken out.

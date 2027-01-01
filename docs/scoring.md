@@ -6,7 +6,7 @@ python3 testset.py score --answers answers.jsonl --info info.json --to card/ my-
 
 It needs Python 3.9 or later and nothing else, opens no connection, and gives the same bytes every time. It writes:
 
-- `card.html`, the card to publish: one page that needs nothing else, for your own website; it names the edition, the scorer and the date of the run (`run_date` in `info.json`), so that results can be compared later;
+- `card.html`, the card to publish: one page that needs nothing else, for your own website; it names the data, the rules, the scorer and the date of the run (`run_date` in `info.json`), so that results can be compared later;
 - `card.md`, the same as text; always the same rows;
 - `card.json`, the same for machines, with all counts;
 - `faults.tsv`, every single fault with the answer's identifier, to look at or to contest.
@@ -37,7 +37,8 @@ Each kind is paired **one to one**: as many pairs as possible, and among those t
 | Notes | text similarity 0.80 or more | the more similar, then page, mark, place of the mark |
 | Authors | same family name, initials among the printed ones | same place among the names around |
 | Affiliations | text similarity 0.50 or more | the more similar, then same mark, then same page |
-| Tables | same page, and same number or common cells | same number, then more common cells |
+| Figures | same page, and frames that share half, or same number | the frame that shares more, then same number |
+| Tables | same page, and same number, frames that share half, or common cells | same number and frame, then more common cells |
 
 Similarity and cleaning are defined in [the common page](definitions/00-common.md). The distance is counted with whole numbers, so no computer rounds differently.
 
@@ -81,7 +82,9 @@ All marks on one badly read entry are taken together: once a mark has shown whic
 | Authors joined to their affiliations; to a wrong one | pairs | pairs whose author and affiliation were read; all pairs given between them |
 | Affiliation parts right; given but not printed | | parts printed in the affiliations found; parts given there |
 | Reference fields right, one row for each field; given but not the printed ones | | fields printed in entries that were read; all given there |
-| Tables found | | printed tables |
+| Figures found | frames that share at least half | printed figures |
+| ... frame at least three quarters the same; number right | | figures found; those of them that have a number |
+| Tables found; place right | | printed tables; those found where both sides give a frame |
 | Neighbouring cells right / wrong | pairs of neighbours | pairs in the tables found / pairs given |
 
 A cell of the card holds a figure, or one of: "none" (nothing of this kind printed in these papers), "no validated items yet", "exists, not run", "no such feature", "not stated".
@@ -98,7 +101,7 @@ A crash is not a right silence: in a failed paper, present works count as missed
 
 People give [cases](format.md#answers) that are hard, often because their own program reads them well. The card has one figure for them, apart from all tables:
 
-1. **Only confirmed cases count**: two people who do not work on the giver's program have confirmed the answer. The giver's own cases count for the giver too, once confirmed.
+1. **Only confirmed cases count**, and none from a group of examples: two people who do not work on the giver's program have confirmed the answer. The giver's own cases count for the giver too, once confirmed.
 2. **A case is solved** if everything that is judged on its answers is right: for a reference its text, its printed DOI and its address; for a heading also page, level and parent. A case "this is no reference" is solved if the program does not give it, whole or in pieces. In a failed paper nothing is solved.
 3. **Every giver weighs the same**, however many cases they gave: first the share of solved cases for each giver, then the mean of these shares. Ten more cases of one giver do not give that giver more weight. People who work on one program are one giver.
 4. **Two figures, always together**: "all confirmed cases" and "only cases given by others", without those of the program that is scored.
@@ -166,5 +169,6 @@ What the author states; anything left out is printed as "not stated":
 - For citations whose printed words differ from the answer's, only page and entry are compared: two wrong targets that change places on one page would cancel out.
 - A web address that a program changes only by "www." or a final "/" counts as right.
 - An equation is right by its number, page and place; the formula is not compared.
+- A figure is right by its frame and number; the picture a program saves is not compared. At half, a frame that takes the caption along still counts; the line "three quarters" shows it.
 - Neighbouring cells do not show a table whose rows were all given in another order as badly as it deserves.
 - Anybody can write an output by hand. A card is what its author states.

@@ -41,10 +41,10 @@ Each reference, heading, caption and so on is one **item**. An item has:
 | `disputed` | somebody disagrees and it is not settled |
 | `as-read` | nobody has checked it: it only says what a program gave on one day. Only for development cases (see [groups](../format.md#groups-of-papers)); never in a score |
 
-- People who work on the same program count as one person.
+- **People who work on the same listed tool count as one person.** Nobody is asked: it follows from the GitHub account that sent the answers and the people named with a tool in `data/tools.json`. Anybody else counts as working on no tool.
 - An answer that was given as a [case](../format.md#answers) needs two people who do not work on the giver's program; the giver's own vote does not count.
 - A look-alike case of the library (see [matching](matching.md)) needs at least one person who works on no tested program.
-- A dispute is settled by a further person, who may see the earlier answers.
+- A dispute is settled by a further person, who may see the earlier answers. **After a dispute an answer counts only if somebody who works on no listed tool agrees with it.**
 - "Cannot tell" is a vote for `optional`.
 - When the content is corrected, the person who corrected it has voted for the new content. Votes for the old content count against it until those people look again.
 
@@ -91,8 +91,9 @@ If a program did not read reference 17, links to reference 17 are not counted as
 | [Notes](notes.md) and their marks | scored where validated |
 | [Title, authors, DOI](metadata.md) of the paper itself | scored where validated |
 | [Affiliations](affiliations.md): found, text, joined to the authors, parts | scored where validated |
-| [Tables](tables.md) and their cells | scored where validated |
+| [Figures](figures.md): place and number | scored where validated |
+| [Tables](tables.md): place, cells | scored where validated |
 
 "Structure papers" are the 30 papers (10 of each level) for which the structure is checked. "Scored where validated" means: the rules and the scoring are ready, and the readers' time goes to references first. As long as no answer of a kind is validated in a group of papers, its rows on the card say **"no validated items yet"**. They are never left out and never a zero.
 
-What is written down but not scored: formulas themselves, unnumbered equations, notes of tables, notes about authors, other metadata, schemes and boxes.
+What is written down but not scored: formulas themselves, unnumbered equations, notes of tables, notes about authors, other metadata, captions of schemes and boxes.

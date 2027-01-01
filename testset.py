@@ -21,7 +21,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from testset_tools import baselines, card, cases, challenge, compare, convert, files, reading, score  # noqa: E402
+from testset_tools import baselines, card, cases, challenge, changes, compare, convert, files, reading, score  # noqa: E402
 
 
 def stop(problems):
@@ -198,9 +198,16 @@ def take_in(args):
     lines = files.read_lines(args.answers)
     votes = files.read_lines(args.votes) if args.votes and os.path.exists(args.votes) else []
     taking = reading.Taking(lines, votes, files.read_lines(args.planted) if args.planted else ())
+    program = None
+    if args.account and args.tools:
+        listed = files.read_json(Path(args.tools).read_text(encoding="utf-8"))["tools"]
+        program = next((x["name"] for x in listed if args.account.lower() in [a.lower() for a in x.get("people", [])]), None)
     for path in args.readings:
         try:
-            taking.take(files.read_lines(path))
+            reading_lines = files.read_lines(path)
+            if args.who:
+                reading_lines = [{**x, "who": args.who} if "who" in x else x for x in reading_lines]
+            taking.take(reading_lines, program)
         except reading.Refused as e:
             stop([f"{path}: {e}"])
     new = taking.finish()
@@ -215,6 +222,7 @@ def take_in(args):
     write("votes.jsonl", taking.votes)
     write("differences.jsonl", taking.differences)
     write("remarks.jsonl", taking.remarks)
+    save(os.path.join(args.to, "reasons.json"), json.dumps({k: {**v, **({"issue": args.issue} if args.issue else {})} for k, v in taking.changed.items()}, ensure_ascii=False, indent=1) + "\n")
     if args.planted:
         write("planted.jsonl", taking.planted)
     show(f"{len(taking.votes) - len(votes)} votes taken in, {len(taking.differences)} differences for the third reader, {len(taking.remarks)} remarks")
@@ -225,6 +233,17 @@ def take_in(args):
         show(f"  {who}: {sum(p['found'] for p in mine)} of {len(mine)} planted mistakes found")
     for t in taking.times:
         show(f"  {t['who']}: sitting {t['start']} to {t['end']}" + (" (end guessed)" if t.get("guessed") else ""))
+
+
+def list_changes(args):
+    old, new = files.read_lines(args.before), files.read_lines(args.after)
+    try:
+        found = changes.compare(old, new)
+    except changes.Unmarked as e:
+        show(f"{e}\nAn answer may not change without a new revision.")
+        return 1
+    show(changes.text(found))
+    return 0
 
 
 def make_credits(args):
@@ -274,10 +293,18 @@ def main():
     p.add_argument("readings", nargs="+")
     p.add_argument("--answers", required=True)
     p.add_argument("--votes", help="the votes so far, if there are any")
+    p.add_argument("--who", help="the number of this contributor, in place of the one in the file")
+    p.add_argument("--issue", type=int, help="number of the issue in which the file came")
+    p.add_argument("--account", help="GitHub account that wrote the issue; with --tools it says whether this person works on a listed tool")
+    p.add_argument("--tools", help="the list of tools, data/tools.json")
     p.add_argument("--planted", help="the key of the planted mistakes, written when the pages were built")
     p.add_argument("--to", required=True, help="folder for the new files; nothing is overwritten outside it")
     p.set_defaults(do=take_in)
 
+    p = sub.add_parser("changes", help="which answers differ between two versions of the data; exit code 1 if one changed without a new revision")
+    p.add_argument("--before", required=True)
+    p.add_argument("--after", required=True)
+    p.set_defaults(do=list_changes)
     p = sub.add_parser("credits", help="the list of people who gave cases, with what they gave; no result of any program")
     p.add_argument("--answers", required=True)
     p.add_argument("--contributors", required=True)

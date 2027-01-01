@@ -3,15 +3,15 @@ import html
 import random
 import re
 
-from . import VERSION, challenge
+from . import RULES, VERSION, challenge
 from .files import only_group
-from .score import GROUPS, WAYS
+from .score import GROUPS, WAYS, stated as features_stated
 
 FEWEST_FOR_INTERVAL = 10
 DRAWS = 2000
 FIXED = ["Levels 2 and 3 were chosen to be hard; they do not show the usual rate of errors.",
          "Differences smaller than the interval mean nothing.",
-         "Compare only cards of the same edition, scorer, mode and level."]
+         "Compare only cards of the same data, rules, scorer, mode and level."]
 STATED = [("link", "Where to get this version"), ("released", "Version released before the papers were published"),
           ("run_date", "Date of the run"), ("host", "Host program and system"), ("settings", "Settings (default, or what was changed)"),
           ("services", "Services asked (online mode)"), ("tuned", "Tuned on this test set"), ("full_runs", "Full runs of this version before this one"),
@@ -103,10 +103,15 @@ def _more_rows(run, words):
         out.append((f"Reference fields, {name} right, on entries read, {words}", run, "fields", [f"fields.{x}.right"], [f"fields.{x}.required"]))
     every = [f"fields.{x}.wrong" for x, _ in FIELD_NAMES]
     out += [(f"Reference fields given that are not the printed ones, {words}", run, "fields", every, every + [x.replace("wrong", "right") for x in every]),
+            (f"Figures found, {words}", run, "figures", ["figures.right"], ["figures.required"]),
+            (f"Shown but no figure, {words}", run, "figures", ["figures.wrong"], ["figures.shown", "-figures.aside"]),
+            ("... frame at least three quarters the same, of those found", run, "figures", ["figures.close"], ["figures.right"]),
+            ("... number right, of those found", run, "figures", ["figures.number"], ["figures.numbered"]),
             (f"Tables found, {words}", run, "tables", ["tables.right"], ["tables.required"]),
             (f"Shown but no table, {words}", run, "tables", ["tables.wrong"], ["tables.shown", "-tables.aside"]),
-            (f"Neighbouring cells right, in tables found, {words}", run, "tables", ["cells.right"], ["cells.required"]),
-            (f"Neighbouring cells wrong, in tables found, {words}", run, "tables", ["cells.wrong"], ["cells.right", "cells.wrong"])]
+            ("... place on the page right, where given", run, "tables", ["tables.place"], ["tables.placed"]),
+            (f"Neighbouring cells right, in tables found, {words}", run, "table_cells", ["cells.right"], ["cells.required"]),
+            (f"Neighbouring cells wrong, in tables found, {words}", run, "table_cells", ["cells.wrong"], ["cells.right", "cells.wrong"])]
     return out
 
 
@@ -121,8 +126,9 @@ def _has_items(answers, feature, accept):
                   "captions": ("caption", lambda x: x["kind"] in ("figure", "table")), "page_labels": ("pagelabel", None),
                   "links": ("link", lambda x: any("-cap-" in t for t in x["to"])), "part_links": ("link", lambda x: any("-equ-" in t or "-hea-" in t for t in x["to"])),
                   "equations": ("equation", lambda x: "label" in x), "notes": ("note", lambda x: x["where"] in ("foot", "end")),
-                  "metadata": ("metadata", None), "authors": ("author", None), "affiliations": ("affiliation", None), "fields": ("fields", None), "tables": ("table", None)}[feature]
-    return any(x["status"] in accept and x["verdict"] == "required" and (fits is None or fits(x)) for p in answers.papers.values() for x in p.items[kind])
+                  "metadata": ("metadata", None), "authors": ("author", None), "affiliations": ("affiliation", None), "fields": ("fields", None), "figures": ("figure", None),
+                  "tables": ("table", None), "table_cells": ("table", lambda x: x.get("rows"))}[feature]
+    return any((x["status"] in accept or feature == "tables" and x.get("place", x)["status"] in accept) and x["verdict"] == "required" and (fits is None or fits(x)) for p in answers.papers.values() for x in p.items[kind])
 
 
 def _sum(counter, names):
@@ -217,11 +223,11 @@ def make(answers, results, outputs, stated, prints, accept):
     first = outputs[sorted(outputs)[0]].header
     given = {pid for o in outputs.values() for pid in o.papers}
     given_cases = challenge.make(answers, results, first, accept)
-    return {"card": "testset-card/1", "scorer": VERSION, "edition": answers.header["edition"], "self_reported": True,
+    return {"card": "testset-card/1", "scorer": VERSION, "rules": RULES, "edition": answers.header["edition"], "self_reported": True,
             "partial": sorted({"A", "B", "C1", "C2"} - set(results)), "statuses_counted": list(accept),
             "program": first["program"], "version": first["version"], "mode": first["mode"],
             "stated": {k: stated.get(k, "not stated") for k, _ in STATED},
-            "groups": [_group(g, only_group(answers, g["id"]), results, first["features"], given, accept) for g in answers.header["groups"]],
+            "groups": [_group(g, only_group(answers, g["id"]), results, features_stated(first["features"]), given, accept) for g in answers.header["groups"]],
             **({"challenge": given_cases} if given_cases else {}), "fingerprints": prints}
 
 
@@ -243,7 +249,7 @@ def markdown(card):
         out += [f"**PARTIAL: run {', '.join(card['partial'])} not given. Do not quote single figures.**", ""]
     if card["statuses_counted"] != ["validated"]:
         out += [f"**DRAFT ANSWERS: items with status {', '.join(card['statuses_counted'])} were counted. Not a result.**", ""]
-    out += [f"Edition {card['edition']}, scorer {card['scorer']}, {card['mode']}.{'' if card['statuses_counted'] != ['validated'] else ' Only validated answers count.'} Date of the run: {card['stated']['run_date']}.", "",
+    out += [f"Data {card['edition']}, rules {card.get('rules', 'not stated')}, scorer {card['scorer']}, {card['mode']}.{'' if card['statuses_counted'] != ['validated'] else ' Only validated answers count.'} Date of the run: {card['stated']['run_date']}.", "",
             "| Stated by the author | |", "|---|---|"]
     names = dict(STATED)
     out += [f"| {names[k]} | {str(x).replace('|', '/')} |" for k, x in card["stated"].items()]
@@ -306,7 +312,7 @@ def web_page(card):
         elif line.strip():
             out.append(f'<p{" class=loud" if line.startswith("**") else ""}>{_inline(line)}</p>')
     close()
-    name = html.escape(f"{card['program']} {card['version']}, edition {card['edition']}")
+    name = html.escape(f"{card['program']} {card['version']}, data {card['edition']}")
     return ('<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n'
             "<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'unsafe-inline'\">\n"
             f"<title>{name}</title><style>{STYLE}</style></head>\n<body>\n" + "\n".join(out).replace("</ul>\n<ul>", "\n") + "\n</body></html>\n")

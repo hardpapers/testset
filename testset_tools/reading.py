@@ -6,13 +6,15 @@ import copy
 
 from . import clean, status
 from .files import CODES
+from .more import overlap
 from .pairing import best_pairs
 
 FORMAT = "testset-reading/1"
 MAIN = {"ref": "text", "citation": "text", "heading": "title", "caption": "text", "link": "text", "note": "text", "affiliation": "text",
         "equation": "label", "pagelabel": "label", "metadata": "title"}
 PARTS = ("institutions", "departments", "city", "country")
-VOTE = ("item", "rev", "vote", "who", "program", "saw", "at", "seconds")
+VOTE = ("item", "about", "rev", "vote", "who", "program", "saw", "at", "seconds")
+FRAME = 0.75  # two readers mean the same frame if they share so much of it
 LIKE = 0.5  # as for affiliations: less alike than this, and it is another thing
 
 
@@ -20,7 +22,7 @@ class Refused(Exception):
     pass
 
 
-def to_item(kind, content, item=None):
+def to_item(kind, content, item=None, about=None):
     """The reader's fields in the shape of the answers. What the page does not ask for stays as it was."""
     new = copy.deepcopy(item) if item else {}
     asked = dict(content)
@@ -29,7 +31,7 @@ def to_item(kind, content, item=None):
         new.pop("parts", None)
         if parts:
             new["parts"] = parts
-    if kind == "table":
+    if kind == "table" and not about:
         to = asked.pop("to", [])
         new.pop("caption", None)
         if to:
@@ -42,11 +44,15 @@ def to_item(kind, content, item=None):
         fields = ("title", "subtitle", "doi", "year", "container", "volume", "issue", "pages")
     elif kind == "ref":
         fields = ("label", "text", "parts", "dois", "urls", "page", "texts")
+    elif about:
+        fields = ("label", "caption", "page")
+        if "caption" in asked:
+            asked.pop("label", None)  # the number stands in the caption
     else:
         fields = {"citation": ("text", "to", "page"), "heading": ("label", "title", "level", "page", "titles"), "caption": ("kind", "label", "text", "page", "texts"),
                   "link": ("text", "to", "page"), "pagelabel": ("label", "labels", "page"), "equation": ("label", "page"),
                   "note": ("mark", "text", "where", "page", "called", "texts"), "author": ("name", "marks", "to", "corresponding", "page"),
-                  "affiliation": ("mark", "text", "page", "texts"), "table": ("rows", "page")}[kind]
+                  "affiliation": ("mark", "text", "page", "texts"), "table": ("rows", "page"), "figure": ("kind", "label", "caption", "page")}[kind]
     for f in fields:
         new.pop(f, None)
         if f in asked:
@@ -56,7 +62,7 @@ def to_item(kind, content, item=None):
     return new
 
 
-def compared(kind, item):
+def compared(kind, item, about=None):
     """What must be alike for two readings to be one: letters and digits, not spaces, hyphens or line ends."""
     def flat(v):
         return clean.letters(v) if isinstance(v, str) else v
@@ -70,6 +76,8 @@ def compared(kind, item):
     out = {}
     if kind in MAIN and kind not in ("equation", "pagelabel"):
         out[MAIN[kind]] = flat(item.get(MAIN[kind], ""))
+    if about or kind == "figure":
+        return {"label": clean.number(item.get("label", "")) if kind == "figure" else None, "kind": item.get("kind"), "caption": item.get("caption"), "page": item.get("page")}
     if kind in ("ref", "heading", "caption", "equation", "pagelabel"):
         out["label"] = clean.number(item.get("label", ""))
     if kind in ("note", "affiliation"):
@@ -113,7 +121,14 @@ def _alike(a, b):
     return clean.similarity(a, b) / 1e6
 
 
-def likeness(kind, a, b):
+def _shared(a, b):
+    """The least that two readings of one frame share, over their pages; None if one of them has no frame."""
+    if not a.get("regions") or not b.get("regions"):
+        return None
+    return min(overlap(b, {"page": r[0], "box": r[1:]}) for r in a["regions"]) if {r[0] for r in a["regions"]} == {r[0] for r in b["regions"]} else 0.0
+
+
+def likeness(kind, a, b, about=None):
     """0 to 1: may these two be the same printed thing?"""
     if kind == "fields":
         return 1.0 if a["ref"] == b["ref"] and a.get("part") == b.get("part") else 0.0
@@ -122,6 +137,9 @@ def likeness(kind, a, b):
     if kind == "pagelabel":
         return 1.0 if a["page"] == b["page"] else 0.0
     same_page = a.get("page") == b.get("page")
+    if about or kind == "figure":
+        number = clean.number(a.get("label", ""))
+        return max(_shared(a, b) or 0, 0.6 if same_page and (number and number == clean.number(b.get("label", "")) or a.get("caption") and a.get("caption") == b.get("caption")) else 0)
     if kind == "equation":
         return (1.0 if same_page else 0.6) if clean.number(a.get("label", "")) == clean.number(b.get("label", "")) else 0.0
     if kind in ("citation", "link"):
@@ -136,12 +154,12 @@ def likeness(kind, a, b):
     return s if same_page or s < LIKE else max(LIKE, s - 0.05)
 
 
-def pair(kind, given, filed):
+def pair(kind, given, filed, about=None):
     """Pairs (index given, index filed). Things alike on one page, as three citations "[1]", are taken in their order."""
     edges = {}
     for i, a in enumerate(given):
         for j, b in enumerate(filed):
-            s = likeness(kind, a, b)
+            s = likeness(kind, a, b, about)
             if s >= (0.7 if kind == "heading" else LIKE):  # short titles are alike by chance
                 edges[i, j] = max(0, s - 1e-3 * (i / len(given) - j / len(filed)) ** 2)  # squared, so that equals never cross
     return best_pairs(edges)
@@ -149,6 +167,15 @@ def pair(kind, given, filed):
 
 def _plain(line):
     return {k: line[k] for k in (*VOTE, "together") if k in line}
+
+
+def _state(item, about):
+    """Revision and status stand in the answer; those of the place of a table stand apart."""
+    if not about:
+        return item
+    if "place" not in item:
+        item["place"] = {"rev": item["rev"], "status": "draft"}
+    return item["place"]
 
 
 class Taking:
@@ -159,13 +186,13 @@ class Taking:
         self.votes = list(votes)
         self.items = {i["id"]: i for i in self.lines if i["type"] not in ("header", "paper", "case")}
         self.unplaced = {i["paper"] for i in self.lines if i["type"] == "ref" and i["verdict"] != "none" and "regions" not in i}
-        self.differences, self.remarks, self.times = [], [], []
+        self.differences, self.remarks, self.times, self.changed = [], [], [], {}
 
     def of(self, paper, kind):
         return [i for i in self.lines if i.get("paper") == paper and i["type"] == kind]
 
-    def vote(self, item, vote, line, reader, saw):
-        self.votes.append({"item": item["id"], "rev": item["rev"], "vote": vote, "who": reader["who"], "program": reader["program"], "saw": saw,
+    def vote(self, item, vote, line, reader, saw, about=None):
+        self.votes.append({"item": item["id"], **({"about": about} if about else {}), "rev": _state(item, about)["rev"], "vote": vote, "who": reader["who"], **({"program": reader["program"]} if "program" in reader else {}), "saw": saw,
                            "at": line["at"], **({"seconds": line["seconds"]} if "seconds" in line else {})})
 
     def add(self, paper, kind, item, after):
@@ -180,17 +207,23 @@ class Taking:
     def differ(self, item, reader, why, **more):
         self.differences.append({"item": item["id"], "who": reader["who"], "what": why, **more})
 
-    def take(self, lines):
+    def take(self, lines, program=None):
+        """program: the listed tool on which this reader works, as the list of tools says; else what the file says, if it says anything."""
         if not lines or lines[0].get("format") != FORMAT:
             raise Refused(f"not a file of the reading page ({FORMAT})")
-        reader, lines = lines[0], [l for l in lines[1:] if not l.get("practice")]
+        said = program or lines[0].get("program")
+        reader = {k: v for k, v in lines[0].items() if k != "program"} | ({"program": said} if said and said != "not stated" else {})
+        lines = [{k: v for k, v in l.items() if k != "program"} | ({"program": reader["program"]} if l["type"] == "vote" and "program" in reader else {}) for l in lines[1:] if not l.get("practice")]
         votes = [l for l in lines if l["type"] == "vote"]
         papers = {l["id"] for l in self.lines if l["type"] == "paper"}
         for l in lines:
             if l["type"] in ("vote", "correction") and l["item"] not in self.items or l["type"] in ("answer", "list") and l["paper"] not in papers:
                 raise Refused(f"{l.get('item') or l['paper']} is not among the answers")
-        earlier = {v["item"] for v in self.votes if v["who"] == reader["who"]}
-        again = [l["item"] for l in votes if l["item"] in earlier]
+        odd = [l for l in lines if l.get("about") not in (None, "place") or l.get("about") and (l.get("of") or self.items[l["item"]]["type"]) != "table"]
+        if odd:
+            raise Refused(f"`about` is only for the place of a table: {odd[0].get('item') or odd[0]['paper']}")
+        earlier = {(v["item"], v.get("about")) for v in self.votes if v["who"] == reader["who"]}
+        again = [l["item"] for l in votes if (l["item"], l.get("about")) in earlier]
         if again:
             raise Refused(f"{reader['who']} has voted on {again[0]} already: was this file taken in before?")
         for l in lines:
@@ -198,36 +231,37 @@ class Taking:
                 self.remarks.append({"who": reader["who"], "about": l.get("item") or f"{l['paper']} {l['of']} {l.get('n', '')}".strip(), "remark": l["remark"]})
             if l["type"] == "sitting":
                 self.times.append({"who": reader["who"], **{k: l[k] for k in ("start", "end", "guessed") if k in l}})
-        fixes = {l["item"]: l for l in lines if l["type"] == "correction"}
+        fixes = {(l["item"], l.get("about")): l for l in lines if l["type"] == "correction"}
         # what is pointed to comes before what points to it
         own = {}
-        order = ["ref", "note", "caption", "heading", "equation", "table", "affiliation", "author", "citation", "link", "pagelabel", "metadata", "fields"]
+        order = ["ref", "note", "caption", "heading", "equation", "figure", "table place", "table", "affiliation", "author", "citation", "link", "pagelabel", "metadata", "fields"]
         for kind in order:
+            kind, about = ("table", "place") if kind == "table place" else (kind, None)
             for paper in sorted(papers):
                 self.own = own.setdefault(paper, {})
-                blind = [l for l in lines if l["type"] == "answer" and l["paper"] == paper and l["of"] == kind and l["saw"] == "nothing"]
-                added = [l for l in lines if l["type"] == "answer" and l["paper"] == paper and l["of"] == kind and l["saw"] != "nothing"]
-                whole = next((l for l in lines if l["type"] == "list" and l["paper"] == paper and l["of"] == kind), None)
-                self._votes([l for l in votes if self.items[l["item"]]["paper"] == paper and self.items[l["item"]]["type"] == kind], fixes, reader)
-                news = self._blind(paper, kind, blind, whole, reader) if blind or whole and whole["saw"] == "nothing" else 0
+                blind = [l for l in lines if l["type"] == "answer" and l["paper"] == paper and l["of"] == kind and l.get("about") == about and l["saw"] == "nothing"]
+                added = [l for l in lines if l["type"] == "answer" and l["paper"] == paper and l["of"] == kind and l.get("about") == about and l["saw"] != "nothing"]
+                whole = next((l for l in lines if l["type"] == "list" and l["paper"] == paper and l["of"] == kind and l.get("about") == about), None)
+                self._votes([l for l in votes if self.items[l["item"]]["paper"] == paper and self.items[l["item"]]["type"] == kind and l.get("about") == about], fixes, reader, about)
+                news = self._blind(paper, kind, blind, whole, reader, about) if blind or whole and whole["saw"] == "nothing" else 0
                 for l in added:
                     last = self.of(paper, kind)
                     before = [i for i in last if (i.get("page") or 0) <= (l["content"].get("page") or 0)]
-                    self._new(paper, kind, l, reader, before[-1] if before else None)
+                    self._new(paper, kind, l, reader, before[-1] if before else None, about=about)
                 if whole:
                     self._whole(paper, kind, whole, news + len(added), reader)
 
     def _targets(self, content):
-        if "to" not in content:
-            return content
-        return {**content, "to": [self.own.get(t, t) for t in content["to"]]}
+        content = {**content, "caption": self.own.get(content["caption"], content["caption"])} if "caption" in content else content
+        return {**content, "to": [self.own.get(t, t) for t in content["to"]]} if "to" in content else content
 
-    def _votes(self, votes, fixes, reader):
+    def _votes(self, votes, fixes, reader, about=None):
         for l in votes:
             item = self.items[l["item"]]
-            if l["rev"] != item["rev"]:
+            state = _state(item, about)
+            if l["rev"] != state["rev"]:
                 self.differ(item, reader, "was corrected by somebody else meanwhile", vote=l["vote"])
-            fix = fixes.get(l["item"])
+            fix = fixes.get((l["item"], about))
             what = self.key.get((reader["who"], l["item"]))
             if what:
                 l, fix = self._planted(item, what, l, fix, reader)
@@ -236,19 +270,23 @@ class Taking:
             self.votes.append(_plain(l))
             if not fix:
                 continue
-            if l["rev"] != item["rev"]:
+            if l["rev"] != state["rev"]:
                 self.differ(item, reader, "another correction", read=fix.get("content") or fix["verdict"])
                 continue
             if fix.get("verdict"):
                 item["verdict"] = fix["verdict"]
+                item["rev"] += bool(about)  # no table at all: then its cells are none either
             else:
-                new = to_item(item["type"], self._targets(fix["content"]), item)
+                new = to_item(item["type"], self._targets(fix["content"]), item, about)
                 item.clear()
                 item.update(new)
                 if fix.get("regions"):
                     item["regions"] = fix["regions"]
-            item["rev"] += 1
-            self.vote(item, "same", {"at": l["at"]}, reader, l["saw"])
+                    if item["type"] in ("figure", "table"):
+                        item["page"] = min(r[0] for r in fix["regions"])
+            _state(item, about)["rev"] += 1
+            self.changed[item["id"]] = {"reason": "corrected by a reader" + (": " + l["remark"] if l.get("remark") else ""), "who": reader["who"]}
+            self.vote(item, "same", {"at": l["at"]}, reader, l["saw"], about)
 
     def _planted(self, item, what, l, fix, reader):
         """The reader voted on a line that was wrong on purpose. Only a reading that is right again, or another one, is a vote on the true line."""
@@ -261,53 +299,58 @@ class Taking:
         a, b = (compared(item["type"], x) for x in (to_item(item["type"], self._targets(fix["content"]), item), item))
         return ({**l, "vote": "same"}, None) if a == b else (l, fix)
 
-    def _new(self, paper, kind, l, reader, after, saw=None):
-        item = {"verdict": l["verdict"], "status": "draft", "source": "a person" + (" who saw no proposal" if l["saw"] == "nothing" else ""), **to_item(kind, self._targets(l["content"]))}
+    def _new(self, paper, kind, l, reader, after, saw=None, about=None):
+        item = {"verdict": l["verdict"], "status": "draft", "source": "a person" + (" who saw no proposal" if l["saw"] == "nothing" else ""), **to_item(kind, self._targets(l["content"]), None, about)}
         if kind == "fields":
             item["ref"] = self.own.get(l["ref"], l["ref"])
         if l.get("regions") and kind not in ("metadata", "fields", "pagelabel"):
             item["regions"] = l["regions"]
-        if l["verdict"] == "optional" and kind not in ("metadata", "fields", "pagelabel") and MAIN.get(kind) not in item:
+        if l["verdict"] == "optional" and kind not in ("metadata", "fields", "pagelabel") and MAIN.get(kind) not in item and not (kind in ("figure", "table") and "regions" in item):
             raise Refused(f"{paper}, {kind} {l['n']}: nothing is written down")
         new = self.add(paper, kind, item, after)
-        self.own[f"own:{kind}:{l['n']}"] = new["id"]
-        self.vote(new, "cannot tell" if l["verdict"] == "optional" else "same", l, reader, saw or l["saw"])
+        self.changed[new["id"]] = {"reason": "added by a reader", "who": reader["who"]}
+        self.own[f"own:{kind}{' place' if about else ''}:{l['n']}"] = new["id"]
+        self.vote(new, "cannot tell" if l["verdict"] == "optional" else "same", l, reader, saw or l["saw"], about)
         return new
 
-    def _blind(self, paper, kind, given, whole, reader):
+    def _blind(self, paper, kind, given, whole, reader, about=None):
         """Compares answers given without a proposal with those on file. Returns how many are new."""
         filed = [i for i in self.of(paper, kind) if i["verdict"] != "none"]
         shaped = []
         for l in given:
-            s = to_item(kind, self._targets(l["content"]))
+            s = to_item(kind, self._targets(l["content"]), None, about)
+            if (about or kind == "figure") and l.get("regions"):
+                s["regions"] = l["regions"]
             if kind == "fields":
                 s["ref"] = self.own.get(l["ref"], l["ref"])
             shaped.append(s)
-        pairs = dict(pair(kind, shaped, filed))
+        pairs = dict(pair(kind, shaped, filed, about))
         met, news, after = set(pairs.values()), 0, None
         for n, l in enumerate(given):
             if n not in pairs:
-                after = self._new(paper, kind, l, reader, after)
+                after = self._new(paper, kind, l, reader, after, about=about)
                 self.differ(after, reader, "is not on file", read=l["content"])
                 news += 1
                 continue
             item = after = filed[pairs[n]]
-            self.own[f"own:{kind}:{l['n']}"] = item["id"]
+            self.own[f"own:{kind}{' place' if about else ''}:{l['n']}"] = item["id"]
             if l["verdict"] == "optional":
-                self.vote(item, "cannot tell", l, reader, "nothing")
+                self.vote(item, "cannot tell", l, reader, "nothing", about)
                 if item["verdict"] != "optional":
                     self.differ(item, reader, "the reader cannot decide")
                 continue
-            a, b = compared(kind, shaped[n]), compared(kind, item)
+            a, b = compared(kind, shaped[n], about), compared(kind, item, about)
             unlike = [f for f in a if a[f] != b[f]]
-            self.vote(item, "wrong" if unlike else "same", l, reader, "nothing")
+            if (about or kind == "figure") and (_shared(shaped[n], item) or 0) < FRAME:
+                unlike.append("frame")
+            self.vote(item, "wrong" if unlike else "same", l, reader, "nothing", about)
             if unlike:
                 self.differ(item, reader, "reads otherwise: " + ", ".join(unlike), read=l["content"])
         early = whole and whole.get("early")
         last = len(filed) if early or not given else max(met, default=-1) + 1
         for j, item in enumerate(filed[:last]):
             if j not in met and item["verdict"] == "required":
-                self.vote(item, "wrong", {"at": (given or [whole])[-1]["at"]}, reader, "nothing")
+                self.vote(item, "wrong", {"at": (given or [whole])[-1]["at"]}, reader, "nothing", about)
                 self.differ(item, reader, "the reader did not give it")
         return news
 
@@ -331,10 +374,12 @@ class Taking:
                 item.pop("regions", None)
         of, givers = {}, {i: c for c in self.lines if c["type"] == "case" for i in c["items"]}
         for v in self.votes:
-            of.setdefault(v["item"], []).append(v)
+            of.setdefault((v["item"], v.get("about")), []).append(v)
         for item in self.items.values():
-            if item["id"] in of:
-                item["status"] = status.derive(item, of[item["id"]], givers.get(item["id"]))
+            if (item["id"], None) in of:
+                item["status"] = status.derive(item, of[item["id"], None], givers.get(item["id"]))
+            if (item["id"], "place") in of:
+                item["place"]["status"] = status.derive({**item, **item["place"]}, of[item["id"], "place"], givers.get(item["id"]))
         return self.lines
 
 
@@ -343,7 +388,7 @@ def minutes(votes, items):
     of = {}
     for v in votes:
         if v.get("seconds") is not None:
-            of.setdefault((items[v["item"]]["type"], v["saw"]), []).append(v["seconds"])
+            of.setdefault((items[v["item"]]["type"] + (" " + v["about"] if "about" in v else ""), v["saw"]), []).append(v["seconds"])
     out = []
     for (kind, saw), s in sorted(of.items()):
         s.sort()

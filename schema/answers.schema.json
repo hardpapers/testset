@@ -7,12 +7,12 @@
     {"$ref": "#/$defs/ref"}, {"$ref": "#/$defs/match"}, {"$ref": "#/$defs/citation"},
     {"$ref": "#/$defs/heading"}, {"$ref": "#/$defs/caption"}, {"$ref": "#/$defs/link"},
     {"$ref": "#/$defs/pagelabel"}, {"$ref": "#/$defs/equation"}, {"$ref": "#/$defs/note"},
-    {"$ref": "#/$defs/metadata"}, {"$ref": "#/$defs/table"}, {"$ref": "#/$defs/fieldsof"},
+    {"$ref": "#/$defs/metadata"}, {"$ref": "#/$defs/figure"}, {"$ref": "#/$defs/table"}, {"$ref": "#/$defs/fieldsof"},
     {"$ref": "#/$defs/author"}, {"$ref": "#/$defs/affiliation"}, {"$ref": "#/$defs/case"}
   ],
   "$defs": {
     "paperid": {"type": "string", "pattern": "^[a-z]{1,8}[0-9]{3,5}$"},
-    "itemid": {"type": "string", "pattern": "^[a-z]{1,8}[0-9]{3,5}-(com|ref|mat|cit|hea|cap|lnk|pag|equ|not|met|tab|fie|aut|aff)-[0-9]{4}$"},
+    "itemid": {"type": "string", "pattern": "^[a-z]{1,8}[0-9]{3,5}-(com|ref|mat|cit|hea|cap|lnk|pag|equ|not|met|fig|tab|fie|aut|aff)-[0-9]{4}$"},
     "partname": {"type": "string", "pattern": "^[a-z]{1,2}$"},
     "rev": {"type": "integer", "minimum": 1},
     "page": {"type": "integer", "minimum": 1},
@@ -81,12 +81,12 @@
       }
     },
     "case": {
-      "type": "object", "additionalProperties": false, "required": ["type", "id", "paper", "by", "program", "items"],
+      "type": "object", "additionalProperties": false, "required": ["type", "id", "paper", "by", "items"],
       "description": "A case that somebody gave: one or more answers of one contributed paper. Its status is that of its answers.",
       "properties": {
         "type": {"const": "case"}, "id": {"type": "string", "pattern": "^[a-z]{1,8}[0-9]{3,5}-cas-[0-9]{4}$"}, "paper": {"$ref": "#/$defs/paperid"},
         "by": {"type": "string", "pattern": "^c[0-9]{4}$", "description": "contributor number; the name is in the contributors' list only"},
-        "program": {"$ref": "#/$defs/text", "description": "the program the giver works on, or none"},
+        "program": {"$ref": "#/$defs/text", "description": "the listed tool the giver works on; left out: nothing is known"},
         "ai": {"$ref": "#/$defs/text", "description": "the AI that prepared the case, if one did"},
         "at": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
         "hard": {"type": "array", "items": {"$ref": "#/$defs/text"}}, "why": {"$ref": "#/$defs/text"},
@@ -100,7 +100,7 @@
       "properties": {
         "type": {"const": "complete"}, "id": {"$ref": "#/$defs/itemid"}, "paper": {"$ref": "#/$defs/paperid"},
         "rev": {"$ref": "#/$defs/rev"}, "verdict": {"$ref": "#/$defs/verdict"}, "status": {"$ref": "#/$defs/status"},
-        "of": {"enum": ["ref", "citation", "heading", "caption", "link", "equation", "note", "table", "author", "affiliation"]},
+        "of": {"enum": ["ref", "citation", "heading", "caption", "link", "equation", "note", "figure", "table", "author", "affiliation"]},
         "note": {"type": "string"}
       }
     },
@@ -306,6 +306,18 @@
         "unsure": {"type": "array", "items": {"enum": ["title", "doi"]}, "description": "nobody has asked, or the page does not settle it: giving it or not costs nothing"}
       }
     },
+    "figure": {
+      "type": "object", "additionalProperties": false,
+      "required": ["type", "id", "paper", "rev", "verdict", "status"],
+      "properties": {
+        "type": {"const": "figure"}, "id": {"$ref": "#/$defs/itemid"}, "paper": {"$ref": "#/$defs/paperid"},
+        "rev": {"$ref": "#/$defs/rev"}, "verdict": {"$ref": "#/$defs/verdict"}, "status": {"$ref": "#/$defs/status"},
+        "source": {"$ref": "#/$defs/source"}, "note": {"type": "string"}, "kinds": {"type": "array", "items": {"type": "string"}},
+        "page": {"$ref": "#/$defs/page"}, "regions": {"$ref": "#/$defs/regions"},
+        "kind": {"enum": ["figure", "scheme", "plate", "box", "algorithm", "video", "other"]},
+        "label": {"type": "string", "minLength": 1}, "caption": {"$ref": "#/$defs/itemid"}
+      }
+    },
     "table": {
       "type": "object", "additionalProperties": false,
       "required": ["type", "id", "paper", "rev", "verdict", "status"],
@@ -314,7 +326,11 @@
         "rev": {"$ref": "#/$defs/rev"}, "verdict": {"$ref": "#/$defs/verdict"}, "status": {"$ref": "#/$defs/status"},
         "source": {"$ref": "#/$defs/source"}, "note": {"type": "string"},
         "page": {"$ref": "#/$defs/page"}, "regions": {"$ref": "#/$defs/regions"},
+        "label": {"type": "string", "minLength": 1, "description": "only for a table that has a number and no caption"},
         "caption": {"$ref": "#/$defs/itemid"}, "picture": {"type": "boolean"},
+        "place": {"type": "object", "additionalProperties": false, "required": ["rev", "status"],
+          "description": "where the table stands (regions) has votes of its own, apart from those on the cells; left out: nobody was asked about the place alone",
+          "properties": {"rev": {"$ref": "#/$defs/rev"}, "status": {"$ref": "#/$defs/status"}}},
         "rows": {"type": "array", "items": {"type": "array", "items": {
           "type": "object", "additionalProperties": false, "required": ["text"],
           "properties": {"text": {"type": "string"}, "header": {"type": "boolean"},

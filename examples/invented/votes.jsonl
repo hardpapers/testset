@@ -210,3 +210,11 @@
 {"item": "p002-not-0007", "rev": 1, "vote": "same", "who": "c0002", "program": "invented reader", "saw": "nothing", "at": "2026-12-30"}
 {"item": "p002-not-0008", "rev": 1, "vote": "same", "who": "c0001", "program": "none", "saw": "draft", "at": "2026-12-30"}
 {"item": "p002-not-0008", "rev": 1, "vote": "same", "who": "c0002", "program": "invented reader", "saw": "nothing", "at": "2026-12-30"}
+{"item": "p001-fig-0001", "rev": 1, "vote": "same", "who": "c0001", "program": "none", "saw": "draft", "at": "2026-12-30"}
+{"item": "p001-fig-0001", "rev": 1, "vote": "same", "who": "c0002", "program": "invented reader", "saw": "nothing", "at": "2026-12-30"}
+{"item": "p001-fig-0002", "rev": 1, "vote": "same", "who": "c0001", "program": "none", "saw": "draft", "at": "2026-12-30"}
+{"item": "p001-fig-0002", "rev": 1, "vote": "same", "who": "c0002", "program": "invented reader", "saw": "nothing", "at": "2026-12-30"}
+{"item": "p001-tab-0001", "about": "place", "rev": 1, "vote": "same", "who": "c0001", "program": "none", "saw": "draft", "at": "2026-12-30"}
+{"item": "p001-tab-0001", "about": "place", "rev": 1, "vote": "same", "who": "c0002", "program": "invented reader", "saw": "nothing", "at": "2026-12-30"}
+{"item": "p001-com-0011", "rev": 1, "vote": "same", "who": "c0001", "program": "none", "saw": "draft", "at": "2026-12-30"}
+{"item": "p001-com-0011", "rev": 1, "vote": "same", "who": "c0002", "program": "invented reader", "saw": "nothing", "at": "2026-12-30"}

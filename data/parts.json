@@ -34,7 +34,7 @@
     {
      "id": "pictures",
      "name": "the pictures",
-     "feature": null
+     "feature": "figures"
     },
     {
      "id": "figure_captions",
@@ -70,7 +70,7 @@
     {
      "id": "table_cells",
      "name": "contents of the cells",
-     "feature": "tables"
+     "feature": "table_cells"
     }
    ]
   },

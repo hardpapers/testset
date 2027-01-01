@@ -1,8 +1,10 @@
-# Tables: rows and cells
+# Tables: place, rows and cells
 
 **Edition 1:** tables and their cells are scored, on every paper where such answers are validated. Until a group of papers has one, the card says "no validated items yet". The [caption](captions.md) of a table is scored by itself.
 
-An item is one printed table, joined to its caption. It holds **rows** of **cells**.
+An item is one printed table, joined to its caption. It has a **place** on the page and holds **rows** of **cells**. These are two questions: where the table is, and what it says. Each can be confirmed alone, and a program can do the first without the second (`table_cells`: `no such feature`).
+
+**The frame** holds all rows and columns with the head of the table, but not its caption and not the notes under it. A table that goes on on the next page has one frame on each page.
 
 | Part of a cell | Rule |
 |---|---|
@@ -15,6 +17,7 @@ An item is one printed table, joined to its caption. It holds **rows** of **cell
 - Notes under the table are [notes](notes.md) with `where: table`.
 - A table over two pages is one item; the repeated header is written once.
 - A table printed as a picture is an item with `picture: true`; the cells may be left out.
+- **Place right:** the frame of the program and the one of the answer share at least half, counted as for [figures](figures.md#what-is-right). Only where both give a frame.
 - A layout grid without data (a form, a figure made of boxes) is not a table.
 
 - **All rows have the same length.** An empty cell is written as an empty text; the check refuses a table with a gap.

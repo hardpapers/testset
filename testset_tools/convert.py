@@ -392,7 +392,7 @@ def _given(p, name, pages, lost):
             other.setdefault(x["id"], new)
     called = [_caption_name(c, lost) for c in p.get("captions", [])]
     captions = {clean.number(c["label"]): ids["captions", n] for n, c in enumerate(called) if c["kind"] == "table" and "label" in c}
-    lost["place (box) of a thing other than an equation or a mark"] += sum("box" in x for kind in ("refs", "links", "captions", "notes", "tables") for x in p.get(kind, []))
+    lost["place (box) of a thing other than an equation, a table or a mark"] += sum("box" in x for kind in ("refs", "links", "captions", "notes") for x in p.get(kind, []))
     for x in p.get("tables", []):
         if x.get("id") and x.get("label"):
             other.setdefault(x["id"], captions.get(clean.number(x["label"])) or {"kind": "table", "label": x["label"]})
@@ -425,7 +425,7 @@ def _given(p, name, pages, lost):
     out["tables"] = []
     for t in p.get("tables", []):
         lost["table without a page: set on page 1"] += "page" not in t
-        out["tables"].append({"page": t.get("page", 1), **_some(t, "label"), "rows": rows(t["cells"], lost)})
+        out["tables"].append({"page": t.get("page", 1), **_some(t, "label", "box"), "rows": rows(t["cells"], lost)})
     if p.get("pages"):
         lost["more page labels than pages"] += len(p["pages"]) > pages[name]
         out["page_labels"] = [x or None for x in (p["pages"] + [None] * pages[name])[:pages[name]]]

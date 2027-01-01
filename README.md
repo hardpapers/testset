@@ -2,20 +2,17 @@
 
 **A shared test set for programs that read scientific PDFs.** Website: <https://hardpapers.github.io/testset/>
 
-> **Version 0.1.3, first preview. Nothing here is validated yet**: 5 papers, 409 draft answers, 0 checked by people. A card made now says "draft answers, not a result".
+> **Version 0.1.4, first preview. Nothing here is validated yet**: 5 papers, 427 draft answers, 0 checked by people. A card made now says "draft answers, not a result".
 
 For any program that reads scientific PDFs: reference managers and their plugins, reference and metadata extractors, PDF converters, AI models and assistants, tools of publishers and libraries, accessibility tools. The same hard papers, checked answers and one scorer for all.
 
-## Does your program read something that others get wrong? Add it
+## Three ways to take part
 
-The set grows by the places that are hard. **A DOI alone is a full contribution.**
+1. **Add a hard paper.** The set grows by the places that are hard to read. A DOI is enough: [the form](https://hardpapers.github.io/testset/contribute.html), or an [issue](https://github.com/hardpapers/testset/issues). If you can, add the right answers, by hand or with your AI ([instructions for it](AGENTS.md)); you read them before you send them. A paper is welcome *because* your program reads it well. A case counts once two people who do not work on your program have confirmed the answer on the page.
+2. **Check the answers.** Open a [paper](https://hardpapers.github.io/testset/papers.html) and compare. One line is already a help.
+3. **Test your tool.** See below.
 
-- **By hand**: [fill in the form](https://hardpapers.github.io/testset/contribute.html), or open an [issue](https://github.com/hardpapers/testset/issues) with the DOI.
-- **With an AI**: give it [AGENTS.md](AGENTS.md). It prepares a file, you read it and send it.
-
-A case is welcome *because* your program solves it. It counts once two people who do not work on your program have confirmed the answer on the page.
-
-## Score your own program
+## Test your tool
 
 A program is scored **only on what it does**: references alone, headings alone, anything. What it does not do is printed as "no such feature", never as a zero. Matching to a library of records is one optional task; the library is a plain file of records, tied to no reference manager.
 
@@ -32,7 +29,7 @@ python3 testset.py score --answers data/answers.jsonl --count-drafts --to card/ 
 
 **Publish your results** in three steps: score with `--info info.json` (the date, and the link to your version); put `card.html` on your own website; give us the link with the form on the page [Tools](https://hardpapers.github.io/testset/tools.html#add-tool). The card is one page that needs nothing else.
 
-**We publish no ranking and no score of anybody's program.** We link to the page where authors publish their own.
+**We publish no ranking. We test a tool only when its author asks.** You can also publish the card yourself; then we link to your page.
 
 ## What is here
 

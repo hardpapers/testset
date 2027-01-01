@@ -18,6 +18,7 @@
         "edition": {"type": "string", "minLength": 1, "maxLength": 20, "description": "edition of this test set"},
         "date": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "description": "day of the results, or of the request"},
         "card": {"$ref": "#/$defs/address", "description": "the card.json of these results, so that they can be read by a program later; nothing reads it today"},
+        "people": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^[A-Za-z0-9-]{1,39}$"}, "description": "GitHub accounts of people who work on it: the one who asked, and others who said so. Their answers and those of this tool count as one"},
         "asked": {"$ref": "#/$defs/address", "description": "where its author asked to be listed"}
       }
     }}

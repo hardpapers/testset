@@ -5,13 +5,13 @@
   "$defs": {
     "text": {"type": "string", "minLength": 1},
     "header": {
-      "type": "object", "additionalProperties": false, "required": ["format", "program", "ai"],
+      "type": "object", "additionalProperties": false, "required": ["format", "ai"],
       "properties": {
         "format": {"const": "testset-cases/1"},
         "thanks": {"description": "false or left out: nobody is named", "anyOf": [{"const": false}, {"type": "object", "additionalProperties": false, "properties": {
           "name": {"$ref": "#/$defs/text", "description": "name or pseudonym"}, "github": {"type": "string", "pattern": "^[A-Za-z0-9](-?[A-Za-z0-9])*$", "maxLength": 39}, "tool": {"$ref": "#/$defs/text"}}}]},
         "by": {"type": "string", "description": "older form of thanks.name"},
-        "program": {"type": "string", "minLength": 1, "description": "the program for reading PDFs that the contributor works on, or none"},
+        "program": {"type": "string", "minLength": 1, "description": "not asked any more; an old file may hold it"},
         "ai": {"type": "string", "minLength": 1, "description": "the AI (name and version) that prepared the cases, or none"},
         "date": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
         "note": {"type": "string"}
@@ -25,7 +25,7 @@
         "licence": {"enum": ["CC-BY", "CC-BY-2.0", "CC-BY-2.5", "CC-BY-3.0", "CC-BY-3.0-IGO", "CC-BY-4.0", "CC0-1.0", "PDM-1.0", "other", "unknown"]},
         "licence_line": {"$ref": "#/$defs/text", "description": "the words printed in the paper itself"},
         "page": {"type": "integer", "minimum": 1, "description": "page of the PDF file, counted from 1"},
-        "kind": {"enum": ["reference", "citation", "link", "heading", "caption", "equation", "note", "page-number", "author", "affiliation", "other"]},
+        "kind": {"enum": ["reference", "citation", "link", "heading", "caption", "figure", "table", "equation", "note", "page-number", "author", "affiliation", "other"]},
         "hard": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/text"}, "description": "names from docs/kinds-of-difficulty.md, or new ones"},
         "why": {"$ref": "#/$defs/text", "description": "one or two sentences: what is hard here"},
         "read_from": {"enum": ["page image", "text of the file", "not looked at"]},
@@ -34,7 +34,7 @@
           "properties": {
             "text": {"$ref": "#/$defs/text"}, "label": {"$ref": "#/$defs/text"}, "doi": {"anyOf": [{"type": "string", "pattern": "^10\\."}, {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^10\\."}}], "description": "the printed DOI, or a list of them"},
             "works": {"type": "array", "minItems": 2, "items": {"$ref": "#/$defs/text"}, "description": "a reference that holds several works: each one alone"},
-            "ends_on_page": {"type": "integer", "minimum": 1},
+            "frame": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "number"}, "description": "figure or table: left, top, right, bottom as shares of the page, from its top left corner"}, "rows": {"type": "array", "items": {"type": "array", "items": {"type": "string"}}, "description": "table: the text of each cell"}, "ends_on_page": {"type": "integer", "minimum": 1},
             "points_to": {"type": "array", "items": {"$ref": "#/$defs/text"}, "description": "empty: it points to nothing in this paper"},
             "title": {"$ref": "#/$defs/text"}, "level": {"type": "integer", "minimum": 1},
             "of": {"enum": ["figure", "table", "scheme", "plate", "box", "algorithm", "video", "other"]},

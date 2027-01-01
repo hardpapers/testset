@@ -35,10 +35,15 @@ class Result:
         return total
 
 
+def stated(features):
+    """Who says nothing about the cells says the same of them as of the tables."""
+    return {**({"table_cells": features["tables"]} if "tables" in features else {}), **features}
+
+
 def score(answers, output, accept=("validated",)):
     """Score one run. accept: the statuses that count; the public figure uses validated only."""
     result = Result()
-    features = output.header["features"]
+    features = stated(output.header["features"])
     runs = {f for f, state in features.items() if state == "run"}
     for pid, paper in answers.papers.items():
         if output.header["run"] == "C2" and paper.info.get("tagged") is False:
@@ -101,7 +106,7 @@ class _Paper(MoreKinds):
                     self.links(row, "link")
             if "page_labels" in self.features:
                 self.page_labels()
-        for name in ("equations", "notes", "metadata", "affiliations", "fields", "tables"):  # wherever such an answer is validated
+        for name in ("equations", "notes", "metadata", "affiliations", "fields", "figures", "tables"):  # wherever such an answer is validated
             if name in self.features:
                 getattr(self, name)()
         return self.c

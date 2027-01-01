@@ -41,7 +41,7 @@
     "why": "The list has no numbers: where one reference ends must be read from the layout."
    },
    "answers": {
-    "total": 42,
+    "total": 43,
     "confirmed": 0,
     "by_kind": {
      "References": 10,
@@ -50,6 +50,7 @@
      "Citations": 10,
      "Links": 1,
      "Notes": 2,
+     "Figures": 1,
      "Title and DOI": 1,
      "Authors": 5,
      "Affiliations": 3,
@@ -59,6 +60,7 @@
    "parts": {
     "reference_list": 10,
     "citations": 10,
+    "pictures": 1,
     "figure_captions": 1,
     "figure_links": 1,
     "outline": 7,
@@ -66,7 +68,11 @@
     "page_labels": 2,
     "metadata": 1,
     "authors": 5,
-    "affiliations": 3
+    "affiliations": 3,
+    "group references": 20,
+    "group figures": 3,
+    "group structure": 11,
+    "group paper": 9
    },
    "cases": 0,
    "giver": null,
@@ -120,7 +126,7 @@
     "why": "The title itself holds a full stop: “… interactions. I. Analytical results”."
    },
    "answers": {
-    "total": 100,
+    "total": 102,
     "confirmed": 0,
     "by_kind": {
      "References": 17,
@@ -130,6 +136,7 @@
      "Links": 23,
      "Equations": 9,
      "Notes": 3,
+     "Figures": 2,
      "Title and DOI": 1,
      "Authors": 3,
      "Affiliations": 2,
@@ -139,6 +146,7 @@
    "parts": {
     "reference_list": 17,
     "citations": 21,
+    "pictures": 2,
     "figure_captions": 2,
     "figure_links": 3,
     "numbered_equations": 9,
@@ -149,7 +157,12 @@
     "page_labels": 6,
     "metadata": 1,
     "authors": 3,
-    "affiliations": 2
+    "affiliations": 2,
+    "group references": 38,
+    "group figures": 7,
+    "group equations": 28,
+    "group structure": 23,
+    "group paper": 6
    },
    "cases": 0,
    "giver": null,
@@ -220,7 +233,10 @@
     "page_labels": 2,
     "metadata": 1,
     "authors": 3,
-    "affiliations": 2
+    "affiliations": 2,
+    "group references": 32,
+    "group structure": 6,
+    "group paper": 6
    },
    "cases": 0,
    "giver": null,
@@ -282,7 +298,7 @@
     "why": "Seven works without titles under one number; the entry goes on in the next column."
    },
    "answers": {
-    "total": 129,
+    "total": 139,
     "confirmed": 0,
     "by_kind": {
      "References": 21,
@@ -291,6 +307,7 @@
      "Citations": 33,
      "Links": 22,
      "Notes": 15,
+     "Figures": 10,
      "Tables": 1,
      "Title and DOI": 1,
      "Authors": 7,
@@ -301,6 +318,7 @@
    "parts": {
     "reference_list": 21,
     "citations": 33,
+    "pictures": 10,
     "figure_captions": 10,
     "figure_links": 19,
     "table_places": 1,
@@ -312,7 +330,12 @@
     "page_labels": 7,
     "metadata": 1,
     "authors": 7,
-    "affiliations": 3
+    "affiliations": 3,
+    "group references": 54,
+    "group figures": 39,
+    "group tables": 5,
+    "group structure": 30,
+    "group paper": 11
    },
    "cases": 0,
    "giver": null,
@@ -350,7 +373,7 @@
     "name": "CC BY 3.0",
     "url": "https://creativecommons.org/licenses/by/3.0/"
    },
-   "group": "contributed",
+   "group": "examples",
    "difficulties": [
     {
      "id": "several-works-in-one-entry",
@@ -373,7 +396,7 @@
     "why": "Ten works under one number, with sentences between them; the entry goes on in the next column."
    },
    "answers": {
-    "total": 94,
+    "total": 99,
     "confirmed": 0,
     "by_kind": {
      "References": 13,
@@ -382,6 +405,7 @@
      "Citations": 14,
      "Links": 20,
      "Notes": 8,
+     "Figures": 5,
      "Tables": 1,
      "Title and DOI": 1,
      "Authors": 10,
@@ -392,6 +416,7 @@
    "parts": {
     "reference_list": 13,
     "citations": 14,
+    "pictures": 5,
     "figure_captions": 5,
     "figure_links": 19,
     "table_places": 1,
@@ -403,7 +428,12 @@
     "page_labels": 6,
     "metadata": 1,
     "authors": 10,
-    "affiliations": 3
+    "affiliations": 3,
+    "group references": 27,
+    "group figures": 29,
+    "group tables": 3,
+    "group structure": 26,
+    "group paper": 14
    },
    "cases": 5,
    "giver": "Test of the AI instructions",
@@ -418,7 +448,8 @@
  "difficulties": {
   "split-entry": {
    "label": "split reference",
-   "name": "a reference that goes on in the next column or page"
+   "name": "a reference that goes on in the next column or page",
+   "form": true
   },
   "list-starts-low": {
    "label": "list starts at the foot of a page",
@@ -454,7 +485,8 @@
   },
   "unnumbered-list": {
    "label": "list without numbers",
-   "name": "only an indent or a gap separates the references"
+   "name": "only an indent or a gap separates the references",
+   "form": true
   },
   "same-author-year": {
    "label": "same author and year (2004a, 2004b)",
@@ -466,11 +498,13 @@
   },
   "several-works-in-one-entry": {
    "label": "several works under one number",
-   "name": "one number holds several works: (a) …; (b) …"
+   "name": "one number holds several works: (a) …; (b) …",
+   "form": true
   },
   "no-title": {
    "label": "references without titles",
-   "name": "only journal, volume and page are printed"
+   "name": "only journal, volume and page are printed",
+   "form": true
   },
   "stop-inside-title": {
    "label": "full stop in a title",
@@ -486,7 +520,8 @@
   },
   "broken-doi": {
    "label": "DOI or web address cut by a line end",
-   "name": "a DOI or a web address that goes on in the next line"
+   "name": "a DOI or a web address that goes on in the next line",
+   "form": true
   },
   "own-doi-in-footer": {
    "label": "the paper’s own DOI near the list",
@@ -510,7 +545,8 @@
   },
   "refs-in-notes": {
    "label": "references only in footnotes",
-   "name": "the references stand at the foot of the pages; there is no list"
+   "name": "the references stand at the foot of the pages; there is no list",
+   "form": true
   },
   "refs-in-notes-and-list": {
    "label": "references in footnotes and in a list",
@@ -526,7 +562,8 @@
   },
   "how-to-cite-box": {
    "label": "looks like a reference and is none",
-   "name": "for example a box “How to cite this article”"
+   "name": "for example a box “How to cite this article”",
+   "form": true
   },
   "remarks-in-the-list": {
    "label": "remarks in the list",
@@ -538,7 +575,8 @@
   },
   "heading-of-two-lines": {
    "label": "heading over two lines",
-   "name": "a heading that goes on in a second line"
+   "name": "a heading that goes on in a second line",
+   "form": true
   },
   "run-in-heading": {
    "label": "heading inside a paragraph",
@@ -546,7 +584,8 @@
   },
   "range-mention": {
    "label": "citation range such as [2–5]",
-   "name": "one mention that means several: “[2–5]”, “Figs. 2 and 3”"
+   "name": "one mention that means several: “[2–5]”, “Figs. 2 and 3”",
+   "form": true
   },
   "figure-of-another-paper": {
    "label": "figure of another paper",
@@ -562,11 +601,14 @@
   },
   "scan": {
    "label": "old scan",
-   "name": "the pages are pictures, with faulty hidden text or none"
+   "name": "the pages are pictures, with faulty hidden text or none",
+   "form": true
   },
   "script": {
    "label": "another language or script",
-   "name": "a paper in another language or script than English"
+   "name": "a paper in another language or script than English",
+   "group": "script-",
+   "form": true
   },
   "script-russian": {
    "label": "in Russian",
@@ -602,7 +644,9 @@
   },
   "affiliations": {
    "label": "authors and their addresses",
-   "name": "it is hard to see which address belongs to which author"
+   "name": "it is hard to see which address belongs to which author",
+   "group": "aff-",
+   "form": true
   },
   "aff-marks-numbers": {
    "label": "addresses marked with numbers",
@@ -691,7 +735,7 @@
     {
      "id": "pictures",
      "name": "the pictures",
-     "feature": null
+     "feature": "figures"
     },
     {
      "id": "figure_captions",
@@ -727,7 +771,7 @@
     {
      "id": "table_cells",
      "name": "contents of the cells",
-     "feature": "tables"
+     "feature": "table_cells"
     }
    ]
   },

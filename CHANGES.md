@@ -1,5 +1,19 @@
 # Changes
 
+Which answers changed from one version of the data to the next: `data/changes.jsonl`, explained in [versions](docs/versions.md).
+
+## 0.1.4, 1 January 2027: data 0.2, rules 0.2, scorer 0.2
+
+- Checking a paper starts at once, without a start screen and without questions about you.
+- The page Papers: filters in the left column.
+- Figures: the pictures themselves, with their frame and number. Tables: where they stand, apart from what their cells say. 18 figures in the five papers, as drafts.
+- Data, rules and scorer have their own numbers, and a script lists every answer that changed. The frame of one table was corrected.
+- Nobody is asked on which program they work.
+- After a dispute an answer counts only if somebody who works on no listed tool agrees with it.
+- All five papers are now examples: none of them ever counts in a result.
+- `data/votes.jsonl` is published from now on. It is empty: nobody has voted yet.
+- The form for a tool can be filled from its address.
+
 ## 0.1.3, 1 January 2027
 
 - The page Tools: tools whose authors say what they read and link to their own results. No figure, no ranking. A form to list yours.

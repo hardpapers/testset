@@ -3,7 +3,7 @@ from . import clean
 from .files import Output
 
 FEATURES = ("references", "matching", "citations", "outline", "captions", "links", "page_labels",
-            "part_links", "equations", "notes", "metadata", "affiliations", "fields", "tables")
+            "part_links", "equations", "notes", "metadata", "affiliations", "fields", "figures", "tables", "table_cells")
 
 
 def _header(answers, run, name, features):
@@ -51,21 +51,27 @@ def _to(target, paper):
     return target
 
 
+def _box(x):
+    """The frame on the page where the thing begins, if there is one."""
+    areas = [r[1:] for r in x.get("regions", []) if r[0] == x["page"]]
+    return {"box": [*(min(a[n] for a in areas) for n in (0, 1)), *(max(a[n] for a in areas) for n in (2, 3))]} if areas else {}
+
+
 def _more(paper):
-    """Equations, notes, metadata, authors with their affiliations, and tables."""
+    """Equations, notes, metadata, authors with their affiliations, figures and tables."""
     labels = {x["id"]: x.get("label") for x in paper.items["caption"]}
-    out = {"equations": [], "notes": [], "tables": [], "metadata": {}, "affiliations": []}
+    out = {"equations": [], "notes": [], "figures": [], "tables": [], "metadata": {}, "affiliations": []}
     for x in _required(paper, "equation"):
         if "label" in x:
-            areas = [r[1:] for r in x.get("regions", []) if r[0] == x["page"]]
-            box = {"box": [*(min(a[n] for a in areas) for n in (0, 1)), *(max(a[n] for a in areas) for n in (2, 3))]} if areas else {}
-            out["equations"].append({"page": x["page"], "label": x["label"], **box})
+            out["equations"].append({"page": x["page"], "label": x["label"], **_box(x)})
     for x in _required(paper, "note"):
         if x["where"] in ("foot", "end"):
             out["notes"].append({k: x[k] for k in ("mark", "page", "called", "text") if k in x})
+    for x in _required(paper, "figure"):
+        out["figures"].append({**{k: x[k] for k in ("page", "label", "kind") if k in x}, **_box(x)})
     for x in _required(paper, "table"):
-        label = labels.get(x.get("caption"))
-        out["tables"].append({"page": x["page"], **({"label": label} if label else {}), "rows": [[dict(c) for c in row] for row in x.get("rows", [])]})
+        label = labels.get(x.get("caption")) or x.get("label")
+        out["tables"].append({"page": x["page"], **({"label": label} if label else {}), **_box(x), "rows": [[dict(c) for c in row] for row in x.get("rows", [])]})
     for x in _required(paper, "metadata"):
         out["metadata"] = {k: x[k] for k in ("title", "doi") if k in x}
     known = {x["id"] for x in _required(paper, "affiliation")}

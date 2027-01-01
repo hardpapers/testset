@@ -1,4 +1,4 @@
-"""Counting of equations, notes, metadata, authors, affiliations, fields of a reference and table cells. Rules: docs/definitions."""
+"""Counting of equations, notes, metadata, authors, affiliations, fields of a reference, figures and tables. Rules: docs/definitions."""
 import json
 import re
 import unicodedata
@@ -343,30 +343,94 @@ class MoreKinds:
             for f in [f for f in FIELDS[1:] if f not in unsure]:
                 self.one_value("fields." + f, t["id"], bool(truth.get(f)), shown.get(f), lambda x, f=f: same_field(f, truth[f], x, truth))
 
-    def tables(self):
-        """Tables found, and in those the pairs of neighbouring cells."""
-        labels = {t["id"]: t.get("label") for t in self.items["caption"]}
-        truth, shown = self.items["table"], self.given.get("tables", [])
-        real, got = [Counter(neighbours(t.get("rows", []))) for t in truth], [Counter(neighbours(s.get("rows", []))) for s in shown]
-        edges = {}
+    def figures(self):
+        """Right: a frame that shares at least half with the one of the answer. Its number is looked at apart."""
+        truth, shown = self.items["figure"], self.given.get("figures", [])
+        called = {c["id"]: c.get("label", "") for c in self.given.get("captions", [])}
+        named = [s.get("label") or called.get(s.get("caption"), "") for s in shown]
+        edges, common = {}, {}
         for i, t in enumerate(truth):
             for j, s in enumerate(shown):
-                label = labels.get(t.get("caption"))
-                named = bool(label) and clean.number(label) == clean.number(s.get("label", ""))
-                shared = sum((real[i] & got[j]).values())
-                named = named and (t["verdict"] != "none" or not t.get("rows") or not s.get("rows"))  # a number alone is no look-alike
-                if t["page"] == s["page"] and (named or shared or _same_words(t, s) or not label and not t.get("rows")) or t["page"] == NO_PAGE and _same_words(t, s):
-                    edges[i, j] = 10000 * (1 + shared) - min(9999, sum(got[j].values())) + 10 ** 9 * named
-        pairs = real_first(*split(edges, edges, truth, shown, self.counts, 0))
+                common[i, j] = overlap(t, s) or 0
+                number = bool(t.get("label")) and clean.number(t["label"]) == clean.number(named[j]) and s["page"] in {r[0] for r in t.get("regions", [])}
+                if common[i, j] >= 0.5 or number:
+                    edges[i, j] = 1 + round(2000 * common[i, j]) + 500 * number
+        pairs = real_first(*split(edges, edges, truth, shown, self.counts))
         partner = {j: i for i, j in pairs.items()}
         for i, t in enumerate(truth):
             if not self.wanted(t):
                 continue
+            self.c["figures.required"] += 1
+            j = pairs.get(i)
+            good = j is not None and common[i, j] >= 0.5
+            self.c["figures.right"] += good
+            self.tick("figure", t["id"], good)
+            if not good:
+                self.fault("figures", "missed" if j is None else "frame not right", t["id"], "" if j is None else _where(shown[j], named[j]))
+                continue
+            self.c["figures.close"] += common[i, j] >= 0.75
+            if t.get("label"):
+                number = clean.number(t["label"]) == clean.number(named[j])
+                self.c["figures.numbered"] += 1
+                self.c["figures.number"] += number
+                self.tick("figure number", t["id"], number)
+                if not number:
+                    self.fault("figures", "number not right", t["id"], _where(shown[j], named[j]))
+        for j, s in enumerate(shown):
+            self.c["figures.shown"] += 1
+            t = truth[partner[j]] if j in partner else None
+            if t is None and (not self.complete("figure") or self.goes_on(truth, pairs, s)) or t is not None and not self.counts(t):
+                self.c["figures.aside"] += 1
+            elif t is None or t["verdict"] == "none":
+                self.c["figures.wrong"] += 1
+                self.fault("figures", "no figure", "", _where(s, named[j]))
+
+    def goes_on(self, truth, pairs, s):
+        """The second page of a thing that was found on its first."""
+        return any(i in pairs and len(t.get("regions", [])) > 1 and (overlap(t, s) or 0) >= 0.5 and s["page"] != t["page"] for i, t in enumerate(truth))
+
+    def tables(self):
+        """Tables found, their place, and in those found the pairs of neighbouring cells."""
+        labels = {t["id"]: t.get("label") for t in self.items["caption"]}
+        truth, shown = self.items["table"], self.given.get("tables", [])
+        real, got = [Counter(neighbours(t.get("rows", []))) for t in truth], [Counter(neighbours(s.get("rows", []))) for s in shown]
+
+        def framed(t):  # the frame may be settled before the cells are
+            return t.get("place", t)["status"] in self.accept
+
+        def counts(t):
+            return t["verdict"] != "optional" and (t["status"] in self.accept or framed(t))
+
+        edges = {}
+        for i, t in enumerate(truth):
+            for j, s in enumerate(shown):
+                label = labels.get(t.get("caption")) or t.get("label")
+                named = bool(label) and clean.number(label) == clean.number(s.get("label", ""))
+                shared = sum((real[i] & got[j]).values())
+                named = named and (t["verdict"] != "none" or not t.get("rows") or not s.get("rows"))  # a number alone is no look-alike
+                place = (overlap(t, s) or 0) >= 0.5
+                if t["page"] == s["page"] and (named or shared or place or _same_words(t, s) or not label and not t.get("rows") and "box" not in s) or t["page"] == NO_PAGE and _same_words(t, s):
+                    edges[i, j] = 10000 * (1 + shared) - min(9999, sum(got[j].values())) + 10 ** 9 * (named + place)
+        pairs = real_first(*split(edges, edges, truth, shown, counts, 0))
+        partner = {j: i for i, j in pairs.items()}
+        for i, t in enumerate(truth):
+            if t["verdict"] != "required" or not counts(t):
+                continue
             self.c["tables.required"] += 1
             self.c["tables.right"] += i in pairs
             self.tick("table", t["id"], i in pairs)
+            place = overlap(t, shown[pairs[i]]) if i in pairs and framed(t) else None
+            if place is not None:
+                self.c["tables.placed"] += 1
+                self.c["tables.place"] += place >= 0.5
+                self.tick("table place", t["id"], place >= 0.5)
+                if place < 0.5:
+                    self.fault("tables", "place not right", t["id"], _where(shown[pairs[i]]))
             if i not in pairs:
                 self.fault("tables", "missed", t["id"])
+            if "table_cells" not in self.features or t["status"] not in self.accept:
+                continue
+            if i not in pairs:
                 self.tick("table cells", t["id"], None)
             elif real[i]:
                 same = real[i] & got[pairs[i]]
@@ -379,11 +443,28 @@ class MoreKinds:
         for j, s in enumerate(shown):
             self.c["tables.shown"] += 1
             t = truth[partner[j]] if j in partner else None
-            if t is None and not self.complete("table") or t is not None and not self.counts(t):
+            if t is None and (not self.complete("table") or not s.get("rows") and self.goes_on(truth, pairs, s)) or t is not None and not counts(t):
                 self.c["tables.aside"] += 1
             elif t is None or t["verdict"] == "none":
                 self.c["tables.wrong"] += 1
                 self.fault("tables", "no table", "", (s["page"], s.get("label", "")))
+
+
+def overlap(t, s):
+    """How much two frames share: the area common to both, divided by the area covered by both together. None if one gives no frame."""
+    regions = [r for r in t.get("regions", []) if r[0] == s.get("page")]
+    if not t.get("regions") or "box" not in s:
+        return None
+    if not regions:
+        return 0.0
+    x1, y1, x2, y2 = min(r[1] for r in regions), min(r[2] for r in regions), max(r[3] for r in regions), max(r[4] for r in regions)
+    a1, b1, a2, b2 = s["box"]
+    both = max(0, min(x2, a2) - max(x1, a1)) * max(0, min(y2, b2) - max(y1, b1))
+    return both / ((x2 - x1) * (y2 - y1) + (a2 - a1) * (b2 - b1) - both)
+
+
+def _where(s, label=""):
+    return " ".join(str(x) for x in (s["page"], label or s.get("label", ""), s.get("box", "")) if x != "")
 
 
 def forms(t):

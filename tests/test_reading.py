@@ -14,13 +14,14 @@ import build_page  # noqa: E402
 from testset_tools import files, reading  # noqa: E402
 
 LINES = files.read_lines(ROOT / "examples/invented/answers.jsonl")
-KINDS = ["ref", "note", "caption", "heading", "equation", "table", "affiliation", "author", "citation", "link", "pagelabel", "metadata", "fields"]
+KINDS = ["ref", "note", "caption", "heading", "equation", "figure", "table", "affiliation", "author", "citation", "link", "pagelabel", "metadata", "fields"]
 
 
 def unread(paper="p001"):
     """The invented answers as drafts nobody has looked at."""
     lines = [copy.deepcopy(x) for x in LINES if x["type"] == "header" or x.get("paper", x.get("id")) == paper]
     for x in lines:
+        x.pop("place", None)
         if "status" in x:
             x["status"] = "draft"
     return [x for x in lines if x["type"] != "match"]
@@ -45,6 +46,8 @@ def blind(lines, paper="p001", who="c0007"):
             a = {"type": "answer", "paper": paper, "of": kind, "n": n, "saw": "nothing", "content": c, "verdict": x["verdict"], "at": "2027-01-01", "seconds": 10}
             if kind == "fields":
                 a["ref"] = own[x["ref"]]
+            if kind == "figure":
+                a["content"]["caption"], a["regions"] = own[x["caption"]], x["regions"]
             out.append(a)
         out.append({"type": "list", "paper": paper, "of": kind, "vote": "same", "saw": "nothing", "at": "2027-01-01", "seconds": 5, "early": True})
     return out

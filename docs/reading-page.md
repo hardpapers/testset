@@ -41,13 +41,14 @@ The **plan** names the reader's number, the papers, and for each paper the kinds
 | `way` | `draft`: the proposal is shown. `blind`: it is not |
 | `blind_first` | the first so many without a proposal, the rest with it |
 | `count` | for the fields of references: how many |
+| `type` | the type of the answers. `figure` asks for the frame, number and caption of a picture; `table-place` asks the same of the answers of type `table`, and its lines in the saved file carry `"about":"place"` |
 | `beside` | one more sentence for the reader, such as "only the first 60 entries" |
 | `pages` | which pages are shown, if not all |
 | `outside` | what to say when the paper is not in the page |
 | `practice` | the answers are left out of everything |
 | `planted` | so many lines of this paper are made wrong on purpose (needs `--key`) |
 | `back` | for the whole page: `{"href": "../index.html", "text": "All papers"}`, a link back to another page |
-| `public` | for the whole page: `{"issue": "https://github.com/.../issues/new?title=..."}`. Anybody may correct: a short start, and at the end one button copies the answers and opens that address. The person pastes and sends them; the page sends nothing. A saved file is called `answers-<paper>.txt`, because GitHub takes no `.jsonl` in an issue |
+| `public` | for the whole page: `{"issue": "https://github.com/.../issues/new?title=..."}`. Anybody may correct: the page opens on the answers and asks nothing. `program` is missing in the saved file unless a tool was named in the thanks line: who works on which tool is then known only from the GitHub account of the issue and the list of tools, and whoever takes the answers in has to look there. At the end one button copies the answers and opens that address. The person pastes and sends them; the page sends nothing. A saved file is called `answers-<paper>.txt`, because GitHub takes no `.jsonl` in an issue |
 | `only_given` | for the whole page, `true`: the paper holds only the cases that were given. The page says so, and nothing can be added |
 
 - **A proposal that the reader must not see first is not in the file at all**, so nobody can find it by looking at the source of the page. The builder stops if a visible proposal points to a hidden one.

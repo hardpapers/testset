@@ -22,6 +22,7 @@ CONTENT = {
     "pagelabel": ["label", "labels", "page"], "equation": ["label", "page"], "note": ["mark", "text", "where", "page", "called"],
     "metadata": ["title", "subtitle", "doi", "year", "container", "volume", "issue", "pages"],
     "author": ["name", "marks", "to", "corresponding", "page"], "affiliation": ["mark", "text", "page"], "table": ["rows", "page"],
+    "figure": ["kind", "label", "caption", "page"], "table-place": ["label", "caption", "page"],
     "fields": [],
 }
 LISTED = ("ref", "citation", "heading", "caption", "link", "equation", "note", "table", "author", "affiliation")
@@ -32,8 +33,15 @@ def read_lines(path):
         return [json.loads(line) for line in f if line.strip()]
 
 
-def content(item):
-    out = {k: item[k] for k in CONTENT[item["type"]] if k in item}
+def source(question):
+    """The type of the answers a question is about: the place of a table and its cells are one answer."""
+    return "table" if question == "table-place" else question
+
+
+def content(item, question=None):
+    out = {k: item[k] for k in CONTENT[question or item["type"]] if k in item}
+    if question == "table-place":
+        return out
     if item["type"] == "affiliation":
         out.update(item.get("parts", {}))
     if item["type"] == "table" and item.get("caption"):
@@ -45,8 +53,9 @@ def content(item):
 
 def kind_of(plan, items, by_id, place, lessons):
     kind = {k: plan[k] for k in ("type", "way", "blind_first", "count", "beside", "start", "right") if k in plan}
-    mine = [i for i in items if i["type"] == plan["type"] and i["verdict"] != "none" or i["id"] in lessons and i["type"] == plan["type"]]
-    whole = next((i for i in items if i["type"] == "complete" and i["of"] == plan["type"]), None)
+    of = source(plan["type"])
+    mine = [i for i in items if i["type"] == of and (i["verdict"] != "none" or i["id"] in lessons)]
+    whole = next((i for i in items if i["type"] == "complete" and i["of"] == of), None)
     if whole:
         kind["complete"] = {"id": whole["id"], "rev": whole["rev"]}
         if whole["id"] in lessons:
@@ -56,7 +65,7 @@ def kind_of(plan, items, by_id, place, lessons):
         mine = []
     kind["items"] = []
     for i in mine[skip:]:
-        entry = {"id": i["id"], "rev": i["rev"], "content": content(i)}
+        entry = {"id": i["id"], "rev": (i.get("place", i) if plan["type"] == "table-place" else i)["rev"], "content": content(i, plan["type"])}
         regions = i.get("regions") or []
         if not regions and i["type"] == "fields" and i["ref"] in by_id:
             regions = by_id[i["ref"]].get("regions") or []
@@ -77,7 +86,7 @@ def hidden_ids(paper_plan, items):
     out = set()
     for k in paper_plan["kinds"]:
         if k["way"] == "blind":
-            mine = [i["id"] for i in items if i["type"] == k["type"] and i["verdict"] != "none"]
+            mine = [i["id"] for i in items if i["type"] == source(k["type"]) and i["verdict"] != "none"]
             out.update(mine[:k["blind_first"]] if k.get("blind_first") else mine)
     return out
 
@@ -115,10 +124,10 @@ def build(plan, answers, pdfs, dpi=130, key=None):
         kinds = [kind_of(k, items, by_id, place, plan.get("lessons", {})) for k in pp["kinds"]]
         for k in kinds:
             for e in k["items"]:
-                if hidden & {*e["content"].get("to", []), by_id[e["id"]].get("ref")}:
+                if hidden & {*e["content"].get("to", []), e["content"].get("caption"), by_id[e["id"]].get("ref")}:
                     raise SystemExit(f"{pp['id']}: {e['id']} points to an answer that this reader gives without a proposal")
         targets = []
-        if any(k["type"] == "table" and k["way"] == "draft" for k in pp["kinds"]):
+        if any(k["type"] in ("table", "table-place", "figure") for k in pp["kinds"]):
             asked = {k["type"] for k in pp["kinds"]}
             if "caption" not in asked:
                 targets = [{"id": i["id"], "type": "caption", "num": i.get("label", ""), "name": f"{i['kind']} {i.get('label', '')}"} for i in items if i["type"] == "caption"]

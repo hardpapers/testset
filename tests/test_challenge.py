@@ -52,6 +52,12 @@ class Figure(unittest.TestCase):
         x = figure(lines(("c0001", "none", OK), ("c0002", "none", OK)), missed=[1], program="none")
         self.assertEqual((x["all"]["percent"], x["all"]["givers"], x["given_by_others"]["givers"]), (50.0, 2, 2))
 
+    def test_cases_among_examples_never_count(self):
+        shown = lines(("c0001", "Alder", OK), ("c0002", "Birch", OK))
+        shown[0]["groups"][0].update(kind="example")
+        self.assertEqual(files.problems_in_answers(shown), [])
+        self.assertIsNone(figure(shown))
+
     def test_what_is_not_confirmed_is_left_out(self):
         x = figure(lines(("c0001", "Alder", OK), ("c0002", "Birch", "confirmed"), ("c0002", "Birch", "disputed")), missed=[2, 3])
         self.assertEqual(x["all"]["percent"], 100.0)
@@ -119,7 +125,7 @@ class Sense(unittest.TestCase):
         self.assertEqual(files.problems_in_answers(good), [])
         for change, words in ((lambda x: x[6].update(items=["con001-ref-0001"]), "belongs to con001-cas-0001 already"), (lambda x: x[4].update(items=["con001-ref-0009"]), "does not exist"),
                               (lambda x: x[3].update(verdict="optional"), "no definite answer"), (lambda x: x[6].update(id="con001-cas-0001"), "used twice"),
-                              (lambda x: x[0]["groups"][0].update(kind="example"), "only for papers of a contributed group")):
+                              (lambda x: x[0]["groups"][0].update(kind="drawn"), "only for papers of a contributed group")):
             bad = copy.deepcopy(good)
             change(bad)
             self.assertTrue(any(words in p for p in files.problems_in_answers(bad)), words)

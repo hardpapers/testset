@@ -8,10 +8,10 @@ from .pairing import NO_PAGE
 SCHEMAS = Path(__file__).resolve().parent.parent / "schema"
 SCORED = ("ref", "match", "citation", "heading", "caption", "link", "pagelabel")
 CODES = {"complete": "com", "ref": "ref", "match": "mat", "citation": "cit", "heading": "hea", "caption": "cap", "link": "lnk",
-         "pagelabel": "pag", "equation": "equ", "note": "not", "metadata": "met", "table": "tab", "fields": "fie", "author": "aut", "affiliation": "aff"}
+         "pagelabel": "pag", "equation": "equ", "note": "not", "metadata": "met", "figure": "fig", "table": "tab", "fields": "fie", "author": "aut", "affiliation": "aff"}
 
 
-PLACED = ("ref", "heading", "caption", "equation", "note", "table", "author", "affiliation")  # these need a page, unless the verdict is none
+PLACED = ("ref", "heading", "caption", "equation", "note", "figure", "table", "author", "affiliation")  # these need a page, unless the verdict is none
 PAGE_LATER = ("ref", "affiliation")  # a draft or an as-read answer of these, or one outside the drawn papers, may lack its page; an author always may, nothing is judged by it
 
 
@@ -176,6 +176,9 @@ def problems_in_output(lines, answers=None):
                 refs = [t for t in answers.papers[pid].items["ref"] if t["verdict"] != "none"]
                 if len(score.with_number(m, refs)) > 1:
                     found.append(f"{pid}: mark {n}: the number {m['number']} is printed in several lists, so it needs a page")
+        for kind in ("figures", "tables"):
+            found += [f"{pid}: a box on page {t['page']} ({kind}) must be x1, y1, x2, y2 with x1 < x2 and y1 < y2" for t in x.get(kind, []) if "box" in t and not (t["box"][0] < t["box"][2] and t["box"][1] < t["box"][3])]
+        found += [f"{pid}: a figure on page {t['page']} names the caption {t['caption']!r}, which does not exist" for t in x.get("figures", []) if "caption" in t and t["caption"] not in {c["id"] for c in x.get("captions", [])}]
         for t in x.get("tables", []):
             if sum(c.get("colspan", 1) * c.get("rowspan", 1) if isinstance(c, dict) else 1 for row in t.get("rows", []) for c in row) > LARGEST_TABLE:
                 found.append(f"{pid}: a table on page {t['page']} has more than {LARGEST_TABLE} places")
@@ -191,6 +194,9 @@ def problems_in_output(lines, answers=None):
         pages = answers.papers[pid].info["pages"] if answers and pid in answers.papers else None
         if pages and x.get("page_labels") is not None and len(x["page_labels"]) != pages:
             found.append(f"{pid}: {len(x['page_labels'])} page labels for {pages} pages")
+    said = lines[0].get("features", {})
+    if said.get("table_cells") == "run" and said.get("tables") != "run":
+        found.append("`table_cells` can only be run together with `tables`")
     if answers and lines[0].get("edition") != answers.header["edition"]:
         found.append(f"the output is for edition {lines[0].get('edition')!r}, the answers are {answers.header['edition']!r}")
     return found
@@ -244,8 +250,8 @@ def problems_in_answers(lines, votes=None, libraries=None):
             continue
         if not name.startswith(c["paper"] + "-cas-"):
             found.append(f"{name}: the identifier does not fit the paper")
-        if groups.get(paper["group"], {}).get("kind") != "contributed":
-            found.append(f"{name}: cases are only for papers of a contributed group")
+        if groups.get(paper["group"], {}).get("kind") not in ("contributed", "example"):
+            found.append(f"{name}: cases are only for papers of a contributed group, or for examples")
         for i in c["items"]:
             x = items.get(i)
             if x is None:
@@ -260,10 +266,12 @@ def problems_in_answers(lines, votes=None, libraries=None):
     keys = {side: {r["key"] for r in records} for side, records in (libraries or {}).items()}
     by_item = {}
     for v in votes or []:
-        by_item.setdefault(v["item"], []).append(v)
+        by_item.setdefault((v["item"], v.get("about")), []).append(v)
         if v["item"] not in items:
             found.append(f"vote for {v['item']}, which does not exist")
-        elif v["rev"] > items[v["item"]]["rev"]:
+        elif v.get("about") and "place" not in items[v["item"]]:
+            found.append(f"vote for the place of {v['item']}, which has no `place`")
+        elif v["rev"] > (items[v["item"]]["place"] if v.get("about") else items[v["item"]])["rev"]:
             found.append(f"vote for revision {v['rev']} of {v['item']}, which does not exist yet")
 
     def target(name, wanted, kinds):
@@ -297,6 +305,20 @@ def problems_in_answers(lines, votes=None, libraries=None):
         for region in x.get("regions", []):
             if not 1 <= region[0] <= paper["pages"] or region[1] >= region[3] or region[2] >= region[4]:
                 found.append(f"{name}: a region is not a box on a page of this paper")
+        if x["type"] in ("figure", "table"):
+            pages = [r[0] for r in x.get("regions", [])]
+            if len(pages) != len(set(pages)):
+                found.append(f"{name}: two regions on one page; one frame holds all panels of a page")
+            if pages and x.get("page") != min(pages):
+                found.append(f"{name}: page {x.get('page')}, but its first region is on page {min(pages)}")
+            if "caption" in x:
+                target(name, x["caption"], ("caption",))
+                if x["caption"] in items and (items[x["caption"]].get("kind") == "table") != (x["type"] == "table"):
+                    found.append(f"{name}: {x['caption']} is the caption of a {items[x['caption']].get('kind')}")
+            if x["type"] == "figure" and x["verdict"] != "none" and not pages:
+                found.append(f"{name}: a figure without its frame (`regions`)")
+            if "place" in x and not pages:
+                found.append(f"{name}: `place` without a frame (`regions`)")
         words = x.get("title") or x.get("text")
         if x["verdict"] == "none" and x["type"] in PLACED and words and not clean.letters(words):
             found.append(f"{name}: a look-alike without a letter or a digit is never recognised; leave it out")
@@ -317,8 +339,6 @@ def problems_in_answers(lines, votes=None, libraries=None):
         given = x.get("fields", {}) if x["type"] == "fields" else x.get("parts", {}) if x["type"] == "affiliation" else x if x["type"] == "metadata" else {}
         found += [f"{name}: {k} is given, and yet unsure" for k in x.get("unsure", []) if k in given]
         if x["type"] == "table":
-            if "caption" in x:
-                target(name, x["caption"], ("caption",))
             at, _, widths = more.grid(x.get("rows", []))
             if len(set(widths)) > 1:
                 found.append(f"{name}: rows of different length: {widths}; an empty cell is written as an empty text")
@@ -399,7 +419,11 @@ def problems_in_answers(lines, votes=None, libraries=None):
             if x["group"] == "lookalike" and "trap" not in x:
                 found.append(f"{name}: a look-alike without the name of its kind")
         if votes is not None:
-            derived = status.derive(x, by_item.get(name, []), givers.get(name))
+            if "place" in x:
+                derived = status.derive({**x, **x["place"]}, by_item.get((name, "place"), []), givers.get(name))
+                if derived != x["place"]["status"]:
+                    found.append(f"{name}: the status of its place is {x['place']['status']}, but the votes say {derived}")
+            derived = status.derive(x, by_item.get((name, None), []), givers.get(name))
             if derived != x["status"] and (derived, x["status"]) != ("draft", "as-read"):
                 found.append(f"{name}: the status is {x['status']}, but the votes say {derived}")
     found += [f"{pid}: some references have regions and some have not" for pid, some in placed.items() if len(some) == 2]

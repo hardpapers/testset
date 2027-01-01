@@ -2,13 +2,12 @@
 
 You help a person give **test cases** to a public test set for programs that read scientific PDFs: reference managers, extractors, converters, AI models, any of them. The set is called Hard Papers: https://hardpapers.github.io/testset/ (files: https://github.com/hardpapers/testset). A case is one place in one paper that is hard to read correctly, with the right answer as printed. Your result is **one text file**. You send nothing yourself: the person reads the file and decides.
 
-## 1. Before you start, ask the person three things
+## 1. Before you start, ask the person two things
 
 1. Which paper, or which kind of difficulty?
-2. Do you work on a program that reads PDFs? Which one? (`none` is a good answer.)
-3. May we thank you publicly? If yes, as whom: a name or pseudonym, your GitHub user name, the tool you work on, or several of them? (No is fine: then write `"thanks":false`.)
+2. May we thank you publicly? If yes, as whom: a name or pseudonym, your GitHub user name, the tool you work on, or several of them? (No is fine: then write `"thanks":false`.)
 
-If you cannot ask, write `"program":"not stated"` and `"thanks":false`. Say so to the person at the end.
+If you cannot ask, write `"thanks":false`. Say so to the person at the end.
 
 ## 2. Choose places that are hard
 
@@ -35,7 +34,7 @@ Name: `cases.jsonl`. UTF-8 text. **One JSON object on each line**, no line break
 Line 1, the header:
 
 ```
-{"format":"testset-cases/1","thanks":{"name":"A. Reader","github":"a-reader","tool":"Example Tool"},"program":"Example Tool","ai":"Example Model 2","date":"2027-01-31"}
+{"format":"testset-cases/1","thanks":{"name":"A. Reader","github":"a-reader","tool":"Example Tool"},"ai":"Example Model 2","date":"2027-01-31"}
 ```
 
 `thanks` holds only what the person said yes to: one, two or all three of `name`, `github` and `tool`. Without a yes: `"thanks":false`. Never take a name from anywhere else, such as an account or a file. Tell the person once that a GitHub issue is public and shows their account.
@@ -48,7 +47,7 @@ Then one line for each case. Only `doi` (or `url`) is required; `answer` needs `
 | `title` | title of the paper |
 | `licence`, `licence_line` | see rule 4. One of `CC-BY`, `CC-BY-2.0`, `CC-BY-2.5`, `CC-BY-3.0`, `CC-BY-3.0-IGO`, `CC-BY-4.0`, `CC0-1.0`, `PDM-1.0`, `other`, `unknown` |
 | `page` | page **of the PDF file**, counted from 1, where the thing begins; not the printed number |
-| `kind` | `reference`, `citation`, `link`, `heading`, `caption`, `equation`, `note`, `page-number`, `author`, `affiliation`, `other` |
+| `kind` | `reference`, `citation`, `link`, `heading`, `caption`, `figure`, `table`, `equation`, `note`, `page-number`, `author`, `affiliation`, `other` |
 | `hard` | one or more short names: `split-entry` (split reference), `unnumbered-list` (list without numbers), `several-works-in-one-entry` (several works under one number), `no-title` (references without titles), `broken-doi` (DOI or web address cut by a line end), `refs-in-notes` (references only in footnotes), `how-to-cite-box` (looks like a reference and is none), `heading-of-two-lines` (heading over two lines), `range-mention` (citation range such as [2–5]), `scan` (old scan); more of them in `data/difficulties.json`; or a new one |
 | `why` | one or two sentences: what a program is likely to get wrong here |
 | `read_from` | `page image`, `text of the file` or `not looked at` |
@@ -96,6 +95,12 @@ Then one line for each case. Only `doi` (or `url`) is required; `answer` needs `
 
 ```
 {"doi":"10.99999/jif.2020.0011","page":2,"kind":"caption","hard":["long-caption"],"why":"The caption goes on after the first sentence, beside the text.","read_from":"page image","answer":{"of":"figure","label":"1","text":"Fig. 1. The warm plate. (a) Side view. (b) View from above. Photo: M. Vale, CC BY."}}
+```
+
+**figure** (the picture) and **table**: where it stands. `frame` holds left, top, right, bottom as shares of the page, counted from its top left corner: 0 to 1. The whole picture with axes, legend and the letters of its panels, or all rows of the table; without the caption. For a table you may add `rows`, a list of rows with the text of each cell.
+
+```
+{"doi":"10.99999/jif.2020.0011","page":3,"kind":"figure","hard":["figure-of-many-panels"],"why":"Six panels with white space between them: a program may give six figures.","read_from":"page image","answer":{"label":"2","frame":[0.12,0.08,0.88,0.47]}}
 ```
 
 **the others**, `answer` only:
