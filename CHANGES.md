@@ -2,6 +2,11 @@
 
 Which answers changed from one version of the data to the next: `data/changes.jsonl`, explained in [versions](docs/versions.md).
 
+## 0.1.13, 2 January 2027: the website only, data 0.5 as before
+
+- Checking a paper, and the practice, are now in six languages. What you save is the same in every language.
+- Check writes the authors as the page of the paper does: "Yang Liu". In grey after it stands which part is the family name, as that is part of the answer.
+
 ## 0.1.12, 2 January 2027: data 0.5, rules 0.6, scorer 0.6
 
 - The page of each paper is now in six languages.

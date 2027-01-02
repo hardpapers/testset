@@ -13,7 +13,7 @@ function divider(box, left, right, key, more = {}) {
 .divider.flat { cursor: row-resize; flex: 0 0 18px; background: linear-gradient(transparent 8px, var(--line) 8px 10px, transparent 10px); } .divider.flat::before { left: calc(50% - 24px); top: 5px; width: 48px; height: 8px; } .divider.flat::after { left: calc(50% - 12px); top: 8px; width: 24px; height: 2px; background: repeating-linear-gradient(90deg, var(--card, var(--panel)) 0 2px, transparent 2px 5.500px); }
 .pulling { user-select: none; cursor: col-resize; }`; document.head.append(s); }
   const bar = document.createElement("div"); bar.className = "divider"; bar.tabIndex = 0;
-  for (const [k, v] of [["role", "separator"], ["aria-label", "Share of the two sides. Arrow keys move it, Home puts it back"], ["title", "Drag to change the width. Double click: the usual width"], ["aria-valuemin", 10], ["aria-valuemax", 90]]) bar.setAttribute(k, v);
+  for (const [k, v] of [["role", "separator"], ["aria-label", T("Share of the two sides. Arrow keys move it, Home puts it back")], ["title", T("Drag to change the width. Double click: the usual width")], ["aria-valuemin", 10], ["aria-valuemax", 90]]) bar.setAttribute(k, v);
   left.after(bar);
   let at = {}; try { const old = JSON.parse(localStorage.getItem(key)); for (const k of ["w", "h"]) if (old && old[k] > .05 && old[k] < .95) at[k] = old[k]; } catch { /* the usual width */ }
   const name = () => low.matches ? "h" : "w", area = () => { const a = left.getBoundingClientRect(), b = right.getBoundingClientRect(); return low.matches ? [a.top, b.bottom] : [a.left, b.right]; };

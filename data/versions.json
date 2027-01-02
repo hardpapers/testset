@@ -14,6 +14,7 @@
   {"release": "0.1.9", "data": "0.4", "rules": "0.5", "scorer": "0.5", "date": "2027-01-01", "say": "website only: one colour for each kind, one number for a paper"},
   {"release": "0.1.10", "data": "0.4", "rules": "0.5", "scorer": "0.5", "date": "2027-01-01", "say": "website only: a new list of papers, ten examples, why a paper is hard, a menu of the pages"},
   {"release": "0.1.11", "data": "0.4", "rules": "0.5", "scorer": "0.5", "date": "2027-01-02", "say": "website only: the site in six languages"},
-  {"release": "0.1.12", "data": "0.5", "rules": "0.6", "scorer": "0.6", "date": "2027-01-02", "say": "The page of a paper in six languages; where a table stands is a draft until somebody votes on it"}
+  {"release": "0.1.12", "data": "0.5", "rules": "0.6", "scorer": "0.6", "date": "2027-01-02", "say": "The page of a paper in six languages; where a table stands is a draft until somebody votes on it"},
+  {"release": "0.1.13", "data": "0.5", "rules": "0.6", "scorer": "0.6", "date": "2027-01-02", "say": "website only: the page Check and the practice in six languages"}
  ]
 }
